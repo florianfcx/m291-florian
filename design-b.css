@@ -1,0 +1,43 @@
+/* DESIGN B « Compétition » : tableau de score. Pour Arthur (15 ans, très compétitif) :
+   chiffres en monospace, titres en capitales, podium en vraies marches, orange vif sur fond neutre. */
+:root[data-design="b"] {
+  --bg: #e9ecf1; --carte: #ffffff; --carte-2: #eef1f5; --texte: #10141b; --sous: #4a5262; --ligne: #c5ccd8;
+  --accent: #a8370a; --sur-accent: #ffffff; --or: #7a3a00; --or-fond: #ffe9d6; --rayon: 10px;
+  --verre: rgb(255 255 255 / .85); --ombre: 0 2px 0 rgb(16 20 27 / .08);
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-design="b"]:not([data-theme="light"]) {
+    --bg: #0a0d13; --carte: #141a24; --carte-2: #1d2532; --texte: #f2f4f8; --sous: #9ea9bb; --ligne: #2a3444;
+    --accent: #ff7a45; --sur-accent: #1a0a00; --or: #ffb58a; --or-fond: #3a1d0c; --verre: rgb(20 26 36 / .85); --ombre: none;
+  }
+}
+:root[data-design="b"][data-theme="dark"] {
+  --bg: #0a0d13; --carte: #141a24; --carte-2: #1d2532; --texte: #f2f4f8; --sous: #9ea9bb; --ligne: #2a3444;
+  --accent: #ff7a45; --sur-accent: #1a0a00; --or: #ffb58a; --or-fond: #3a1d0c; --verre: rgb(20 26 36 / .85); --ombre: none;
+}
+[data-design="b"] h1, [data-design="b"] h2 { text-transform: uppercase; letter-spacing: .04em; font-weight: 800; }
+[data-design="b"] h1 { font-size: 1.9rem; }
+[data-design="b"] h2 { font-size: 1.1rem; }
+[data-design="b"] .tuile .valeur, [data-design="b"] .stats-ligne dd, [data-design="b"] .score, [data-design="b"] .grand-chiffre { font-family: var(--mono); letter-spacing: -.02em; }
+[data-design="b"] .tuile { border-inline-start: 5px solid var(--accent); }
+[data-design="b"] .carte { border: 1px solid var(--ligne); }
+[data-design="b"] #nav { border-radius: 14px; }
+[data-design="b"] #nav a { border-radius: 10px; }
+[data-design="b"] #nav .logo { border-radius: 10px; }
+[data-design="b"] .btn, [data-design="b"] .segment, [data-design="b"] .segment button, [data-design="b"] input, [data-design="b"] select, [data-design="b"] textarea { border-radius: 10px; }
+[data-design="b"] .btn { text-transform: uppercase; letter-spacing: .06em; font-weight: 800; }
+[data-design="b"] .avatar { border-radius: 12px; }
+[data-design="b"] .avatar.grand { border-radius: 20px; }
+[data-design="b"] .ligne { border-radius: 8px; border-inline-start: 4px solid var(--ligne); }
+/* Podium en marches */
+[data-design="b"] .podium { align-items: end; gap: 6px; }
+[data-design="b"] .marche { border-radius: 10px 10px 0 0; box-shadow: none; border: 1px solid var(--ligne); border-bottom: 0; }
+[data-design="b"] .marche.p1 { background: var(--accent); color: var(--sur-accent); min-height: 250px; border-color: var(--accent); align-content: start; padding-block: 20px; }
+[data-design="b"] .marche.p1 .rang, [data-design="b"] .marche.p1 .score { color: var(--sur-accent); opacity: 1; }
+[data-design="b"] .marche.p2 { min-height: 205px; align-content: start; }
+[data-design="b"] .marche.p3 { min-height: 170px; align-content: start; }
+[data-design="b"] .marche .rang { text-transform: uppercase; letter-spacing: .06em; font-weight: 800; }
+[data-design="b"] .etiquette-record { border-radius: 4px; text-transform: uppercase; letter-spacing: .05em; }
+[data-design="b"] .marche.p1 .avatar { background: var(--sur-accent); color: var(--accent); }
+[data-design="b"] .tuile { border-radius: 10px; }

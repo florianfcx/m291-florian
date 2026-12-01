@@ -1,0 +1,32 @@
+/* DESIGN C « Lac » : calme et chaleureux. Pour tout le club, des débutants aux avancés :
+   vert d'eau profond, titres en serif, grands arrondis, rien qui presse. */
+:root[data-design="c"] {
+  --bg: #eaf2ee; --carte: #fbfdfc; --carte-2: #e3eee9; --texte: #16302b; --sous: #466059; --ligne: #c3d6ce;
+  --accent: #0f6b5c; --sur-accent: #ffffff; --or: #6b4a00; --or-fond: #fbefcf; --rayon: 30px;
+  --verre: rgb(251 253 252 / .75); --ombre: 0 10px 30px rgb(15 107 92 / .10);
+  --serif: "New York", "Iowan Old Style", Georgia, "Times New Roman", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-design="c"]:not([data-theme="light"]) {
+    --bg: #0c1917; --carte: #13262a; --carte-2: #1b3338; --texte: #e6f2ee; --sous: #9db8b0; --ligne: #2a4448;
+    --accent: #5fd0b8; --sur-accent: #04201a; --or: #f3d27a; --or-fond: #3a3010; --verre: rgb(19 38 42 / .75); --ombre: none;
+  }
+}
+:root[data-design="c"][data-theme="dark"] {
+  --bg: #0c1917; --carte: #13262a; --carte-2: #1b3338; --texte: #e6f2ee; --sous: #9db8b0; --ligne: #2a4448;
+  --accent: #5fd0b8; --sur-accent: #04201a; --or: #f3d27a; --or-fond: #3a3010; --verre: rgb(19 38 42 / .75); --ombre: none;
+}
+[data-design="c"] h1, [data-design="c"] h2 { font-family: var(--serif); font-weight: 600; letter-spacing: -.01em; }
+[data-design="c"] h1 { font-size: 2.3rem; }
+[data-design="c"] body, body[data-x] { line-height: 1.5; }
+[data-design="c"] .tuile { border-radius: 24px; }
+[data-design="c"] .tuile .valeur { font-family: var(--serif); font-weight: 600; }
+[data-design="c"] .ligne { border-radius: 22px; }
+[data-design="c"] .btn { border-radius: 30px; min-height: 56px; }
+[data-design="c"] input, [data-design="c"] select, [data-design="c"] textarea { border-radius: 18px; }
+[data-design="c"] #nav { border-radius: 36px; }
+[data-design="c"] #nav .logo { border-radius: 50%; width: 52px; }
+[data-design="c"] .marche { border-radius: 30px; }
+[data-design="c"] .marche.p1 { background: linear-gradient(170deg, #0f6b5c, #14586a); border-radius: 36px; }
+[data-design="c"] .marche .nom { font-family: var(--serif); font-size: 1.1rem; }
+[data-design="c"] .bandeau { border-radius: 26px; }
