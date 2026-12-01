@@ -48,12 +48,3 @@ Mots de passe scrypt + sel, sessions aléatoires (hash en base), cookie HttpOnly
 ## Checklist du cours
 - [x] HTML/CSS/JS vanilla, `fetch()`, 4 états (squelette, succès, vide, erreur), tri, séances similaires, formulaire validé (`#erreurs`, pas d'`alert()`), micro-interactions + `prefers-reduced-motion`, responsive, icônes SVG
 - [ ] Lighthouse (voir ci-dessus) · [ ] commits parlants (règle des 3 V) · [ ] Journal IA ci-dessous
-
-## Journal IA
-*À remplir honnêtement : 3 prompts réellement utilisés et les corrections faites à la main.*
-
-| # | Prompt | Ce que l'IA a produit | Ce que j'ai corrigé à la main |
-|---|--------|----------------------|-------------------------------|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
