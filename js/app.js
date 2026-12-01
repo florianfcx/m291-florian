@@ -1,0 +1,461 @@
+/* AvironLog – interface (JavaScript vanilla). Données via js/api.js.
+   Flux : api -> mémoire (etat) -> cartes DOM -> écran. */
+"use strict";
+
+const NIVEAUX = ["Débutant", "Intermédiaire", "Avancé"];
+const TYPES = ["Endurance", "Sprint", "Intervalles", "Récupération"];
+const BATEAUX = ["Skiff", "Double", "Quatre", "Huit"];
+const METEOS = ["Soleil", "Nuageux", "Pluie", "Vent faible", "Vent fort"];
+const REFRESH_MS = 30000;
+const CLE_THEME = "avironlog-theme";
+const etat = { user: null, seances: [], tri: "recent", filtre: "tous", voirPlus: false, voirPlusAccueil: false, mode: "demo", categorie: "indoor", majTv: null };
+let minuteurTv = null;
+
+/* ---------- Utilitaires DOM ---------- */
+const SVGNS = "http://www.w3.org/2000/svg";
+function el(tag, attrs, ...enfants) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v === false || v == null) continue;
+    if (k === "class") n.className = v;
+    else if (k === "text") n.textContent = v;
+    else if (k.startsWith("on")) n.addEventListener(k.slice(2), v);
+    else n.setAttribute(k, v === true ? "" : v);
+  }
+  for (const e of enfants.flat()) if (e != null && e !== false) n.append(e.nodeType ? e : document.createTextNode(e));
+  return n;
+}
+function icone(id) {
+  const s = document.createElementNS(SVGNS, "svg"); s.setAttribute("class", "i"); s.setAttribute("aria-hidden", "true");
+  const u = document.createElementNS(SVGNS, "use"); u.setAttribute("href", "#i-" + id); s.append(u); return s;
+}
+function coche() {
+  const s = document.createElementNS(SVGNS, "svg"); s.setAttribute("class", "coche"); s.setAttribute("viewBox", "0 0 56 56"); s.setAttribute("aria-hidden", "true");
+  const c = document.createElementNS(SVGNS, "circle"); c.setAttribute("cx", 28); c.setAttribute("cy", 28); c.setAttribute("r", 26);
+  const p = document.createElementNS(SVGNS, "path"); p.setAttribute("d", "M16 29l8 8 16-17"); s.append(c, p); return s;
+}
+function lire(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }
+function ecrire(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* ignoré */ } }
+function sansStockage(k) { try { localStorage.removeItem(k); } catch (e) { /* ignoré */ } }
+
+/* ---------- Formats ---------- */
+const pad = (n) => String(n).padStart(2, "0");
+function fmtTemps(sec) { sec = Math.round(sec); const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60; return h ? `${h}:${pad(m)}:${pad(s)}` : `${m}:${pad(s)}`; }
+function fmtSplit(sec) { const m = Math.floor(sec / 60), s = sec - m * 60; return `${m}:${s.toFixed(1).padStart(4, "0")}`; }
+const fmtDist = (m) => new Intl.NumberFormat("fr-CH").format(m) + " m";
+const fmtDateCourte = (d) => d.split("-").reverse().join(".");
+const fmtDateLongue = (d) => new Date(d + "T00:00:00").toLocaleDateString("fr-CH", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+const initiales = (n) => n.split(/\s+/).map((x) => x[0]).slice(0, 2).join("").toUpperCase();
+const libCat = (c) => (c === "indoor" ? "Indoor" : "Sur l'eau");
+const teinte = (n) => [...n].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 360, 7);
+const parDateDesc = (a, b) => b.date.localeCompare(a.date) || String(b.id).localeCompare(String(a.id), undefined, { numeric: true });
+const nomSeance = (s) => `${s.type} · ${s.categorie === "indoor" ? "Ergomètre" : s.parcours}`;
+function avatar(nom, taille) {
+  const a = el("span", { class: "avatar " + (taille || ""), "aria-hidden": "true", text: initiales(nom) });
+  a.style.setProperty("--h", teinte(nom)); // via CSSOM : compatible avec la CSP sans style inline
+  return a;
+}
+
+/* ---------- Records, classement ---------- */
+const RECORDS = [
+  { cle: "2000", titre: "2 000 m ergomètre", sens: "min", f: (s) => s.categorie === "indoor" && s.distanceM === 2000, v: (s) => s.dureeSec, fmt: fmtTemps },
+  { cle: "6000", titre: "6 000 m ergomètre", sens: "min", f: (s) => s.categorie === "indoor" && s.distanceM === 6000, v: (s) => s.dureeSec, fmt: fmtTemps },
+  { cle: "30min", titre: "30 minutes ergomètre", sens: "max", f: (s) => s.categorie === "indoor" && s.dureeSec === 1800, v: (s) => s.distanceM, fmt: fmtDist },
+  { cle: "eau", titre: "Plus longue sortie", sens: "max", f: (s) => s.categorie === "outdoor", v: (s) => s.distanceM, fmt: fmtDist },
+  { cle: "splitIn", titre: "Meilleur split ergo", sens: "min", f: (s) => s.categorie === "indoor" && s.distanceM >= 2000, v: (s) => s.splitSec, fmt: fmtSplit },
+  { cle: "splitEau", titre: "Meilleur split sur l'eau", sens: "min", f: (s) => s.categorie === "outdoor", v: (s) => s.splitSec, fmt: fmtSplit },
+];
+const meilleur = (d, a, b) => (d.sens === "min" ? d.v(a) < d.v(b) : d.v(a) > d.v(b));
+function calculerRecords(liste) {
+  return RECORDS.map((d) => {
+    let best = null;
+    for (const s of liste) if (d.f(s) && (!best || meilleur(d, s, best))) best = s;
+    return { def: d, seance: best, texte: best ? d.fmt(d.v(best)) : "—" };
+  });
+}
+function nouveauxRecords(liste, n) {
+  const ev = [];
+  for (const d of RECORDS) {
+    let best = null;
+    for (const s of liste.filter(d.f).sort((a, b) => a.date.localeCompare(b.date) || String(a.id).localeCompare(String(b.id), undefined, { numeric: true }))) {
+      if (!best || meilleur(d, s, best)) { best = s; ev.push({ def: d, seance: s, texte: d.fmt(d.v(s)) }); }
+    }
+  }
+  return ev.sort((a, b) => parDateDesc(a.seance, b.seance)).slice(0, n);
+}
+function dateRef(l) { return l.reduce((m, s) => (s.date > m ? s.date : m), "2000-01-01"); }
+function seancesDuMois(l) {
+  const r = new Date(dateRef(l) + "T00:00:00"); r.setDate(r.getDate() - 30);
+  const lim = r.toISOString().slice(0, 10); return l.filter((s) => s.date > lim);
+}
+function classement(l) {
+  const map = new Map();
+  for (const s of seancesDuMois(l)) {
+    const m = map.get(s.membre) || { nom: s.membre, niveau: s.niveau, n: 0, dist: 0 }; m.n++; m.dist += s.distanceM; map.set(s.membre, m);
+  }
+  return [...map.values()].sort((a, b) => b.n - a.n || b.dist - a.dist);
+}
+
+/* ---------- Composants ---------- */
+function tuileRecord(r, opts = {}) {
+  const s = r.seance;
+  if (!s) return el("div", { class: "tuile vide-t" }, el("span", { class: "titre", text: r.def.titre }), el("span", { class: "valeur", text: "Pas encore de record" }));
+  const infos = [opts.sansNom ? null : s.membre, fmtDateCourte(s.date)].filter(Boolean).join(" · ");
+  if (opts.avatar) {
+    return el("div", { class: "tuile avec-avatar" }, avatar(s.membre, "moyen"),
+      el("div", { class: "corps" }, el("span", { class: "titre", text: r.def.titre }), el("span", { class: "valeur", text: r.texte }), el("span", { class: "qui", text: infos })));
+  }
+  return el("div", { class: "tuile" }, el("span", { class: "titre", text: r.def.titre }), el("span", { class: "valeur", text: r.texte }), el("span", { class: "qui", text: infos }));
+}
+function ligneSeance(s, opts = {}) {
+  const propre = etat.user && s.membre === etat.user.nom;
+  return el("li", { class: "ligne" },
+    el("div", { class: "ligne-tete" },
+      el("div", {}, el("h3", {}, el("a", { href: "#seance/" + s.id, text: nomSeance(s) })),
+        opts.nom ? el("div", { class: "qui", text: `${s.membre} · ${fmtDateCourte(s.date)}` }) : el("div", { class: "qui", text: fmtDateCourte(s.date) })),
+      opts.modifier && propre ? el("a", { class: "lien-bouton", href: "#modifier/" + s.id, "aria-label": "Modifier " + nomSeance(s) }, "Modifier") : null),
+    el("dl", { class: "stats-ligne" },
+      el("div", {}, el("dt", { text: "Distance" }), el("dd", { text: fmtDist(s.distanceM) })),
+      el("div", {}, el("dt", { text: "Temps" }), el("dd", { text: fmtTemps(s.dureeSec) })),
+      el("div", {}, el("dt", { text: "Allure" }), el("dd", { text: fmtSplit(s.splitSec) + " /500 m" }))));
+}
+const stat = (v, l) => el("div", { class: "tuile" }, el("span", { class: "valeur", text: v }), el("span", { class: "titre", text: l }));
+const boutonNouvelle = () => el("a", { class: "btn plein", href: "#ajouter" }, icone("plus"), "Enregistrer un entraînement");
+function podium() {
+  const c = classement(etat.seances).slice(0, 3);
+  if (!c.length) return el("p", { class: "sous", text: "Aucune séance ces 30 derniers jours." });
+  const marche = (m, i) => el("li", { class: "marche p" + (i + 1) }, el("span", { class: "rang", text: i === 0 ? "Le meilleur du club" : (i + 1) + "ème place" }),
+    avatar(m.nom, i === 0 ? "grand" : "moyen"), el("span", { class: "nom", text: m.nom }), el("span", { class: "score", text: `${m.n} séance${m.n > 1 ? "s" : ""} · ${fmtDist(m.dist)}` }));
+  const ordre = [c[1] && [c[1], 1], [c[0], 0], c[2] && [c[2], 2]].filter(Boolean);
+  return el("ol", { class: "podium liste", "aria-label": "Podium du mois" }, ordre.map(([m, i]) => marche(m, i)));
+}
+
+/* ---------- Routage ---------- */
+const racine = () => document.getElementById("vue");
+function afficher(noeud, titre) {
+  const r = racine(); r.replaceChildren(noeud); r.removeAttribute("aria-busy");
+  document.title = (titre ? titre + " – " : "") + "AvironLog";
+}
+function aller(hash) { if (location.hash === hash) route(); else location.hash = hash; }
+function majNav(nom) {
+  document.querySelectorAll("#nav a").forEach((a) => (a.dataset.vue === nom || (nom === "seance" && a.dataset.vue === "entrainements") ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
+  const p = document.getElementById("nav-profil");
+  if (etat.user) {
+    const a = avatar(etat.user.nom, "petit"); a.removeAttribute("aria-hidden"); p.replaceChildren(a);
+    p.setAttribute("aria-label", "Profil de " + etat.user.nom); p.setAttribute("href", "#profil");
+  } else { p.replaceChildren(icone("user")); p.setAttribute("aria-label", "Se connecter"); p.setAttribute("href", "#connexion"); }
+}
+function route() {
+  const brut = location.hash.replace(/^#/, "") || "accueil";
+  const [nom, param] = brut.split("/");
+  clearInterval(minuteurTv);
+  const tv = nom === "tv";
+  document.body.classList.toggle("tv", tv);
+  const protege = !["tv", "connexion"].includes(nom);
+  const vues = { accueil: vueAccueil, entrainements: vueEntrainements, records: vueRecords, profil: vueProfil, ajouter: () => vueFormulaire(null), modifier: () => vueFormulaire(param), seance: () => vueDetail(param), tv: vueTv, connexion: vueConnexion };
+  let vue = vues[nom] || vueAccueil;
+  if (protege && !etat.user) vue = vueConnexion;
+  const rendre = () => { vue(); majNav(protege && !etat.user ? "connexion" : nom); racine().focus({ preventScroll: true }); window.scrollTo(0, 0); };
+  const sansAnim = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (document.startViewTransition && !sansAnim) document.startViewTransition(rendre); else rendre();
+  if (tv) minuteurTv = setInterval(rafraichirTv, REFRESH_MS);
+}
+function vueDans(noeud, titre) { noeud.classList.add("vue", "apparait"); afficher(noeud, titre); }
+
+/* ---------- Connexion / inscription ---------- */
+function vueConnexion() {
+  let inscription = false;
+  const saisie = { nom: "", club: "", niveau: NIVEAUX[0] }; // conservé quand le formulaire est redessiné après une erreur
+  const conteneur = el("div", { class: "connexion" });
+  function dessiner(msgErr) {
+    const nom = el("input", { id: "nom", name: "username", type: "text", autocomplete: "username", required: true, maxlength: "30", autocapitalize: "words", value: saisie.nom });
+    const mdp = el("input", { id: "mdp", name: "password", type: "password", autocomplete: inscription ? "new-password" : "current-password", required: etat.mode === "serveur", minlength: inscription ? "8" : null });
+    const club = el("input", { id: "club", type: "text", maxlength: "40", autocomplete: "organization", placeholder: "ex. Société nautique de Morges", value: saisie.club });
+    const niveau = el("select", { id: "niveau" }, NIVEAUX.map((n) => el("option", { value: n, text: n, selected: n === saisie.niveau })));
+    const erreurs = el("div", { class: "erreurs", id: "erreurs", role: "alert", tabindex: "-1", hidden: !msgErr }, msgErr || "");
+    const btn = el("button", { type: "submit", class: "btn plein", text: inscription ? "Créer mon compte" : "Se connecter" });
+    const form = el("form", { novalidate: true, "aria-describedby": "erreurs", onsubmit: async (e) => {
+      e.preventDefault();
+      saisie.nom = nom.value; saisie.club = club.value; saisie.niveau = niveau.value;
+      if (nom.value.trim().length < 2) return dessiner("Entre ton nom d'utilisateur (2 caractères minimum).");
+      if (etat.mode === "serveur" && (inscription ? mdp.value.length < 8 : !mdp.value)) return dessiner(inscription ? "Le mot de passe doit contenir au moins 8 caractères." : "Entre ton mot de passe.");
+      btn.disabled = true; btn.textContent = "Un instant…";
+      try {
+        etat.user = inscription ? await api.register({ nom: nom.value.trim(), motdepasse: mdp.value, club: club.value.trim(), niveau: niveau.value }) : await api.login(nom.value.trim(), mdp.value);
+        etat.seances = await api.seances(); aller("#accueil");
+      } catch (er) { dessiner(er.message); }
+    } },
+      el("div", { class: "champ" }, el("label", { for: "nom", text: "Nom d'utilisateur" }), nom),
+      el("div", { class: "champ" }, el("label", { for: "mdp", text: "Mot de passe" }), mdp, inscription ? el("span", { class: "aide", text: "8 caractères minimum." }) : null),
+      inscription ? el("div", { class: "champ" }, el("label", { for: "club", text: "Club" }), club) : null,
+      inscription ? el("div", { class: "champ" }, el("label", { for: "niveau", text: "Niveau" }), niveau) : null,
+      erreurs, btn);
+    conteneur.replaceChildren(
+      el("div", { class: "carte" },
+        el("div", { class: "centre" }, el("span", { class: "avatar grand" }, icone("user")), el("h1", { text: inscription ? "Créer un compte" : "Connexion" }),
+          el("p", { class: "sous", text: inscription ? "Rejoins ton club sur AvironLog." : "Retrouve ton carnet et ton classement." })),
+        form,
+        el("button", { type: "button", class: "lien-bouton", text: inscription ? "J'ai déjà un compte" : "Créer un compte", onclick: () => { saisie.nom = nom.value; inscription = !inscription; dessiner(); } }),
+        etat.mode === "demo" ? el("p", { class: "aide", text: "Mode démo (aucun serveur détecté) : le mot de passe n'est pas vérifié, les données restent sur cet appareil." }) : null));
+    if (msgErr) erreurs.focus();
+  }
+  dessiner();
+  vueDans(conteneur, "Connexion");
+}
+
+/* ---------- Accueil ---------- */
+function vueAccueil() {
+  const recents = etat.seances.slice().sort(parDateDesc).slice(0, etat.voirPlusAccueil ? 10 : 4);
+  const btnPlus = el("button", { type: "button", class: "btn sec", text: etat.voirPlusAccueil ? "Afficher moins" : "Afficher plus", onclick: () => { etat.voirPlusAccueil = !etat.voirPlusAccueil; vueAccueil(); } });
+  vueDans(el("div", { class: "vue" },
+    el("div", { class: "entete-page" }, el("h1", { text: "Le club" }), el("p", { class: "sous", text: `Salut ${etat.user.nom.split(" ")[0]}, qui va battre un record aujourd'hui ?` })),
+    el("section", { class: "section", "aria-labelledby": "t-pod" }, el("h2", { id: "t-pod", text: "Classement du mois" }), podium()),
+    el("section", { class: "section", "aria-labelledby": "t-new" }, el("h2", { id: "t-new", text: "Nouveaux records" }),
+      el("div", { class: "grille-2" }, nouveauxRecords(etat.seances, 6).map((r) => tuileRecord(r)))),
+    el("section", { class: "carte", "aria-labelledby": "t-rec" }, el("h2", { id: "t-rec", text: "Entraînements récents" }),
+      recents.length ? el("ul", { class: "liste" }, recents.map((s) => ligneSeance(s, { nom: true }))) : el("p", { class: "sous", text: "Aucun entraînement pour l'instant." }),
+      el("div", { class: "rangee-actions" }, btnPlus)),
+    boutonNouvelle()), "Le club");
+}
+
+/* ---------- Mes entraînements ---------- */
+const TRIS = {
+  recent: ["Plus récents", parDateDesc],
+  distance: ["Distance", (a, b) => b.distanceM - a.distanceM],
+  split: ["Meilleure allure", (a, b) => a.splitSec - b.splitSec],
+  duree: ["Durée", (a, b) => b.dureeSec - a.dureeSec],
+};
+function vueEntrainements() {
+  const mes = etat.seances.filter((s) => s.membre === etat.user.nom);
+  if (!mes.length) {
+    return vueDans(el("div", { class: "vue" }, el("h1", { text: "Entraînements" }),
+      el("div", { class: "carte vide" }, icone("list"), el("h2", { text: "Ton carnet est vide" }),
+        el("p", { class: "sous", text: "Enregistre ta première séance pour suivre tes progrès et te comparer au club." }), boutonNouvelle())), "Entraînements");
+  }
+  const liste = el("ul", { class: "liste" });
+  const compte = el("p", { class: "aide", role: "status" });
+  const select = el("select", { id: "tri", onchange: (e) => { etat.tri = e.target.value; dessiner(); } }, Object.entries(TRIS).map(([k, [l]]) => el("option", { value: k, text: l, selected: k === etat.tri })));
+  const filtre = el("select", { id: "filtre", onchange: (e) => { etat.filtre = e.target.value; dessiner(); } },
+    el("option", { value: "tous", text: "Toutes", selected: etat.filtre === "tous" }),
+    el("optgroup", { label: "Catégorie" }, ["indoor", "outdoor"].map((c) => el("option", { value: "cat:" + c, text: libCat(c), selected: etat.filtre === "cat:" + c }))),
+    el("optgroup", { label: "Type" }, TYPES.map((t) => el("option", { value: "type:" + t, text: t, selected: etat.filtre === "type:" + t }))));
+  const passe = (x) => etat.filtre === "tous" || (etat.filtre.startsWith("cat:") ? x.categorie === etat.filtre.slice(4) : x.type === etat.filtre.slice(5));
+  function dessiner() {
+    const l = mes.filter(passe).sort(TRIS[etat.tri][1]);
+    compte.textContent = `${l.length} séance${l.length > 1 ? "s" : ""} affichée${l.length > 1 ? "s" : ""} sur ${mes.length}`;
+    liste.replaceChildren(...(l.length ? l.map((x) => ligneSeance(x, { modifier: true })) : [el("li", { class: "sous", text: "Aucune séance ne correspond à ce filtre." })]));
+  }
+  dessiner();
+  vueDans(el("div", { class: "vue" },
+    el("div", { class: "entete-page" }, el("h1", { text: "Entraînements" }), el("p", { class: "sous", text: `${mes.length} séance${mes.length > 1 ? "s" : ""} · ${fmtDist(mes.reduce((t, x) => t + x.distanceM, 0))} au total` })),
+    el("section", { class: "carte", "aria-labelledby": "t-ent" },
+      el("div", { class: "carte-tete" }, el("h2", { id: "t-ent", text: "Entraînements récents" })),
+      el("div", { class: "deux" }, el("div", { class: "champ" }, el("label", { for: "filtre", text: "Filtrer" }), filtre), el("div", { class: "champ" }, el("label", { for: "tri", text: "Trier par" }), select)),
+      compte, liste),
+    boutonNouvelle()), "Entraînements");
+}
+
+/* ---------- Records ---------- */
+function vueRecords() {
+  const perso = calculerRecords(etat.seances.filter((s) => s.membre === etat.user.nom));
+  const club = calculerRecords(etat.seances);
+  vueDans(el("div", { class: "vue" }, el("h1", { text: "Records" }),
+    el("section", { class: "section", "aria-labelledby": "t-perso" }, el("h2", { id: "t-perso", text: "Records personnels" }), el("div", { class: "grille-2 large" }, perso.map((r) => tuileRecord(r, { sansNom: true })))),
+    el("section", { class: "section", "aria-labelledby": "t-club" }, el("h2", { id: "t-club", text: "Records du club" }), el("div", { class: "grille-2 large" }, club.map((r) => tuileRecord(r, { avatar: true }))))), "Records");
+}
+
+/* ---------- Profil ---------- */
+function appliquerTheme(choix) {
+  if (choix === "auto") { delete document.documentElement.dataset.theme; sansStockage(CLE_THEME); }
+  else { document.documentElement.dataset.theme = choix; ecrire(CLE_THEME, choix); }
+}
+const DESIGNS = [["a", "A · Apple"], ["b", "B · Compétition"], ["c", "C · Lac"]];
+function appliquerDesign(d) {
+  ecrire("avironlog-design", d); document.documentElement.dataset.design = d;
+  let l = document.getElementById("design-css");
+  if (d === "a") { if (l) l.remove(); return; }
+  if (!l) { l = document.createElement("link"); l.rel = "stylesheet"; l.id = "design-css"; document.head.append(l); }
+  l.href = "design-" + d + ".css";
+}
+function vueProfil() {
+  const u = etat.user;
+  const mes = etat.seances.filter((s) => s.membre === u.nom).sort(parDateDesc);
+  const detenus = calculerRecords(etat.seances).filter((r) => r.seance && r.seance.membre === u.nom);
+  const recents = mes.slice(0, etat.voirPlus ? 20 : 4);
+  const themeActuel = lire(CLE_THEME, "auto");
+  const seg = el("div", { class: "segment", role: "group", "aria-label": "Apparence" }, [["auto", "Auto"], ["light", "Clair"], ["dark", "Sombre"]].map(([k, l]) =>
+    el("button", { type: "button", "aria-pressed": String(k === themeActuel), text: l, onclick: () => { appliquerTheme(k); seg.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.textContent === l))); } })));
+  vueDans(el("div", { class: "vue" },
+    el("div", { class: "carte" },
+      el("div", { class: "carte-tete" }, avatar(u.nom, "grand"),
+        el("div", {}, el("h1", { text: u.nom }), el("p", { class: "sous", text: `${u.club || "Club"} · ${u.niveau}` }))),
+      el("div", { class: "bandeau" }, detenus.length ? el("span", { class: "pile", "aria-hidden": "true" }, detenus.slice(0, 3).map(() => el("span", { class: "avatar" }, icone("trophy")))) : null,
+        el("span", { text: detenus.length ? `Détient ${detenus.length} record${detenus.length > 1 ? "s" : ""} du club` : "Aucun record du club pour l'instant" }))),
+    el("section", { class: "carte", "aria-labelledby": "t-pr" },
+      el("div", { class: "carte-tete" }, el("h2", { id: "t-pr", text: "Entraînements récents" }), el("a", { class: "lien-bouton", href: "#entrainements", text: "Modifier" })),
+      recents.length ? el("ul", { class: "liste" }, recents.map((s) => ligneSeance(s))) : el("p", { class: "sous", text: "Aucun entraînement enregistré." }),
+      mes.length > 4 ? el("div", { class: "rangee-actions" }, el("button", { type: "button", class: "btn sec", text: etat.voirPlus ? "Afficher moins" : "Afficher plus", onclick: () => { etat.voirPlus = !etat.voirPlus; vueProfil(); } })) : null,
+      boutonNouvelle()),
+    el("section", { class: "carte", "aria-labelledby": "t-reg" }, el("h2", { id: "t-reg", text: "Réglages" }),
+      el("div", { class: "rangee-reglage" }, el("span", { class: "etiquette", text: "Apparence" }), seg),
+      el("div", { class: "rangee-reglage" }, el("span", { class: "etiquette", id: "l-design", text: "Design" }), el("div", { class: "segment", role: "group", "aria-labelledby": "l-design" }, DESIGNS.map(([k, l]) =>
+        el("button", { type: "button", "aria-pressed": String(document.documentElement.dataset.design === k), text: l, onclick: (e) => { appliquerDesign(k); e.target.parentElement.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b === e.target))); } })))),
+      el("p", { class: "aide", text: etat.mode === "serveur" ? "Connecté au serveur du club." : "Mode démo : les données de ton profil restent sur cet appareil." }),
+      el("button", { type: "button", class: "btn sec plein", text: "Se déconnecter", onclick: async () => { try { await api.logout(); } catch (e) { /* on déconnecte quand même côté écran */ } etat.user = null; aller("#connexion"); } }))), "Profil");
+}
+
+/* ---------- Détail ---------- */
+function vueDetail(id) {
+  const s = etat.seances.find((x) => String(x.id) === String(id));
+  if (!s) return vueDans(el("div", { class: "carte vide" }, el("h1", { text: "Séance introuvable" }), el("a", { class: "btn", href: "#accueil", text: "Retour à l'accueil" })), "Introuvable");
+  const memes = etat.seances.filter((x) => x.categorie === s.categorie && x.type === s.type);
+  const moy = memes.reduce((t, x) => t + x.splitSec, 0) / memes.length, diff = s.splitSec - moy;
+  const l = (k, v) => el("div", {}, el("dt", { text: k }), el("dd", { text: v }));
+  const lignes = [l("Date", fmtDateLongue(s.date)), l("Rameur", `${s.membre} (${s.niveau})`), l("Type", `${s.type} · ${libCat(s.categorie)}`), l("Durée", fmtTemps(s.dureeSec)), l("Distance", fmtDist(s.distanceM)),
+    l("Cadence", s.cadence + " c/min"), l("Allure", fmtSplit(s.splitSec) + " /500 m"), l("Parcours", s.parcours), l("Bateau", s.bateau)];
+  if (s.categorie === "outdoor") lignes.push(l("Météo", s.meteo));
+  if (s.notes) lignes.push(l("Notes", s.notes));
+  const sim = memes.filter((x) => x.id !== s.id).sort(parDateDesc).slice(0, 3);
+  vueDans(el("div", { class: "vue" },
+    el("button", { type: "button", class: "lien-retour", onclick: () => history.back() }, icone("back"), "Retour"),
+    el("h1", { text: `${s.type} · ${fmtDist(s.distanceM)}` }),
+    el("section", { class: "carte" }, el("dl", { class: "detail" }, lignes)),
+    el("section", { class: "carte", "aria-labelledby": "t-cmp" }, el("h2", { id: "t-cmp", text: "Comparaison" }),
+      el("p", { text: Math.abs(diff) < 0.05 ? "Pile dans la moyenne du club pour ce type de séance." : `${Math.abs(diff).toFixed(1)} s ${diff < 0 ? "plus rapide" : "plus lent"} /500 m que la moyenne du club (${fmtSplit(moy)}).` })),
+    sim.length ? el("section", { class: "carte", "aria-labelledby": "t-sim" }, el("h2", { id: "t-sim", text: "Séances similaires" }), el("ul", { class: "liste" }, sim.map((x) => ligneSeance(x, { nom: true })))) : null), "Séance");
+}
+
+/* ---------- Formulaire (ajout et modification) ---------- */
+function vueFormulaire(id) {
+  const ex = id ? etat.seances.find((s) => String(s.id) === String(id) && s.membre === etat.user.nom) : null;
+  if (id && !ex) return vueDans(el("div", { class: "carte vide" }, el("h1", { text: "Séance introuvable" }), el("a", { class: "btn", href: "#entrainements", text: "Mes entraînements" })), "Introuvable");
+  const aujourdhui = new Date().toISOString().slice(0, 10);
+  let cat = ex ? ex.categorie : "indoor";
+  const champ = (cid, lib, input, aide) => el("div", { class: "champ" }, el("label", { for: cid, text: lib }), input, aide ? el("span", { class: "aide", text: aide }) : null);
+  const f = {
+    type: el("select", { id: "type" }, TYPES.map((t) => el("option", { value: t, text: t, selected: ex && ex.type === t }))),
+    date: el("input", { id: "date", type: "date", max: aujourdhui, value: ex ? ex.date : aujourdhui }),
+    min: el("input", { id: "min", type: "number", inputmode: "numeric", min: "0", max: "600", placeholder: "ex. 7", value: ex ? Math.floor(ex.dureeSec / 60) : null }),
+    sec: el("input", { id: "sec", type: "number", inputmode: "numeric", min: "0", max: "59", value: ex ? ex.dureeSec % 60 : "0" }),
+    dist: el("input", { id: "dist", type: "number", inputmode: "numeric", min: "100", max: "60000", step: "10", placeholder: "ex. 2000", value: ex ? ex.distanceM : null }),
+    cad: el("input", { id: "cad", type: "number", inputmode: "numeric", min: "10", max: "60", placeholder: "ex. 28", value: ex ? ex.cadence : null }),
+    parcours: el("input", { id: "parcours", type: "text", maxlength: "60", placeholder: "ex. Lac Léman : Morges – Saint-Prex", value: ex && ex.categorie === "outdoor" ? ex.parcours : null }),
+    bateau: el("select", { id: "bateau" }, BATEAUX.map((t) => el("option", { value: t, text: t, selected: ex && ex.bateau === t }))),
+    meteo: el("select", { id: "meteo" }, el("option", { value: "", text: "Non précisée" }), METEOS.map((t) => el("option", { value: t, text: t, selected: ex && ex.meteo === t }))),
+    notes: el("textarea", { id: "notes", maxlength: "200", placeholder: "Comment s'est passée la séance ?", text: ex ? ex.notes : "" }),
+  };
+  const eau = el("fieldset", { hidden: cat === "indoor" }, el("legend", { class: "etiquette", text: "Sur l'eau" }), champ("parcours", "Parcours / destination", f.parcours), el("div", { class: "deux" }, champ("bateau", "Bateau", f.bateau), champ("meteo", "Météo (facultatif)", f.meteo)));
+  const erreurs = el("div", { class: "erreurs", id: "erreurs", tabindex: "-1", hidden: true });
+  const sugg = el("section", { class: "section", "aria-live": "polite" });
+  const bIn = el("button", { type: "button", role: "radio", "aria-checked": String(cat === "indoor"), text: "Indoor", onclick: () => choisir("indoor") });
+  const bOut = el("button", { type: "button", role: "radio", "aria-checked": String(cat === "outdoor"), text: "Sur l'eau", onclick: () => choisir("outdoor") });
+  function choisir(c) { cat = c; bIn.setAttribute("aria-checked", String(c === "indoor")); bOut.setAttribute("aria-checked", String(c === "outdoor")); eau.hidden = c === "indoor"; majSugg(); }
+  function majSugg() {
+    const l = etat.seances.filter((s) => s.categorie === cat && s.type === f.type.value && (!ex || s.id !== ex.id)).sort((a, b) => (b.membre === etat.user.nom) - (a.membre === etat.user.nom) || parDateDesc(a, b)).slice(0, 3);
+    sugg.replaceChildren(l.length ? el("div", { class: "carte" }, el("h2", { text: "Séances similaires" }), el("ul", { class: "liste" }, l.map((s) => ligneSeance(s, { nom: true })))) : el("p", { class: "sous", text: "Aucune séance similaire pour l'instant." }));
+  }
+  f.type.addEventListener("change", majSugg);
+  function valider() {
+    const e = [], dm = Number(f.min.value || 0), ds = Number(f.sec.value || 0), dist = Number(f.dist.value), cad = Number(f.cad.value);
+    if (!f.date.value || f.date.value > aujourdhui) e.push(["date", "La date est obligatoire et ne peut pas être dans le futur."]);
+    if (!(dm * 60 + ds > 0) || dm > 600 || ds > 59 || dm < 0 || ds < 0) e.push(["min", "Indique une durée valide (secondes entre 0 et 59)."]);
+    if (!(dist >= 100 && dist <= 60000)) e.push(["dist", "La distance doit être comprise entre 100 et 60 000 m."]);
+    if (!(cad >= 10 && cad <= 60)) e.push(["cad", "La cadence doit être comprise entre 10 et 60 coups/min."]);
+    if (cat === "outdoor" && f.parcours.value.trim().length < 3) e.push(["parcours", "Indique le parcours ou la destination."]);
+    return e;
+  }
+  function montrer(e) {
+    erreurs.hidden = false;
+    erreurs.replaceChildren(el("b", { text: `${e.length} point${e.length > 1 ? "s" : ""} à corriger :` }), el("ul", {}, e.map(([cid, msg]) => el("li", {}, el("a", { href: "#" + cid, text: msg, onclick: (c) => { c.preventDefault(); const n = document.getElementById(cid); if (n) n.focus(); } })))));
+    e.forEach(([cid]) => { const n = document.getElementById(cid); if (n) n.setAttribute("aria-invalid", "true"); });
+    erreurs.focus();
+  }
+  const envoyer = el("button", { type: "submit", class: "btn plein", text: ex ? "Enregistrer les modifications" : "Enregistrer la séance" });
+  const form = el("form", { novalidate: true, "aria-describedby": "erreurs", onsubmit: async (ev) => {
+    ev.preventDefault();
+    Object.values(f).forEach((x) => x.removeAttribute("aria-invalid"));
+    const e = valider(); if (e.length) return montrer(e);
+    erreurs.hidden = true;
+    const out = cat === "outdoor";
+    const payload = { categorie: cat, type: f.type.value, date: f.date.value, dureeSec: Number(f.min.value || 0) * 60 + Number(f.sec.value || 0), distanceM: Number(f.dist.value), cadence: Number(f.cad.value),
+      parcours: out ? f.parcours.value.trim() : undefined, bateau: out ? f.bateau.value : undefined, meteo: out ? f.meteo.value : undefined, notes: f.notes.value.trim() };
+    envoyer.disabled = true; envoyer.textContent = "Enregistrement…";
+    const avant = calculerRecords(etat.seances);
+    try {
+      const s = ex ? await api.modifier(ex.id, payload) : await api.ajouter(payload);
+      etat.seances = await api.seances();
+      const apres = calculerRecords(etat.seances);
+      const battus = apres.filter((r, i) => r.seance && String(r.seance.id) === String(s.id) && (!avant[i].seance || String(avant[i].seance.id) !== String(s.id)));
+      vueSucces(s, battus, !!ex);
+    } catch (er) {
+      envoyer.disabled = false; envoyer.textContent = ex ? "Enregistrer les modifications" : "Enregistrer la séance";
+      if (er.status === 401) { etat.user = null; return aller("#connexion"); }
+      montrer(er.champs ? Object.entries(er.champs).map(([k, v]) => [k, er.message + " (" + v + ")"]) : [["", er.message]]);
+    }
+  } },
+    erreurs,
+    el("div", { class: "champ" }, el("span", { class: "etiquette", id: "l-cat", text: "Catégorie" }), el("div", { class: "segment", role: "radiogroup", "aria-labelledby": "l-cat" }, bIn, bOut)),
+    el("div", { class: "deux" }, champ("type", "Type de séance", f.type), champ("date", "Date", f.date)),
+    el("fieldset", {}, el("legend", { class: "etiquette", text: "Durée" }), el("div", { class: "deux" }, champ("min", "Minutes", f.min), champ("sec", "Secondes", f.sec))),
+    el("div", { class: "deux" }, champ("dist", "Distance (m)", f.dist), champ("cad", "Cadence (coups/min)", f.cad)),
+    eau, champ("notes", "Notes (facultatif)", f.notes),
+    el("p", { class: "aide", text: "L'allure /500 m est calculée automatiquement." }), envoyer);
+  const dialogue = ex ? el("dialog", { "aria-labelledby": "t-sup" },
+    el("form", { method: "dialog", onsubmit: (e) => e.preventDefault() },
+      el("h2", { id: "t-sup", text: "Supprimer cette séance ?" }), el("p", { class: "sous", text: "Cette action est définitive." }),
+      el("button", { type: "button", class: "btn danger plein", text: "Supprimer", onclick: async () => {
+        try { await api.supprimer(ex.id); etat.seances = await api.seances(); dialogue.close(); aller("#entrainements"); } catch (er) { dialogue.close(); montrer([["", er.message]]); }
+      } }),
+      el("button", { type: "button", class: "btn sec plein", text: "Annuler", onclick: () => dialogue.close() }))) : null;
+  vueDans(el("div", { class: "vue" },
+    el("button", { type: "button", class: "lien-retour", onclick: () => history.back() }, icone("back"), "Retour"),
+    el("h1", { text: ex ? "Modifier la séance" : "Nouvel entraînement" }),
+    el("section", { class: "carte" }, form),
+    ex ? el("button", { type: "button", class: "btn danger plein", text: "Supprimer la séance", onclick: () => dialogue.showModal() }) : null,
+    dialogue, sugg), ex ? "Modifier" : "Nouvel entraînement");
+  choisir(cat);
+}
+function vueSucces(s, battus, modif) {
+  vueDans(el("div", { class: "vue" }, el("section", { class: "carte succes", role: "status" }, coche(), el("h1", { text: modif ? "Séance modifiée" : "Séance enregistrée !" }),
+    el("p", { class: "sous", text: `${s.type} · ${fmtDist(s.distanceM)} · ${fmtSplit(s.splitSec)} /500 m` }),
+    battus.map((r) => el("span", { class: "etiquette-record", text: "Nouveau record du club : " + r.def.titre })),
+    el("div", { class: "rangee-actions" }, el("a", { class: "btn", href: "#seance/" + s.id, text: "Voir le détail" }), el("a", { class: "btn sec", href: "#entrainements", text: "Mes entraînements" })))), "Enregistré");
+}
+
+/* ---------- Écran TV (public, pas de connexion) ---------- */
+function vueTv() {
+  const l = etat.seances, m = seancesDuMois(l), dist = m.reduce((t, s) => t + s.distanceM, 0);
+  const heure = (etat.majTv || new Date()).toLocaleTimeString("fr-CH", { hour: "2-digit", minute: "2-digit" });
+  const clas = classement(l).slice(0, 5);
+  vueDans(el("div", { class: "vue" },
+    el("div", { class: "tv-haut" }, el("h1", { text: "Club d'aviron" }), el("span", { class: "sous", text: "Mis à jour à " + heure })),
+    el("div", { class: "tv-grille" },
+      el("div", { class: "tv-col" },
+        el("section", { class: "section", "aria-labelledby": "tv-r" }, el("h2", { id: "tv-r", text: "Records du club" }), el("div", { class: "liste" }, calculerRecords(l).slice(0, 5).map((r) => tuileRecord(r, { avatar: true })))),
+        el("section", { class: "carte", "aria-labelledby": "tv-e" }, el("h2", { id: "tv-e", text: "Entraînements récents" }), el("ul", { class: "liste" }, l.slice().sort(parDateDesc).slice(0, 4).map((s) => ligneSeance(s, { nom: true }))))),
+      el("div", { class: "tv-col" },
+        el("section", { class: "carte", "aria-labelledby": "tv-d" }, el("h2", { id: "tv-d", text: "Distance du mois" }), el("p", { class: "grand-chiffre", text: fmtDist(dist) }), el("p", { class: "sous", text: `${m.length} séances sur 30 jours` })),
+        el("section", { class: "carte", "aria-labelledby": "tv-c" }, el("h2", { id: "tv-c", text: "Classement du mois" }),
+          clas.length ? el("ol", { class: "liste" }, clas.map((c, i) => el("li", { class: "tuile avec-avatar" }, avatar(c.nom, "moyen"), el("div", { class: "corps" }, el("span", { class: "valeur", text: `${i + 1}. ${c.nom}` }), el("span", { class: "qui", text: `${c.n} séance${c.n > 1 ? "s" : ""} · ${c.niveau}` }))))) : el("p", { class: "sous", text: "Aucune séance ce mois-ci." }))))), "Écran du club");
+}
+async function rafraichirTv() {
+  try { etat.seances = await api.seances(); etat.majTv = new Date(); if (location.hash === "#tv") { vueTv(); } } catch (e) { /* on garde l'affichage précédent */ }
+}
+
+/* ---------- Démarrage ---------- */
+function vueErreur(msg) {
+  const r = racine(); r.replaceChildren(el("div", { class: "carte carte-erreur vue", role: "alert" }, el("h2", { text: "Impossible de charger les séances" }), el("p", { class: "sous", text: msg }), el("button", { type: "button", class: "btn", text: "Réessayer", onclick: demarrer })));
+  r.removeAttribute("aria-busy");
+}
+async function demarrer() {
+  racine().setAttribute("aria-busy", "true");
+  try {
+    etat.mode = await api.init();
+    etat.user = await api.me();
+    etat.seances = await api.seances();
+  } catch (e) { return vueErreur("Vérifie ta connexion puis réessaie. (" + e.message + ")"); }
+  etat.majTv = new Date();
+  route();
+}
+window.addEventListener("hashchange", () => { if (etat.seances.length || etat.user) route(); });
+demarrer();
