@@ -39,6 +39,10 @@ const api = (() => {
     ajouter: (b) => req("POST", "/api/seances", b),
     modifier: (id, b) => req("PUT", "/api/seances/" + id, b),
     supprimer: (id) => req("DELETE", "/api/seances/" + id),
+    importer: (liste) => req("POST", "/api/seances/import", { seances: liste }),
+    c2Statut: () => req("GET", "/api/concept2/status"),
+    c2Sync: () => req("POST", "/api/concept2/sync", {}),
+    c2Deconnecter: () => req("POST", "/api/concept2/disconnect", {}),
   };
 
   const demo = {
@@ -68,6 +72,20 @@ const api = (() => {
       if (i < 0) throw Object.assign(new Error("Seules tes séances créées sur cet appareil sont modifiables en mode démo."), { status: 403 });
       liste[i] = { id: liste[i].id, ...construire(b, u) }; ecrire(CLES.seances, liste); return liste[i];
     },
+    async importer(liste) {
+      const u = lire(CLES.user, null), base = await donneesStatiques(), locales = lire(CLES.seances, []);
+      let ajoutees = 0, doublons = 0; const refusees = [];
+      liste.forEach((b, i) => {
+        const s = { id: "L" + Date.now() + "-" + i, ...construire(b, u), c2id: b.c2id };
+        const existe = base.concat(locales).some((x) => x.membre === u.nom && ((s.c2id && x.c2id === s.c2id) || (x.date === s.date && x.dureeSec === s.dureeSec && x.distanceM === s.distanceM)));
+        if (existe) { doublons++; return; }
+        locales.push(s); ajoutees++;
+      });
+      ecrire(CLES.seances, locales); return { ajoutees, doublons, refusees };
+    },
+    async c2Statut() { return { configure: false, lie: false, derniere: null }; },
+    async c2Sync() { throw new Error("La synchro Concept2 demande le serveur."); },
+    async c2Deconnecter() { return { ok: true }; },
     async supprimer(id) {
       const liste = lire(CLES.seances, []).filter((s) => String(s.id) !== String(id)); ecrire(CLES.seances, liste); return { ok: true };
     },
@@ -85,6 +103,7 @@ const api = (() => {
       mode = "demo"; impl = demo; return mode;
     },
     me: () => impl.me(), login: (...a) => impl.login(...a), register: (...a) => impl.register(...a), logout: () => impl.logout(),
+    importer: (l) => impl.importer(l), c2Statut: () => impl.c2Statut(), c2Sync: () => impl.c2Sync(), c2Deconnecter: () => impl.c2Deconnecter(),
     seances: () => impl.seances(), ajouter: (b) => impl.ajouter(b), modifier: (id, b) => impl.modifier(id, b), supprimer: (id) => impl.supprimer(id),
   };
 })();
