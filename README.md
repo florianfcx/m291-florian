@@ -17,34 +17,39 @@ jsp encore mais surement dans l'événementielle
 
 ## Projet : AvironLog
 
-Projet ICT 291 (M291). **Persona :** Arthur Metzner, 15 ans, rameur très compétitif (indoor et sur l'eau).
-**Tâche principale (mobile) :** enregistrer un entraînement. **Écran du club :** `#tv`.
+**Persona :** Arthur Metzner, 15 ans, rameur très compétitif (indoor et sur l'eau). **Tâche principale (mobile) :** enregistrer un entraînement. **Écran du club :** `#tv`.
 
-## Deux façons de l'utiliser
+### Deux façons de l'utiliser
 | Mode | Comment | Comptes |
 |------|---------|---------|
 | **Serveur** (vrais profils) | `node server.js` puis http://localhost:8080 | Vrais comptes : mot de passe haché (scrypt), cookie HttpOnly, données partagées dans `db.json` |
-| **Démo** (GitHub Pages, sans serveur) | Pages publie les fichiers statiques | Profil local sur l'appareil, **mot de passe non vérifié** (indiqué dans l'écran de connexion) |
+| **Démo** (GitHub Pages, sans serveur) | Pages publie les fichiers statiques | Profil local sur l'appareil, **mot de passe non vérifié** (indiqué à l'écran) |
 
-L'app détecte seule le serveur (`/api/health`). Le dossier doit rester à la racine du dépôt : `index.html`, `style.css`, `js/`, `data.json`.
-Node 18+ suffit, **aucune dépendance** (`npm install` inutile).
+L'app détecte seule le serveur (`/api/health`). Node 18+ suffit, **aucune dépendance**. Membres fictifs de démo : mot de passe `aviron2026` (ex. « Arthur Metzner »). Maximum 50 membres.
 
-Membres de démonstration (fictifs, dans `data.json`) : mot de passe `aviron2026`, par ex. « Arthur Metzner ». Maximum 50 membres.
+### Quatre designs
+Choix dans Profil > Réglages > Design, ou avec `?design=a|b|c|d`.
+- **D · Régate (défaut), non conventionnel :** la page est un plan d'eau balisé. Lignes de bouées entre les sections, angles coupés comme une étrave, et le classement est une vraie régate : un couloir par rameur, un bateau (`<progress>` natif à proue pointue) dont la longueur suit le nombre de séances. Pensé pour Arthur et lisible de loin sur la TV.
+- **A · Apple** (clair, doux), **B · Compétition** (tableau de score), **C · Lac** (calme, serif, pour tout le club).
 
-## Trois designs
-A « Apple » (défaut), B « Compétition » (tableau de score, pour Arthur), C « Lac » (calme, pour tout le club). Choix dans Profil > Réglages > Design, ou `?design=b`.
+### Concept2
+- **Import CSV** (marche aussi en mode démo) : Logbook Concept2 > Export CSV, puis Profil > « Importer depuis Concept2 ». Aperçu ligne par ligne, séances d'autres machines (BikeErg, SkiErg) ignorées, doublons repérés (même date, distance et durée, ou même `Log ID`).
+- **Synchro automatique** (serveur seulement) : liaison OAuth2 avec le Logbook, puis bouton « Synchroniser » (on peut le relancer sans créer de doublons). Il faut une clé développeur Concept2, puis :
+  `C2_CLIENT_ID=... C2_CLIENT_SECRET=... C2_REDIRECT=https://ton-site/api/concept2/callback node server.js`
+- **Honnêteté :** la synchro a été testée contre un **faux serveur Concept2** écrit pour le test, pas contre le vrai Logbook (pas de clé ici). Les noms de routes et de champs de l'API sont écrits d'après la documentation publique : à revérifier avec ta clé. Si quelque chose diffère, tout est dans `server.js` (fonctions `synchroniserC2` et `jetonC2`).
 
-## Écrans (selon les wireframes)
-Connexion · Accueil (podium « Le meilleur du club », nouveaux records, entraînements récents) · Entraînements (avec « Modifier ») · Records (personnels / club) · Profil (bandeau « Détient N records », réglages, apparence auto/clair/sombre) · Formulaire unique indoor/outdoor · Détail · Écran TV (rafraîchi toutes les 30 s).
+### Modern Web Guidance (guides appliqués)
+`<progress>` natif stylé pour la régate, transitions de vue avec focus replacé et `prefers-reduced-motion`, `<meta name="text-scale">` + tailles en `rem` (le texte suit la taille de police du système), `<dialog>` natif pour la suppression.
 
-## Sécurité côté serveur
-Mots de passe scrypt + sel, sessions aléatoires (hash en base), cookie HttpOnly + SameSite=Strict, limite de 10 essais/min, validation de chaque champ côté serveur, JSON seulement, corps limité à 20 Ko, seuls ses propres entraînements sont modifiables, CSP stricte. **Vie privée :** la lecture des séances est publique (écran TV du club), n'utilise donc pas de vrais noms sans l'accord des membres. Pour un vrai déploiement : HTTPS et sauvegarde de `db.json`.
+### Sécurité côté serveur
+Mots de passe scrypt + sel, sessions aléatoires, cookie HttpOnly + SameSite=Strict, 10 essais/min, validation de chaque champ côté serveur, JSON seulement, corps limité, seules ses propres séances sont modifiables, CSP stricte, jetons Concept2 gardés côté serveur. **Vie privée :** la lecture des séances est publique (écran TV) : pas de vrais noms sans l'accord des membres. Pour un vrai déploiement : HTTPS et sauvegarde de `db.json`.
 
-## Vérifications faites
-- Parcours testé dans Chromium (mobile 390 px, TV 1920 px, clair/sombre) : connexion, mauvais mot de passe, inscription, ajout, modification, suppression, états vide/erreur, mode démo.
-- Audit maison : contraste AA calculé sur tous les textes (hors fond dégradé du podium, calculé à la main : ≥ 5:1), cibles tactiles ≥ 44 px, noms accessibles, `lang`, `main`, un `h1` par page, pas de défilement horizontal, aucune erreur console.
-- **Lighthouse n'a pas pu être lancé ici (pas de réseau). À faire par toi :** Chrome > F12 > Lighthouse > Mobile > Accessibilité + Bonnes pratiques + Performance, sur la page servie (`node server.js`), puis note les scores ici : `____`.
+### Vérifications faites
+- Parcours testé dans Chromium (mobile 390 px, TV 1920 px, clair/sombre) : connexion, mauvais mot de passe, inscription, ajout, modification, suppression, filtre, import CSV (aperçu, doublons), synchro Concept2 (faux serveur), mode démo.
+- Audit maison : contraste AA calculé, cibles tactiles ≥ 44 px, noms accessibles, pas de défilement horizontal, aucune erreur console. Les chiffres de rang « creux » du design D sont décoratifs (`aria-hidden`).
+- **Lighthouse non lancé ici : à faire par toi** (Chrome > F12 > Lighthouse > Mobile). Scores : `____`.
 
-## Checklist du cours
-- [x] HTML/CSS/JS vanilla, `fetch()`, 4 états (squelette, succès, vide, erreur), tri, séances similaires, formulaire validé (`#erreurs`, pas d'`alert()`), micro-interactions + `prefers-reduced-motion`, responsive, icônes SVG
-- [ ] Lighthouse (voir ci-dessus) · [ ] commits parlants (règle des 3 V) · [ ] Journal IA ci-dessous
+### Checklist du cours
+- [x] HTML/CSS/JS vanilla, `fetch()`, 48 fiches, 4 états, tri **et filtre**, séances similaires, formulaire validé (`#erreurs`), micro-interactions + `prefers-reduced-motion`, responsive, icônes SVG
+- [ ] Lighthouse · [ ] commits parlants
+
