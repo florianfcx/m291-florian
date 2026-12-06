@@ -212,3 +212,20 @@ body.tv .tuile .titre, body.tv .tuile .qui { font-size: 1rem; }
 .pile:empty { display: none; }
 
 .ligne-tete h3 a { display: inline-block; padding: 14px 0; margin: -14px 0; }
+
+/* Régate : couloirs avec <progress> natif (barres de distance du mois) */
+.regate { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.couloir { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center; }
+.rang-n { font-size: 1.6rem; font-weight: 800; width: 2rem; text-align: center; color: var(--sous); font-variant-numeric: tabular-nums; }
+.couloir-corps { display: grid; gap: 6px; min-width: 0; }
+.couloir-tete { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.couloir .nom { font-weight: 650; }
+.couloir .score { color: var(--sous); font-size: .9rem; font-variant-numeric: tabular-nums; }
+.regate progress { appearance: none; border: 0 solid; inline-size: 100%; block-size: 14px; border-radius: 99px; overflow: clip; background: var(--carte-2); accent-color: var(--accent); }
+.regate progress::-webkit-progress-bar { background: transparent; }
+.regate progress::-webkit-progress-value { background: var(--accent); border-radius: 99px; transition: inline-size .6s ease; }
+.regate progress::-moz-progress-bar { background: var(--accent); border-radius: 99px; }
+.regate-bloc { display: none; }
+.imp-lib { flex: 1; }
+.ligne-tete input[type="checkbox"] { inline-size: 28px; block-size: 28px; min-block-size: 0; accent-color: var(--accent); flex: none; }
+@media (prefers-reduced-motion: reduce) { ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }

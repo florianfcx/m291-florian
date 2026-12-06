@@ -1,0 +1,104 @@
+/* DESIGN D « Régate » (par défaut) : un design non conventionnel, né de l'aviron.
+   Idée : la page est un plan d'eau balisé. Les titres sont des départs de course, les sections sont séparées par une
+   ligne de bouées (cordes de couloir), le classement est une vraie régate où chaque rameur a son couloir et son bateau
+   (barre <progress> à proue pointue). Aucune carte arrondie : des angles coupés, comme une étrave.
+   Pensé pour Arthur (compétition) et lisible de loin sur la TV du club. */
+:root[data-design="d"] {
+  --bg: #e6eee9; --carte: #f7fbf8; --carte-2: #dde8e3; --texte: #0a2330; --sous: #3d5862; --ligne: #8fb0aa;
+  --accent: #a83700; --sur-accent: #ffffff; --or: #6b3b00; --or-fond: #ffe6cf; --rayon: 0px;
+  --verre: rgb(247 251 248 / .9); --ombre: none; --coupe: 18px;
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-design="d"]:not([data-theme="light"]) {
+    --bg: #06181f; --carte: #0b2530; --carte-2: #12343f; --texte: #e8f3f0; --sous: #a3bcc1; --ligne: #2f6070;
+    --accent: #ff8a4c; --sur-accent: #1a0b00; --or: #ffc48f; --or-fond: #3a2008; --verre: rgb(11 37 48 / .9);
+  }
+}
+:root[data-design="d"][data-theme="dark"] {
+  --bg: #06181f; --carte: #0b2530; --carte-2: #12343f; --texte: #e8f3f0; --sous: #a3bcc1; --ligne: #2f6070;
+  --accent: #ff8a4c; --sur-accent: #1a0b00; --or: #ffc48f; --or-fond: #3a2008; --verre: rgb(11 37 48 / .9);
+}
+
+/* Plan d'eau : lignes de couloir discrètes en fond */
+[data-design="d"] body { background-image: repeating-linear-gradient(0deg, transparent 0 79px, color-mix(in srgb, var(--ligne) 38%, transparent) 79px 80px); background-attachment: fixed; }
+
+/* Titres : départs de course */
+[data-design="d"] h1 { font-size: clamp(2.4rem, 1.2rem + 7vw, 4.4rem); line-height: .95; text-transform: uppercase; letter-spacing: -.035em; font-weight: 900; }
+[data-design="d"] .entete-page { padding-block-end: 14px; border-block-end: 3px solid var(--texte); }
+[data-design="d"] h2 { font-size: .85rem; text-transform: uppercase; letter-spacing: .14em; font-weight: 800; color: var(--texte); }
+/* Section = ligne de bouées */
+[data-design="d"] .section > h2, [data-design="d"] .carte > h2, [data-design="d"] .carte-tete > h2 { display: flex; align-items: center; gap: 12px; }
+[data-design="d"] .section > h2::after, [data-design="d"] .carte > h2::after, [data-design="d"] .carte-tete > h2::after {
+  content: ""; flex: 1; block-size: 8px; min-inline-size: 30px;
+  background: radial-gradient(circle, var(--accent) 3.5px, transparent 4px) 0 50% / 18px 8px repeat-x;
+}
+[data-design="d"] .carte-tete > h2 { flex: 1; }
+
+/* Formes : angles coupés (étrave), pas de coins ronds */
+[data-design="d"] .carte, [data-design="d"] .tuile, [data-design="d"] .ligne, [data-design="d"] .bandeau, [data-design="d"] .marche, [data-design="d"] dialog {
+  border-radius: 0; box-shadow: none; clip-path: polygon(0 0, calc(100% - var(--coupe)) 0, 100% var(--coupe), 100% 100%, 0 100%);
+}
+[data-design="d"] .carte { background: var(--carte); border: 0; border-block-start: 4px solid var(--texte); }
+[data-design="d"] .carte .ligne, [data-design="d"] .carte .tuile { --coupe: 12px; }
+[data-design="d"] .tuile { background: var(--carte); border-block-start: 3px solid var(--texte); min-height: 120px; }
+[data-design="d"] .carte .tuile, [data-design="d"] .carte .ligne { background: var(--carte-2); border-block-start: 0; }
+[data-design="d"] .tuile .titre { text-transform: uppercase; letter-spacing: .09em; font-size: .72rem; font-weight: 800; color: var(--sous); }
+[data-design="d"] .tuile .valeur, [data-design="d"] .stats-ligne dd, [data-design="d"] .score, [data-design="d"] .grand-chiffre { font-family: var(--mono); font-weight: 800; letter-spacing: -.03em; }
+[data-design="d"] .tuile .valeur { font-size: 1.85rem; }
+[data-design="d"] .tuile.vide-t .valeur { font-size: 1rem; font-family: inherit; }
+[data-design="d"] .ligne { padding: 14px 16px; }
+[data-design="d"] .ligne-tete h3 { text-transform: uppercase; letter-spacing: .02em; font-weight: 800; }
+[data-design="d"] .avatar, [data-design="d"] .avatar.moyen, [data-design="d"] .avatar.grand, [data-design="d"] .avatar.petit { border-radius: 0; clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%); }
+[data-design="d"] #nav .avatar-nav .avatar { clip-path: none; }
+[data-design="d"] .etiquette-record { border-radius: 0; text-transform: uppercase; letter-spacing: .08em; font-weight: 800; }
+
+/* Navigation : portique de départ */
+[data-design="d"] #nav { border-radius: 0; background: var(--verre); border: 0; border-block-end: 3px solid var(--texte); box-shadow: none; padding: 4px 6px; max-width: 760px; }
+[data-design="d"] .barre-haut { padding: 0; }
+[data-design="d"] #nav a { border-radius: 0; position: relative; }
+[data-design="d"] #nav .logo { border-radius: 0; background: var(--accent); color: var(--sur-accent); clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%); }
+[data-design="d"] #nav a[aria-current="page"]:not(.logo) { background: transparent; color: var(--texte); }
+[data-design="d"] #nav a[aria-current="page"]:not(.logo)::before { content: ""; position: absolute; inset-block-start: -4px; inset-inline: 10px; block-size: 6px; background: var(--accent); }
+[data-design="d"] #nav .avatar-nav { background: transparent; border-radius: 0; }
+
+/* Boutons et champs */
+[data-design="d"] .btn { border-radius: 0; text-transform: uppercase; letter-spacing: .09em; font-weight: 800; clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%); }
+[data-design="d"] .btn.sec { background: transparent; color: var(--texte); box-shadow: inset 0 0 0 2px var(--texte); }
+[data-design="d"] .btn.danger { background: transparent; color: var(--erreur); box-shadow: inset 0 0 0 2px var(--erreur); }
+[data-design="d"] input, [data-design="d"] select, [data-design="d"] textarea { border-radius: 0; background: var(--carte-2); border: 0; border-block-end: 3px solid var(--texte); }
+[data-design="d"] .carte input, [data-design="d"] .carte select, [data-design="d"] .carte textarea { background: var(--bg); }
+[data-design="d"] .segment, [data-design="d"] .segment button { border-radius: 0; }
+[data-design="d"] .segment { box-shadow: inset 0 0 0 2px var(--texte); background: transparent; padding: 2px; }
+[data-design="d"] .segment button[aria-checked="true"], [data-design="d"] .segment button[aria-pressed="true"] { background: var(--texte); color: var(--bg); box-shadow: none; }
+[data-design="d"] .erreurs { border-radius: 0; }
+[data-design="d"] dialog { border: 3px solid var(--texte); }
+
+/* La régate : le classement devient une course */
+[data-design="d"] .podium-bloc { display: none; }
+[data-design="d"] .regate-bloc { display: grid; }
+[data-design="d"] .regate { gap: 0; }
+[data-design="d"] .couloir { padding-block: 12px; border-block-end: 2px dashed var(--ligne); }
+[data-design="d"] .couloir:last-child { border-block-end: 0; }
+[data-design="d"] .rang-n { font-size: 2.8rem; font-weight: 900; line-height: .9; inline-size: 2.4rem; color: transparent; -webkit-text-stroke: 2px var(--texte); }
+[data-design="d"] .couloir:first-child .rang-n { color: var(--accent); -webkit-text-stroke: 0; }
+[data-design="d"] .couloir .nom { text-transform: uppercase; letter-spacing: .03em; font-weight: 800; }
+[data-design="d"] .regate progress { block-size: 22px; border-radius: 0; background: linear-gradient(var(--ligne), var(--ligne)) 0 50% / 100% 2px no-repeat, var(--carte-2); }
+[data-design="d"] .regate progress::-webkit-progress-bar { background: transparent; }
+[data-design="d"] .regate progress::-webkit-progress-value { background: var(--sous); border-radius: 0; clip-path: polygon(0 12%, calc(100% - 16px) 12%, 100% 50%, calc(100% - 16px) 88%, 0 88%); }
+[data-design="d"] .regate progress::-moz-progress-bar { background: var(--sous); border-radius: 0; clip-path: polygon(0 12%, calc(100% - 16px) 12%, 100% 50%, calc(100% - 16px) 88%, 0 88%); }
+[data-design="d"] .couloir:first-child progress::-webkit-progress-value { background: var(--accent); }
+[data-design="d"] .couloir:first-child progress::-moz-progress-bar { background: var(--accent); }
+
+/* Transition entre écrans : le « bateau » passe de gauche à droite */
+@keyframes nage { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+[data-design="d"]::view-transition-old(root) { animation: none; }
+[data-design="d"]::view-transition-new(root) { animation: nage .4s ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  [data-design="d"]::view-transition-old(*), [data-design="d"]::view-transition-new(*) { animation: none !important; }
+}
+
+/* Écran TV */
+[data-design="d"] body.tv h1 { font-size: clamp(3rem, 4vw, 5rem); }
+[data-design="d"] body.tv .regate progress { block-size: 34px; }
+[data-design="d"] body.tv .rang-n { font-size: 4rem; inline-size: 3.4rem; }
