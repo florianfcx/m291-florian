@@ -1,0 +1,28 @@
+[
+    {
+        "id": 1,
+        "titre": "Taboulé",
+        "Nbr de personnes": 4,
+        "temps de preparation (en minutes)": 20,
+        "vegetarien": true,
+        "dificutlté": "facille"
+    }
+
+    {
+        "id": 2,
+        "titre": "Taboulé",
+        "Nbr de personnes": 4,
+        "temps de preparation (en minutes)": 20,
+        "vegetarien": true,
+        "dificutlté": "facille"
+    }
+
+    {
+        "id": 1,
+        "titre": "Taboulé",
+        "Nbr de personnes": 4,
+        "temps de preparation (en minutes)": 20,
+        "vegetarien": true,
+        "dificutlté": "facille"
+    }
+]

@@ -1,0 +1,16 @@
+[
+  {
+    "id": 1,
+    "titre": "La Haine",
+    "duree": 96,
+    "langue": "français",
+    "sousTitres": false
+  },
+  {
+    "id": 2,
+    "titre": "Paradise Lost",
+    "duree": 112,
+    "langue": "suisse allemand",
+    "sousTitres": true
+  }
+]

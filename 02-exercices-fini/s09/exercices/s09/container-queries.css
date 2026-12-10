@@ -1,0 +1,429 @@
+/* ============================================
+   S09-AV1 — Container Queries
+   Composants réactifs basés sur leur conteneur,
+   non sur la largeur globale de la fenêtre.
+   ============================================ */
+
+/* ============================================
+   Étape 1 : Déclaration du parent comme conteneur
+   ============================================ */
+
+/* Le wrapper de la section (qui a déjà container-type: inline-size) */
+.card-container {
+  container-type: inline-size; /* Conteneur réactif basé sur sa propre largeur */
+  container-name: card-container; /* Nom du conteneur */
+}
+
+/* Alternative pour des containers multiples */
+.section-home {
+  container-type: inline-size;
+  container-name: home-section;
+}
+
+/* ============================================
+   Étape 2 : Styles basés sur la taille du conteneur
+   ============================================ */
+
+/* Carte d'exercice (session) */
+.card-exercise {
+  /* CONTAINER QUERY : le conteneur a moins de 400px */
+  @container card-container (max-width: 399px) {
+    /* Version mobile (verticale) */
+    display: grid;
+    grid-template-areas:
+      "header header"
+      "image image"
+      "detail detail"
+      "footer footer";
+    
+    /* Header : photo et titre côte à côte */
+    .card-header {
+      grid-area: header;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 12px 0;
+    }
+    
+    /* Photo de gauche */
+    .card-image {
+      width: 64px;
+      height: 64px;
+      border-radius: 12px;
+    }
+    
+    /* Titre à droite */
+    .card-title {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+    
+    /* Détails en dessous (verticaux) */
+    .card-details {
+      grid-area: detail;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px 0;
+    }
+    
+    /* Footer tout en bas (horizontal) */
+    .card-footer {
+      grid-area: footer;
+      display: flex;
+      flex-direction: row;
+      gap: 8px;
+      padding: 12px 0;
+    }
+  }
+  
+  /* CONTAINER QUERY : le conteneur a 400px ou plus */
+  @container card-container (min-width: 400px) {
+    /* Version desktop (horizontale) */
+    display: grid;
+    grid-template-areas:
+      "header image"
+      "detail detail"
+      "footer footer";
+    
+    /* Header : juste le titre (pas la photo) */
+    .card-header {
+      grid-area: header;
+      display: flex;
+      align-items: center;
+      padding: 16px 0;
+    }
+    .card-image { display: none; }
+    
+    /* Détails en dessous */
+    .card-details {
+      grid-area: detail;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      padding: 12px 0;
+    }
+    
+    /* Footer en bas */
+    .card-footer {
+      grid-area: footer;
+      display: flex;
+      gap: 8px;
+      padding: 12px 0;
+    }
+  }
+}
+
+/* Carte de résultat (meilleur résultat pour une session) */
+.card-result {
+  @container card-container (max-width: 399px) {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px;
+  }
+  
+  @container card-container (min-width: 400px) {
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 16px 24px;
+    padding: 20px;
+  }
+}
+
+/* Carte de record (club) */
+.card-record {
+  @container card-container (max-width: 399px) {
+    background: linear-gradient(to bottom, var(--carte), var(--carte-2));
+    border-radius: 22px 22px 10px 10px;
+    padding: 16px;
+  }
+  
+  @container card-container (min-width: 400px) {
+    background: linear-gradient(135deg, var(--carte), var(--carte-2));
+    border-radius: 22px;
+    padding: 24px;
+  }
+}
+
+/* Carte utilisateur (profil) */
+.card-user {
+  @container card-container (max-width: 399px) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 24px 16px;
+  }
+  
+  @container card-container (min-width: 400px) {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 24px;
+  }
+}
+
+/* ============================================
+   Étape 3 : Fallback pour vieux navigateurs
+   ============================================ */
+
+/* Les anciennes versions de CSS ne supportent pas @container */
+@supports not (container-type: inline-size) {
+  .card-exercise,
+  .card-result,
+  .card-record,
+  .card-user {
+    /* Fallback : Media query classique */
+    @media (max-width: 399px) {
+      display: flex;
+      flex-direction: column;
+    }
+  }
+}
+
+/* ============================================
+   Exemples d'application sur AvironLog
+   ============================================ */
+
+/* Liste des sessions (responsive cards) */
+.sessions-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.sessions-list > .card-exercise {
+  /* La carte réagit à son wrapper, pas à la fenêtre */
+  flex: 0 0 auto;
+  width: 100%;
+}
+
+/* Tableau de bord */
+.dashboard {
+  container-type: inline-size;
+  container-name: dashboard;
+}
+
+.dashboard @container dashboard (max-width: 768px) {
+  /* Mobile : liste verticale */
+  .dashboard-section {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+}
+
+.dashboard @container dashboard (min-width: 769px) {
+  /* Desktop : grille */
+  .dashboard-section {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+}
+
+/* ============================================
+   Astuces de performance
+   ============================================ */
+
+/* Éviter les queries trop nombreuses (performance) */
+.card-exercise {
+  container-type: inline-size;
+  container-name: card-container;
+  
+  /* Une seule query : simple et efficace */
+  @container card-container (min-width: 400px) {
+    display: grid;
+    grid-template-areas:
+      "header image"
+      "detail detail"
+      "footer footer";
+  }
+}
+
+/* Fallback automatique (navigateurs modernes) */
+.card-exercise {
+  /* Si @container n'est pas supporté, c'est le style par défaut */
+  display: grid;
+  grid-template-areas:
+    "header"
+    "detail"
+    "footer";
+}
+
+.card-exercise @container card-container (min-width: 400px) {
+  /* Override quand l'écran est large */
+  grid-template-areas:
+    "header image"
+    "detail detail"
+    "footer footer";
+}
+
+/* ============================================
+   Compatibilité mobile (in-app browser / PWA)
+   ============================================ */
+
+/* Le viewport de l'app mobile impose une largeur fixe */
+@media (max-width: 375px) {
+  .card-exercise {
+    /* Forcer la version mobile même sur grand écran */
+    --card-width: 375px;
+  }
+  
+  .card-exercise @container (max-width: 375px) {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+/* ============================================
+   Bonus : Container type 2D (experimental)
+   ============================================ */
+
+/* Pour les composants 2D (hauteur importante) */
+.card-tall {
+  container-type: size; /* Hauteur ET largeur */
+  container-name: card-tall;
+  
+  /* Activer quand hauteur > largeur */
+  @container card-tall (aspect-ratio: 1 / 1) {
+    /* Forme carrée */
+  }
+  
+  /* Activer quand hauteur > Xpx */
+  @container card-tall (height: 500px) {
+    /* Version longue */
+  }
+}
+
+/* ============================================
+   Test de compatibilité (navigateurs)
+   ============================================ */
+
+/* Chrome 87+, Safari 15.4+, Opera 75+ */
+@supports (container-type: inline-size) {
+  /* Utiliser les container queries */
+}
+
+/* Fallback pour autres navigateurs */
+@supports not (container-type: inline-size) {
+  /* Utiliser les media queries classiques */
+}
+
+/* ============================================
+   Checklist de validation
+   ============================================ */
+
+/* 1. Le conteneur parent a container-type défini ? */
+.container {
+  container-type: inline-size;
+  container-name: mon-conteneur;
+}
+
+/* 2. Les enfants ont des @container queries ? */
+.card {
+  @container mon-conteneur (min-width: 400px) {
+    /* Styles desktop */
+  }
+  
+  @container mon-conteneur (max-width: 399px) {
+    /* Styles mobile */
+  }
+}
+
+/* 3. Fallback pour navigateurs non-supporteurs ? */
+@supports not (container-type: inline-size) {
+  .card {
+    /* Media query classique */
+    @media (max-width: 399px) {
+      /* Styles mobile */
+    }
+  }
+}
+
+/* 4. Testé dans les deux scénarios ? */
+/* - Colonne étroite (< 400px) : cartes verticales */
+/* - Zone large (>= 400px) : cartes horizontales */
+
+/* ============================================
+   Exemple complet sur AvironLog
+   ============================================ */
+
+/* Navigation */
+.navbar {
+  container-type: inline-size;
+  container-name: navbar;
+}
+
+.navbar @container navbar (max-width: 480px) {
+  /* Mobile : menu hamburger (hidden) */
+  #nav {
+    display: none;
+  }
+  
+  .menu-icon {
+    display: flex;
+  }
+}
+
+.navbar @container navbar (min-width: 481px) {
+  /* Desktop : menu horizontal */
+  #nav {
+    display: flex;
+  }
+  
+  .menu-icon {
+    display: none;
+  }
+}
+
+/* ============================================
+   Performance & Best Practices
+   ============================================ */
+
+/* ✅ Bon */
+.component {
+  container-type: inline-size;
+  container-name: parent;
+  
+  /* Uniquement les règles importantes */
+  @container parent (min-width: 768px) {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+  
+  /* Le reste par défaut (flex colonne) */
+  display: flex;
+  flex-direction: column;
+}
+
+/* ❌ Éviter */
+.component {
+  container-type: inline-size;
+  
+  /* Trop de queries (lourd) */
+  @container (min-width: 320px) { }
+  @container (min-width: 480px) { }
+  @container (min-width: 768px) { }
+  @container (min-width: 1024px) { }
+  @container (min-width: 1440px) { }
+}
+
+/* ✅ Performance */
+/* Utiliser des seuils logiques (breakpoints) */
+/* Limiter le nombre de queries (max 3-4 par composant) */
+/* Utiliser :has() pour les queries dynamiques (s09-av2) */
+
+/* ============================================
+   Ressources
+   ============================================ */
+
+/* Spéc CSS Container Queries */
+https://developer.mozilla.org/fr/docs/Web/CSS/@container
+
+/* Guide CSS de pointe (CSS-Tricks) */
+https://css-tricks.com/container-queries/
+
+/* Compatibilité navigateurs */
+https://caniuse.com/container-type

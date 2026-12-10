@@ -1,0 +1,487 @@
+<!-- ============================================
+   S09-AV2 — Sélecteur :has()
+   Changer le style d'un parent en fonction de l'état d'un enfant.
+   Application : Carte avec bouton "Favori" qui active un cadre.
+   ============================================ -->
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>S09-AV2 — Sélecteur :has() - AvironLog</title>
+  
+  <style>
+    /* ============================================
+       Styles de base (Design Apple)
+       ============================================ */
+    :root {
+      --bg: #f2f2f7;
+      --carte: #ffffff;
+      --carte-2: #ececf1;
+      --texte: #1c1c1e;
+      --accent: #0a66d9;
+      --or: #7a4e00;
+      --rayon: 22px;
+    }
+    
+    /* Dark mode (via :has sans JS) */
+    @media (prefers-color-scheme: dark) {
+      :root:has([data-theme="dark"]) {
+        --bg: #000000;
+        --carte: #1c1c1e;
+        --carte-2: #2c2c2e;
+        --texte: #f5f5f7;
+        --accent: #4da3ff;
+        --or: #ffd36b;
+        --rayon: 22px;
+      }
+    }
+    
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--texte);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui;
+      padding: 20px;
+    }
+    
+    /* ============================================
+       Carte session (style base)
+       ============================================ */
+    .carte {
+      background: var(--carte);
+      border-radius: var(--rayon);
+      padding: 20px;
+      box-shadow: 0 1px 2px rgb(0 0 0 / 0.05), 0 8px 24px rgb(0 0 0 / 0.06);
+      display: grid;
+      gap: 16px;
+      
+      /* Style par défaut : pas de bordure (favori non actif) */
+      border: 2px solid transparent;
+    }
+    
+    /* ============================================
+       ÉTAPE 1 : Utilisation de :has() pour le mode sombre
+       ============================================ */
+    
+    /* Si la carte contient un champ avec data-theme="dark", 
+       alors la carte devient sombre */
+    .carte:has([data-theme="dark"]) {
+      background: var(--carte-dark);
+      border-color: var(--bordure-dark);
+    }
+    
+    .carte:has([data-theme="dark"]) {
+      --carte: #1c1c1e;
+      --carte-2: #2c2c2e;
+      --texte: #f5f5f7;
+      --accent: #4da3ff;
+      --or: #ffd36b;
+      
+      background: #1c1c1e;
+      border-color: #3a3a3c;
+    }
+    
+    /* ============================================
+       ÉTAPE 2 : Utilisation de :has() pour le bouton Favori
+       ============================================ */
+    
+    /* Si la carte contient un checkbox "Favori" coché,
+       alors la carte devient "favori" avec une bordure orange */
+    .carte:has(.toggle-favori:checked) {
+      border: 2px solid var(--or);
+      box-shadow: 0 0 0 4px var(--or-fond);
+    }
+    
+    /* Version dark + favori */
+    .carte:has([data-theme="dark"]):has(.toggle-favori:checked) {
+      border-color: #ffd36b;
+      box-shadow: 0 0 0 4px #3a2c0a;
+    }
+    
+    /* ============================================
+       Zone des infos session
+       ============================================ */
+    .infos-session {
+      display: grid;
+      gap: 8px;
+      padding: 12px 0;
+      background: var(--carte-2);
+      border-radius: 14px;
+    }
+    
+    .infos-session > * {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    
+    .label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--texte);
+    }
+    
+    .value {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    
+    .toggle-favori {
+      appearance: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid var(--texte);
+      background: var(--bg);
+      cursor: pointer;
+      position: relative;
+      transition: all 0.2s ease;
+    }
+    
+    .toggle-favori:checked {
+      background: var(--or);
+      border-color: var(--or);
+    }
+    
+    .toggle-favori:checked::after {
+      content: "";
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      width: 20px;
+      height: 20px;
+      background: white;
+      border-radius: 50%;
+    }
+    
+    .toggle-favori:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    
+    /* ============================================
+       Effet visual sur la carte quand favori est activé
+       ============================================ */
+    
+    /* :has(.toggle-favori:checked) modifie tout le parent */
+    .carte:has(.toggle-favori:checked) {
+      /* Bordure orange épaisse */
+      border-width: 4px;
+      border-color: var(--or);
+      
+      /* Ombre orangée plus forte */
+      box-shadow: 
+        0 0 0 6px var(--or-fond),
+        0 8px 24px rgb(0 0 0 / 0.1),
+        0 16px 48px rgb(0 0 0 / 0.08);
+      
+      /* Petite animation de pulsation */
+      animation: pulse-favori 2s ease-in-out infinite;
+    }
+    
+    /* Animated version (optionnel, pour le défi) */
+    .carte:has(.toggle-favori:checked) {
+      animation: pulse-favori 2s ease-in-out infinite;
+    }
+    
+    @keyframes pulse-favori {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 
+          0 0 0 4px var(--or-fond),
+          0 8px 24px rgb(0 0 0 / 0.1);
+      }
+      
+      50% {
+        transform: scale(1.02);
+        box-shadow: 
+          0 0 0 8px var(--or-fond),
+          0 16px 48px rgb(0 0 0 / 0.15);
+      }
+    }
+    
+    /* ============================================
+       Bonus : :has() avec plusieurs enfants
+       ============================================ */
+    
+    /* Si la carte contient AU MOINS un certain élément */
+    .carte:has(.btn-primary) {
+      /* Si la carte contient un bouton principal, 
+         ajouter une zone de contenu */
+      padding-bottom: 32px;
+    }
+    
+    /* Si la carte contient TOUTES ces combinaisons (logique AND) */
+    .carte:has(.btn-primary):has([data-type="indoor"]) {
+      /* Indoor workout avec bouton primary */
+      background: linear-gradient(to bottom, #fff, #fbfbfd);
+    }
+    
+    /* Si la carte n'a AUCUN des éléments (logique NOT - via absence) */
+    .carte:not(:has(.btn-primary)) {
+      /* Carte sans bouton (session archivée) */
+      opacity: 0.7;
+    }
+    
+    /* ============================================
+       Bonus avancé : :has() avec sélecteur descendant
+       ============================================ */
+    
+    /* Si un enfant a une propriété spécifique */
+    .carte:has(>.record-split:has([class*="fast"])) {
+      /* Si la meilleure session a un split rapide, 
+         ajouter un badge spécial */
+      position: relative;
+    }
+    
+    .carte:has(>.record-split:has([class*="fast"])::before) {
+      content: "🔥";
+      position: absolute;
+      top: -12px;
+      right: -12px;
+      background: var(--or);
+      color: white;
+      font-size: 1rem;
+      padding: 4px 8px;
+      border-radius: 12px;
+    }
+    
+    /* ============================================
+       Bonus : :has() pour le dark mode global
+       ============================================ */
+    
+    /* Changement de thème basé sur les éléments enfants */
+    .carte:has(footer[data-theme="dark"]) {
+      --bg: #000000;
+      --carte: #1c1c1e;
+      --texte: #f5f5f7;
+      --accent: #4da3ff;
+      --or: #ffd36b;
+      
+      background: #1c1c1e;
+      color: #f5f5f7;
+      
+      .label { color: #a1a1a8; }
+      .value { color: #4da3ff; }
+    }
+    
+    /* ============================================
+       Bonus : :has() pour états dynamiques
+       ============================================ */
+    
+    /* Si la session a une durée > 60min, ajouter warning */
+    .carte:has([data-duration="60min"]) {
+      /* Pas de warning (60min = bonne durée) */
+    }
+    
+    .carte:has([data-duration="90min"]) {
+      /* Session longue → ajouter warning */
+      position: relative;
+    }
+    
+    .carte:has([data-duration="90min"])::before {
+      content: "⏰";
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--accent);
+      color: white;
+      font-size: 1.2rem;
+      padding: 6px;
+      border-radius: 50%;
+      animation: pulse-warning 3s ease-in-out infinite;
+    }
+    
+    /* ============================================
+       Accessibility : Focus dans les :has()
+       ============================================ */
+    
+    /* Quand un élément à l'intérieur de :has() a le focus, 
+       donner le focus au parent */
+    .carte:has(input:focus) input {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    
+    .carte:has(.toggle-favori:focus-visible) .toggle-favori {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+    
+    /* ============================================
+       Fallback pour navigateurs anciens
+       ============================================ */
+    
+    /* Les navigateurs avant 2023 ne supportent pas bien :has() */
+    @supports not selector(.carte:has(*)::before) {
+      /* Fallback : utiliser des classes statiques */
+      .carte.favori {
+        border: 2px solid var(--or);
+        box-shadow: 0 0 0 4px var(--or-fond);
+      }
+      
+      .carte[data-theme="dark"] {
+        background: #1c1c1e;
+      }
+    }
+    
+    /* ============================================
+       Exemple : Carte complète session
+       ============================================ */
+    
+    /* Container responsive (s09-av1) */
+    .card-container {
+      container-type: inline-size;
+      container-name: card-container;
+    }
+    
+    @container card-container (min-width: 480px) {
+      .carte {
+        /* Desktop layout */
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    /* ============================================
+       Conclusion
+       ============================================ */
+    
+    /* Avec :has(), on peut :
+      - Changer le thème d'une carte sans JS (dark mode par défaut)
+      - Modifier le style d'un parent selon un enfant
+      - Appliquer des effets conditionnels complexes
+      
+    Sans : une seule ligne JS par état ! ✨ */
+    
+    <script>
+      // Note : Pas de JS pour le dark mode ni pour le favori !
+      // Tout est géré par CSS :has()
+      
+      // Uniquement pour l'animation de pulsation (démo)
+      // En production, préférez les transitions CSS pures
+    </script>
+  </style>
+</head>
+<body>
+  
+  <h1>🏃 Exercice :has() - AvironLog</h1>
+  <p>Testez le sélecteur <code>:has()</code> qui détecte les états d'un enfant pour style le parent.</p>
+  
+  <main style="max-width: 640px; margin: 32px auto; padding: 0 16px;">
+    
+    <!-- ============================= -->
+    <!-- Carte Session 1 : Dark mode -->
+    <!-- ============================= -->
+    <section class="carte" data-id="1">
+      <div class="card-header">
+        <span class="label">1</span>
+        <h2 class="card-title" style="font-size: 1.1rem;">Haut du tapis</h2>
+      </div>
+      
+      <div class="infos-session">
+        <span><span class="label">Type :</span> <span class="value">Indoor</span></span>
+        <span><span class="label">Date :</span> <span class="value">20 janv.</span></span>
+      </div>
+      
+      <!-- Bouton data-theme="dark" déclenche le dark mode -->
+      <input type="checkbox" class="toggle-favori" data-theme="dark" checked>
+      <label style="font-size: 0.8rem; color: var(--sous);">Mode Sombre</label>
+      
+      <!-- Bouton pour désactiver -->
+      <button class="btn-secondary" onclick="this.disabled=true" style="opacity: 0.5;">Définir</button>
+    </section>
+    
+    <!-- ============================= -->
+    <!-- Carte Session 2 : Favori -->
+    <!-- ============================= -->
+    <section class="carte" data-id="2">
+      <div class="card-header">
+        <span class="label">2</span>
+        <h2 class="card-title" style="font-size: 1.1rem;">5000m</h2>
+      </div>
+      
+      <div class="infos-session">
+        <span><span class="label">Durée :</span> <span class="value">35</span> min</span>
+        <span><span class="label">Distance :</span> <span class="value">5000</span> m</span>
+        <span><span class="label">Split :</span> <span class="value">2:45.3</span></span>
+      </div>
+      
+      <!-- Bouton checked = favori activé -->
+      <input type="checkbox" class="toggle-favori" checked>
+      <label style="font-size: 0.8rem; color: var(--sous);">⭐ Favori</label>
+      
+      <button class="btn-primary">Ajouter</button>
+    </section>
+    
+    <!-- ============================= -->
+    <!-- Carte Session 3 : Normal -->
+    <!-- ============================= -->
+    <section class="carte" data-id="3">
+      <div class="card-header">
+        <span class="label">3</span>
+        <h2 class="card-title" style="font-size: 1.1rem;">Rondo</h2>
+      </div>
+      
+      <div class="infos-session">
+        <span><span class="label">Type :</span> <span class="value">Indoor</span></span>
+        <span><span class="label">Durée :</span> <span class="value">20</span> min</span>
+      </div>
+    </section>
+    
+    <!-- ============================= -->
+    <!-- Carte Session 4 : Dark + Favori -->
+    <!-- ============================= -->
+    <section class="carte" data-id="4">
+      <div class="card-header">
+        <span class="label">4</span>
+        <h2 class="card-title" style="font-size: 1.1rem;">Indoor + Favori</h2>
+      </div>
+      
+      <div class="infos-session">
+        <span><span class="label">Mode :</span> <span class="value">Dark</span></span>
+        <span><span class="label">Durée :</span> <span class="value">60</span> min</span>
+      </div>
+      
+      <input type="checkbox" class="toggle-favori" data-theme="dark" checked>
+      <button class="btn-primary">Définir</button>
+    </section>
+    
+  </main>
+  
+  <!-- ============================= -->
+  <!-- Zone de test -->
+  <!-- ============================= -->
+  <div style="margin-top: 48px; padding: 24px; background: var(--carte-2); border-radius: 16px;">
+    <h3>🧪 Testez :</h3>
+    
+    <label style="display: flex; gap: 12px; align-items: center; padding: 12px; background: var(--bg); border-radius: 12px; margin: 8px 0;">
+      <input type="checkbox" class="toggle-favori" id="test-favori">
+      <span>Cocher "⭐ Favori" → Bordure orange !</span>
+    </label>
+    
+    <label style="display: flex; gap: 12px; align-items: center; padding: 12px; background: var(--bg); border-radius: 12px; margin: 8px 0;">
+      <input type="checkbox" class="toggle-favori" id="test-dark" data-theme="dark">
+      <span>Cocher "Mode Sombre" → Fond sombre !</span>
+    </label>
+    
+    <label style="display: flex; gap: 12px; align-items: center; padding: 12px; background: var(--bg); border-radius: 12px; margin: 8px 0;">
+      <input type="checkbox" class="toggle-favori" id="test-both" data-theme="dark">
+      <span>Cocher tout → Dark + Orange !</span>
+    </label>
+  </div>
+  
+  <footer style="margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--ligne); color: var(--sous);">
+    <p>
+      <strong>💡 À savoir :</strong><br>
+      - <code>:has()</code> n'est bien supporté que depuis Safari 17.2 / Chrome 113<br>
+      - Pour les anciens navigateurs, utilisez le fallback <code>@supports not selector(...)</code><br>
+      - Préférez <code>:checked</code> pour les formulaires, <code>:has()</code> pour les effets visuels
+    </p>
+  </footer>
+  
+</body>
+</html>
