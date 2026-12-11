@@ -1,4 +1,4 @@
-# 📦 m291-fcx — AvironLog
+# 📦 m291-florian — AvironLog
 ## **Atelier Numérique — e1-1 Mon Dépôt & Classeur Numérique**
 
 **Module :** ICT 291 — Développer des interfaces utilisateurs (UI)  
@@ -12,11 +12,11 @@
 ## ✅ Ce que j'ai fait
 
 ### **1. Création du dépôt distant**
-- **Repository name :** `m291-fcx` (prénom **Florian**, en minuscules, pas d'espaces, pas d'accent)
+- **Repository name :** `m291-florian` (prénom **Florian**, en minuscules, pas d'espaces, pas d'accent)
 - **Description :** `M291 — AvironLog : Application pour loguer les séances d'aviron`
 - **Visibilité :** `Public` ✅
 - **Initialisation :** Checké `Add a README file` ✅
-- **URL :** https://github.com/fcx/m291-fcx
+- **URL :** https://github.com/florianfcx/m291-florian
 
 ### **2. Content du README.md**
 ```markdown
@@ -54,13 +54,13 @@ AvironLog est une application web pour les clubs d'aviron. Elle permet aux rameu
 
 ## 🎯 Livrables attendus
 
-- [ ] e1-2a : Cloner `m291-fcx` avec GitHub Education
+- [ ] e1-2a : Cloner `m291-florian` avec GitHub Education
 - [ ] e1-2b : Créer page profile (avatar + message)
-- [ ] e1-3 : Activer GitHub Pages (server à http://localhost:3000 pour le dev)
+- [ ] e1-3 : Activer GitHub Pages 
 - [ ] s01 : Créer le repos, le clone, le README initial
 
 **Commits :**
-- `feat(s01): crée le repo m291-fcx et README initial`
+- `feat(s01): crée le repo m291-florian et README initial`
 - `feat(s02): configure kit IA (Copilot, Claude, ChatGPT, Gemini)`
 - `feat(e1-6 à e1-9): exercices de lecture du code`
 - `feat(s04-s08): design (persona, flow, brief, wireframes, 3 designs, tests, accessibilité)`
@@ -68,17 +68,17 @@ AvironLog est une application web pour les clubs d'aviron. Elle permet aux rameu
 ```
 
 ### **3. Validation**
-- ✅ Le repo `m291-fcx` est visible sur GitHub (https://github.com/fcx/m291-fcx)
+- ✅ Le repo `m291-florian` est visible sur GitHub (https://github.com/florianfcx/m291-florian)
 - ✅ Le README.md s'affiche proprement avec les titres, listes, etc.
-- ✅ Le commit message est parlant : `feat(s01): crée le repo m291-fcx et README initial`
-- ✅ L'historique montre mon premier commit (avec ma date, mon pseudo fcx)
+- ✅ Le commit message est parlant : `feat(s01): crée le repo m291-florian et README initial`
+- ✅ L'historique montre mon premier commit (avec ma date, mon pseudo florianfcx)
 
 ---
 
 ## 📝 Liens utiles
 
-- **Mon profil GitHub :** https://github.com/fcx
-- **Mon dépôt :** https://github.com/fcx/m291-fcx
+- **Mon profil GitHub :** https://github.com/florianfcx
+- **Mon dépôt :** https://github.com/florianfcx/m291-florian
 - **Lexique :** 01-supports-de-cours/lexique-et-ressources.md
 
 ---
@@ -88,4 +88,4 @@ AvironLog est une application web pour les clubs d'aviron. Elle permet aux rameu
 ---
 
 *Créé le : 2026-12-08*  
-*Auteur : Florian (fcx) — M291*
+*Auteur : Florian (florianfcx) — M291*

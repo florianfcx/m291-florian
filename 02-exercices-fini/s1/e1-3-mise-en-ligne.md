@@ -5,7 +5,7 @@
 **Semaine :** 1 (s01)  
 **Durée :** 15 minutes  
 **Environnement :** Navigateur web  
-**Contexte :** Mon dépôt `m291-fcx` est déjà cloné, j'ai ma page profil (`e1-2b-page-profil`)
+**Contexte :** Mon dépôt `m291-florian` est déjà cloné, j'ai ma page profil (`e1-2b-page-profil`)
 
 ---
 
@@ -19,7 +19,7 @@ Activer **GitHub Pages** pour publier mon site statique en local (en attendant d
 
 ### **1. Préparer les fichiers de ma page**
 
-Dans VS Code, mon dossier `m291-fcx/` contient :
+Dans VS Code, mon dossier `m291-florian/` contient :
 - `README.md` (mon fichier de présentation du projet)
 - `e1-2b-page-profil/index.html` (ma page profil)
 - `e1-2b-page-profil/avatar.png` (mon avatar)
@@ -27,7 +27,7 @@ Dans VS Code, mon dossier `m291-fcx/` contient :
 
 **Structure :**
 ```
-m291-fcx/
+m291-florian/
 ├── README.md
 └── e1-2b-page-profil/
     ├── index.html
@@ -49,13 +49,13 @@ GitHub Pages permet de :
 
 **Si mon compte GitHub n'est pas lié :**
 1. Allé sur https://github.com/settings/profile
-2. Trouvé mon compte GitHub : `fcx`
+2. Trouvé mon compte GitHub : `florianfcx`
 3. Vérifié que mon compte est bien lié (clic sur mon avatar = mes 3 repos)
-4. J'ai un compte GitHub actif avec 3 repos (mon dépôt `m291-fcx` compte !)
+4. J'ai un compte GitHub actif avec 3 repos (mon dépôt `m291-florian` compte !)
 
 **Si GitHub Pages est disponible pour mon compte :**
-1. Allé sur https://github.com/fcx/settings/newPages
-2. Dans "Site about", j'ai collé : `https://fcx.github.io/m291-fcx/`
+1. Allé sur https://github.com/florianfcx/settings/newPages
+2. Dans "Site about", j'ai collé : `https://florianflorianfcx.github.io/m291-florian/`
 3. J'ai sélectionné ma page profil : `e1-2b-page-profil/index.html`
 4. Dans "Theme", j'ai choisi : **Bliss** (simple, clair)
 5. J'ai cliqué sur **"Save"**
@@ -89,12 +89,12 @@ git commit -m "feat(s01): active GitHub Pages pour publier ma page profil"
 
 ### **6. Vérification finale**
 
-1. Ouvre https://fcx.github.io/m291-fcx/
+1. Ouvre https://florianflorianfcx.github.io/m291-florian/
 2. Vérifie que :
-   - ✅ L'onglet affiche "fcx.github.io / m291-fcx"
+   - ✅ L'onglet affiche "florianfcx.github.io / m291-florian"
    - ✅ Mon fichier README.md s'affiche (page d'accueil)
    - ✅ Ma page profil (`e1-2b-page-profil/index.html`) s'affiche
-   - ✅ L'URL est celle que j'ai configurée : `https://fcx.github.io/m291-fcx/`
+   - ✅ L'URL est celle que j'ai configurée : `https://florianflorianfcx.github.io/m291-florian/`
    - ✅ L'historique montre mon commit GitHub Pages
 
 ---
@@ -106,12 +106,12 @@ git commit -m "feat(s01): active GitHub Pages pour publier ma page profil"
 **Message : "Sorry! You cannot create more than one site per user or organization."**
 
 **Solution :**
-1. Vérifie que mon dépôt `m291-fcx` a un **URL unique**
+1. Vérifie que mon dépôt `m291-florian` a un **URL unique**
 2. Vérifie que je n'ai pas **déjà un autre dépôt public** avec GitHub Pages activé
 3. Si j'ai un autre projet (ex: portfolio) avec Pages, je dois :
    - Désactiver GitHub Pages sur l'autre dépôt
    - OU supprimer l'autre dépôt (si trop ancien)
-4. Recommencer la configuration de Pages sur `m291-fcx`
+4. Recommencer la configuration de Pages sur `m291-florian`
 
 ### **Si ma page ne s'affiche pas (erreur 404)**
 
@@ -123,13 +123,13 @@ git commit -m "feat(s01): active GitHub Pages pour publier ma page profil"
 **Solution :**
 1. Vérifie la structure de mon dépôt :
    ```
-   m291-fcx/
+   m291-florian/
    ├── README.md (index à la racine !)
    └── .../
    ```
-2. Vérifie que GitHub Pages est bien activé sur https://github.com/fcx/settings/newPages
+2. Vérifie que GitHub Pages est bien activé sur https://github.com/florianfcx/settings/newPages
 3. Vérifie l'onglet **Pages** de mon dépôt :
-   - "About" → "GitHub Pages" → "Custom" → `https://fcx.github.io/m291-fcx/`
+   - "About" → "GitHub Pages" → "Custom" → `https://florianflorianfcx.github.io/m291-florian/`
    - OU "Deploy from branch" (si j'ai un dossier `_pages` avec une branche)
 4. Si tout est configuré, rafraichis la page
 
@@ -138,9 +138,9 @@ git commit -m "feat(s01): active GitHub Pages pour publier ma page profil"
 ## ✅ Checklist de fin d'exercice (e1-3)
 
 - [x] Ma page profil (`e1-2b-page-profil/index.html`) est créée et testée en local
-- [x] Mon dépôt `m291-fcx` est sur GitHub
+- [x] Mon dépôt `m291-florian` est sur GitHub
 - [x] GitHub Pages est activé sur mon compte GitHub
-- [x] Ma page est publiée sur : **https://fcx.github.io/m291-fcx/**
+- [x] Ma page est publiée sur : **https://florianflorianfcx.github.io/m291-florian/**
 - [x] L'URL est accessible (test dans un nouvel onglet)
 - [x] Ma page s'affiche correctement (HTML, CSS, images)
 - [x] Le responsive fonctionne sur mobile (test sur 390px)
@@ -163,7 +163,7 @@ git commit -m "feat(s01): active GitHub Pages pour publier ma page profil"
 
 | Exercice | Fait ? | Livrable |
 |----------|--------|----------|
-| e1-1 | ✅ | mon-repo.md + dépôt m291-fcx avec README |
+| e1-1 | ✅ | mon-repo.md + dépôt m291-florian avec README |
 | e1-2a | ✅ | education-clone.md + clone via Source Control |
 | e1-2b | ✅ | page-profil.md + page profile HTML sur github.io |
 | e1-3 | ✅ | mise-en-ligne.md + GitHub Pages activé |
@@ -204,13 +204,13 @@ git commit -m "feat(s01): active GitHub Pages pour publier ma page profil"
 
 ## 🔗 Liens
 
-- **Mon profil GitHub :** https://github.com/fcx
-- **Mon dépôt :** https://github.com/fcx/m291-fcx
-- **Ma page profil en ligne :** https://fcx.github.io/m291-fcx/e1-2b-page-profil/index.html
+- **Mon profil GitHub :** https://github.com/florianfcx
+- **Mon dépôt :** https://github.com/florianfcx/m291-florian
+- **Ma page profil en ligne :** https://florianflorianfcx.github.io/m291-florian/e1-2b-page-profil/index.html
 - **GitHub Education :** https://education.github.com/pack
 - **GitHub Pages :** https://pages.github.com/
 
 ---
 
 *Créé le : 2026-12-08*  
-*Auteur : Florian (fcx) — M291*
+*Auteur : Florian (florianfcx) — M291*

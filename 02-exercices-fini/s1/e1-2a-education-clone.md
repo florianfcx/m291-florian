@@ -10,7 +10,7 @@
 
 ## 🎯 Objectif
 
-Cloner mon dépôt GitHub (`m291-fcx`) dans VS Code **uniquement via GitHub Education** (pas de terminal, juste via le web interface).
+Cloner mon dépôt GitHub (`m291-florian`) dans VS Code **uniquement via GitHub Education** (pas de terminal, juste via le web interface).
 
 ---
 
@@ -36,23 +36,23 @@ Dans VS Code :
 
 Dans l'extension **Source Control** :
 1. Cliqué sur **"Clone"** (bouton +)
-2. Dans "Repository URL", j'ai collé : `https://github.com/fcx/m291-fcx`
-3. Pour "Destination Folder", j'ai choisi ou créé : `~/dev/m291-fcx` (ou mon dossier projet habituel)
-4. J'ai donné un nom clair : `m291-fcx`
+2. Dans "Repository URL", j'ai collé : `https://github.com/florianfcx/m291-florian`
+3. Pour "Destination Folder", j'ai choisi ou créé : `~/dev/m291-florian` (ou mon dossier projet habituel)
+4. J'ai donné un nom clair : `m291-florian`
 5. J'ai cliqué sur **"Clone"**
 6. Le dépôt s'est cloné dans mon explorateur de fichiers
 
 ### **4. Vérification**
 
 Dans VS Code :
-- ✅ Le dossier `m291-fcx` apparaît dans l'arborescence de fichiers
+- ✅ Le dossier `m291-florian` apparaît dans l'arborescence de fichiers
 - ✅ Le panneau **Source Control** montre mon fichier README.md comme "Modified"
 - ✅ La branche est `main` (branche par défaut)
-- ✅ Le commit "feat(s01): crée le repo m291-fcx et README initial" est visible
+- ✅ Le commit "feat(s01): crée le repo m291-florian et README initial" est visible
 
 ### **5. Ouvrir le dépôt en double-clic**
 
-- Je fais un double-clic sur le dossier `m291-fcx` dans VS Code
+- Je fais un double-clic sur le dossier `m291-florian` dans VS Code
 - Le dépôt s'ouvre dans une nouvelle fenêtre VS Code
 - Je double-clique sur le fichier `README.md` pour l'ouvrir
 - Le README s'affiche correctement avec sa mise en forme Markdown (titres, gras, liste, etc.)
@@ -75,7 +75,7 @@ Dans VS Code :
 
 ### **Structure de mon repo**
 ```
-m291-fcx/
+m291-florian/
 ├── README.md (mon fichier de présentation)
 ├── deliverables/ (mes livrables en cours)
 │   ├── s01/
@@ -96,7 +96,7 @@ m291-fcx/
 ## ✅ Checklist de fin d'exercice (e1-2a)
 
 - [ ] Mon compte VS Code est bien connecté en **mode Education**
-- [ ] Mon dépôt `m291-fcx` est cloné dans VS Code
+- [ ] Mon dépôt `m291-florian` est cloné dans VS Code
 - [ ] Je peux voir et éditer mes fichiers dans VS Code
 - [ ] Le commit initial est bien visible dans l'historique
 - [ ] Je me suis inscrit sur GitHub avec mes vraies infos (nom, prénom, photo)
@@ -115,4 +115,4 @@ m291-fcx/
 ---
 
 *Créé le : 2026-12-08*  
-*Auteur : Florian (fcx) — M291*
+*Auteur : Florian (florianfcx) — M291*

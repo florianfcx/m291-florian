@@ -353,4 +353,4 @@ Sans explication, sans markdown, sans commentaires introductifs.
 ---
 
 *Créé le : 2026-12-08*  
-*Auteur : Florian (fcx) — M291*
+*Auteur : Florian (florianfcx) — M291*

@@ -26,7 +26,7 @@ Créer une première page HTML personnelle avec mon avatar et message, dans le c
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Profil — fcx</title>
+  <title>Profil — Florian</title>
   <style>
     /* Mon CSS va ici ! */
   </style>
@@ -230,7 +230,7 @@ footer p {
 
 1. Ouvre `index.html` dans ton navigateur (double-clic)
 2. Vérifie :
-   - ✅ Le titre dans l'onglet : "Profil — fcx"
+   - ✅ Le titre dans l'onglet : "Profil — Florian"
    - ✅ Le header s'affiche avec "Florian" en orange et "Développeur UI | M291"
    - ✅ Mon avatar (120x120px) s'affiche correctement avec bordure verte
    - ✅ Le message s'affiche avec mes infos
@@ -249,8 +249,8 @@ footer p {
 - [x] Responsive : mobile < 390px, les éléments s'empilent
 - [x] **Commits :**
   - `feat(e1-2b): crée ma page profil (avatar + message)`
-  - `feat(s01): crée le repo m291-fcx et README initial`
-- [x] L'URL de ma page profil s'affiche dans mon profil GitHub (https://github.com/fcx?tab=repositories)
+  - `feat(s01): crée le repo m291-florian et README initial`
+- [x] L'URL de ma page profil s'affiche dans mon profil GitHub (https://github.com/florianfcx?tab=repositories)
 
 ---
 
@@ -272,9 +272,9 @@ footer p {
 
 ## 🔗 Liens utiles
 
-- **Mon profil GitHub :** https://github.com/fcx
-- **Mon dépôt :** https://github.com/fcx/m291-fcx
-- **URL ma page profil :** https://fcx.github.io/m291-fcx/e1-2b-page-profil/index.html
+- **Mon profil GitHub :** https://github.com/florianfcx
+- **Mon dépôt :** https://github.com/florianfcx/m291-florian
+- **URL ma page profil :** https://florianflorianfcx.github.io/m291-florian/e1-2b-page-profil/index.html
 - **GitHub Education :** https://education.github.com/pack
 - **Lexique :** 01-supports-de-cours/lexique-et-ressources.md
 
@@ -285,4 +285,4 @@ footer p {
 ---
 
 *Créé le : 2026-12-08*  
-*Auteur : Florian (fcx) — M291*
+*Auteur : Florian (florianfcx) — M291*

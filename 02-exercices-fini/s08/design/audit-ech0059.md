@@ -8,7 +8,7 @@
 | **Objectif** | Conformité institutionnelle pour plateformes publiques |
 | **Design ciblé** | À déterminer (Apple par défaut, test B et C) |
 | **Date d'audit** | 2024-01-15 |
-| **Projecteur** | /Users/fcx/Desktop/avironlog-a-deposer |
+| **Projecteur** | (dossier local du projet) |
 
 ---
 
