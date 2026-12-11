@@ -1,0 +1,21 @@
+/* S04-AV1 — Design tokens : rythme de 8 px et échelle typographique. */
+:root {
+  /* Espacement : multiples de 8 px */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 40px;
+  --space-6: 48px;
+
+  /* Typographie (rem, base 16 px) */
+  --text-xs: 0.75rem;   /* 12 px */
+  --text-sm: 0.875rem;  /* 14 px */
+  --text-md: 1rem;      /* 16 px */
+  --text-lg: 1.25rem;   /* 20 px */
+  --text-xl: 1.5rem;    /* 24 px */
+  --text-2xl: 2rem;     /* 32 px */
+
+  --line-height-body: 1.5;
+  --line-height-title: 1.2;
+}
