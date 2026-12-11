@@ -1,2 +1,5 @@
 db.json
 db.json.tmp
+
+# macOS
+.DS_Store
