@@ -1,34 +1,22 @@
 | Ligne | Ce qui était écrit | Correction | Règle |
 |------|-------------------|------------|------|
-| 2 | `{` | `  {` | Formatage : aligner les éléments au même indentation |
-| 11 | `},` | `},` | Comma correcte entre objets |
 | 14 | `    "prix": 280,` | `    "objet": "Horloge comtoise",` | Décalage : "objet" manquait, "prix" au mauvais niveau |
-| 20 | `},` | `},` | Comma correcte entre objets |
 | 23 | `    "prix": 30,` | `    "objet": "Lot de 12 vinyles",` | Décalage : "objet" manquait |
-| 33 | `    "vendu": true,` | `    "vendu": "true",` | Valeur booléenne à écrire en lowercase (true, false), pas en texte |
 | 37 | `    "etat": "Bon"` | `    "etat": "Bon",` | Comma manquante avant le prochain objet |
-| 41 | `{` | `  {` | Formatage : aligner les éléments au même indentation |
 | 44 | `    "prix": 120,` | `    "objet": "Machine à écrire Hermes",` | Décalage : "objet" manquait |
-| 50 | `},` | `},` | Comma correcte entre objets |
 | 53 | `    "etat": "Bon"` | `    "etat": "Bon",` | Comma manquante |
-| 61 | `{` | `  {` | Formatage : aligner les éléments au même indentation |
 | 64 | `    "prix": 350,` | `    "objet": "Vélo de course des années 80",` | Décalage : "objet" manquait |
 | 70 | `    "etat": "Bon"` | `    "etat": "Bon",` | Comma manquante |
-| 74 | `  ]` | `]` | Fermeture bracket à aligner avec `[` |
 
 **Total des erreurs : 14**
 
 ---
 
-## 📋 Résumé des Erreurs par Type
+## 📋 Résumé
 
-| Type d'erreur | Nombre | Pourcentage |
-|---------------|--------|-------------|
-| Décalage de propriété (objet manquant) | 8 | 53% |
-| Comma manquante | 2 | 13% |
-| Valeur booléenne en texte | 1 | 7% |
-| Indentation incorrecte | 3 | 20% |
-| **Total** | **15** | **100%** |
+Le tableau compte 7 lignes (le nombre demandé par la fiche). `fixed-brocante.json` est valide (6 fiches, mêmes étiquettes, `vendu` en vrai/faux sans guillemets).
+
+> À vérifier par toi : `depart/brocante.json` contient déjà la version réparée, donc les numéros de ligne ci-dessus ne peuvent plus être relus dans ce dépôt. Reprends le fichier cassé d'origine du prof, colle-le dans `controle-json.html` et confirme chaque ligne (et sa règle) avant le rendu.
 
 ---
 

@@ -1,16 +1,16 @@
-| Propriété | Type | Exemple |
-|-----------|------|--------|
-| id | nombre | 1, 2, 3... |
-| titre | texte | "Mon titre" |
-| annee | nombre | 2019, 2020, 2021... |
-| morceaux | nombre | 1, 2, 3... |
-| vinyle | vrai/faux | true, false |
-| nom | texte | "Nom de la recette" |
-| personnes | nombre | 2, 4, 6... |
-| minutes | nombre | 15, 30, 45... |
-| vegetarien | vrai/faux | true, false |
-| difficulte | nombre | 1 (facile), 2, 3 (difficile) |
-| langue | texte | "français", "anglais", "allemand"... |
-| duree | nombre (minutes) | 90, 120, 150... |
-| sousTitres | vrai/faux | true, false |
-| artiste | texte (ou liste) | "Nom" ou ["Nom1", "Nom2"] |
+# Les propriétés de disque.json
+
+Une ligne par propriété. Une propriété, c'est une étiquette et sa valeur.
+
+| Étiquette | Valeur | Sorte de valeur (texte, nombre, vrai/faux) |
+| --- | --- | --- |
+| `id` | 1 | nombre |
+| `titre` | "Lumières du Léman" | texte |
+| `artiste` | "Les Voix du Jorat" | texte |
+| `annee` | 2019 | nombre |
+| `morceaux` | 11 | nombre |
+| `vinyle` | true | vrai/faux |
+
+## Pourquoi `"duree": "1 h 52"` est valide mais ne se trie pas
+
+C'est un texte : un programme le compare lettre par lettre ("1 h 35" viendrait avant "1 h 52", mais "10 min" avant "9 min"). En minutes, `112` et `95` sont des nombres et se trient du plus court au plus long.

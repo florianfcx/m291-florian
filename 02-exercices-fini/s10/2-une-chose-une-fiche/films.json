@@ -1,15 +1,15 @@
 [
   {
     "id": 1,
-    "titre": "La Haine",
-    "duree": 96,
+    "titre": "Le Gardien du lac",
+    "duree": 112,
     "langue": "français",
     "sousTitres": false
   },
   {
     "id": 2,
-    "titre": "Paradise Lost",
-    "duree": 112,
+    "titre": "Neige en juillet",
+    "duree": 95,
     "langue": "suisse allemand",
     "sousTitres": true
   }

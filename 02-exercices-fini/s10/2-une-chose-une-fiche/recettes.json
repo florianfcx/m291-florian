@@ -5,14 +5,14 @@
     "personnes": 4,
     "minutes": 20,
     "vegetarien": true,
-    "difficulte": 2
+    "difficulte": 1
   },
   {
     "id": 2,
     "nom": "Gratin de pâtes au jambon",
     "personnes": 6,
-    "minutes": 35,
+    "minutes": 45,
     "vegetarien": false,
-    "difficulte": 3
+    "difficulte": 2
   }
 ]
