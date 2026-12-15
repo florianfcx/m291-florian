@@ -98,6 +98,7 @@ main { max-width: 640px; margin: 0 auto; padding: 28px 16px 56px; outline: none;
 /* Tuiles de records */
 .tuile { background: var(--carte); border-radius: 18px; padding: 14px; display: grid; gap: 4px; align-content: start; min-height: 112px; box-shadow: var(--ombre); }
 .tuile .titre { font-size: .82rem; font-weight: 600; color: var(--sous); }
+.tuile { min-inline-size: 0; overflow-wrap: anywhere; }
 .tuile .valeur { font-size: 1.5rem; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; line-height: 1.15; }
 .tuile .qui { font-size: .82rem; color: var(--sous); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .tuile.avec-avatar { grid-template-columns: auto 1fr; column-gap: 12px; align-items: center; }
@@ -153,7 +154,7 @@ fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 12px; min-width
 .erreurs { background: color-mix(in srgb, var(--erreur) 12%, var(--carte)); border: 1.5px solid var(--erreur); border-radius: 14px; padding: 14px 16px; }
 .erreurs ul { margin: 6px 0 0; padding-inline-start: 20px; }
 .erreurs a { color: var(--texte); font-weight: 600; }
-.segment { display: inline-flex; background: var(--carte-2); border-radius: 14px; padding: 3px; }
+.segment { display: inline-flex; flex-wrap: wrap; max-inline-size: 100%; background: var(--carte-2); border-radius: 14px; padding: 3px; }
 .segment button { min-height: 48px; padding: 0 18px; border: 0; border-radius: 11px; background: transparent; color: var(--sous); font: inherit; font-weight: 600; cursor: pointer; transition: background .2s, color .2s; }
 .segment button[aria-checked="true"], .segment button[aria-pressed="true"] { background: var(--carte); color: var(--texte); box-shadow: 0 1px 3px rgb(0 0 0 / .15); }
 .rangee-reglage { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
