@@ -18,7 +18,7 @@ Légende : ✅ présent et vérifié · ✏️ présent, à relire/compléter pa
 | s03 | `rapport-audit.md` (e1-11) | ✏️ | `s03/exercices-avances/e1-11-audit/` |
 | s03 | `debogage-scope.html`, `refactorisation-app.js` | ✅ | `s03/exercices/s03/` |
 | s04 | `design/roast-grille.md`, `tokens.css`, `audit-gestalt-nielsen.md` | ✅ | `design/` |
-| s05 | `persona.md`, `pitch.md`, `user-flow.md`, `brief.md` | ⬜ | non trouvés ; `persona-secondaire.md` et `user-flow-alternatif.md` sont dans `design/` |
+| s05 | `persona.md`, `user-flow.md`, `brief.md` | ✏️ | brouillons dans `design/` d'après tes réponses ; `pitch.md` ⬜ |
 | s06 | wireframes mobiles (3 PNG) | ⬜ | `desktop-1440.md` et `etats-transitions.md` sont dans `design/wireframes/` |
 | s07 | `design/propositions/piste-*.png`, `critique.md` | ⬜ | `piste-hybride.md`, `matrice-decision.md` dans `s07/design/` |
 | s08 | `tests-utilisateurs.md`, `audit-wcag-avance.md` | ⬜ | `audit-daltonisme.md`, `audit-ech0059.md` dans `s08/design/` |
