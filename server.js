@@ -271,7 +271,7 @@ async function api(req, res, url) {
 
 /* ---------- Fichiers statiques ---------- */
 const TYPES_MIME = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".json": "application/json; charset=utf-8", ".svg": "image/svg+xml" };
-const AUTORISES = /^\/(index\.html|style\.css|design-[bcd]\.css|favicon\.svg|data\.json|js\/[\w-]+\.js)$/;
+const AUTORISES = /^\/(index\.html|style\.css|design-[bcd]\.css|icones\/[\w-]+\.svg|data\.json|js\/[\w-]+\.js)$/;
 const cacheGz = new Map();
 function statique(req, res, pathname) {
   if (pathname === "/") pathname = "/index.html";

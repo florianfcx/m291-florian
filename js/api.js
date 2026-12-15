@@ -95,6 +95,10 @@ const api = (() => {
   return {
     get mode() { return mode; },
     async init() {
+      // Sur un hébergement statique (mediamatique.ch), il n'y a pas de serveur : on ne cherche
+      // /api/health que sur le port du serveur local (node server.js, port 8080) ou si l'adresse contient ?api, pour éviter un 404 inutile.
+      const peutAvoirServeur = location.port === "8080" || new URLSearchParams(location.search).has("api");
+      if (!peutAvoirServeur) { mode = "demo"; impl = demo; return mode; }
       try {
         const r = await fetch("/api/health", { signal: AbortSignal.timeout(2500), cache: "no-store" });
         const ct = r.headers.get("content-type") || "";
