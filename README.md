@@ -3,11 +3,11 @@ Je m'appelle florian j'étudie la Médiamatique au CPNV je suis en 3ème année 
 Mes passions sont l'aviron et la photo,
 
 ## Ce que je veux apprendre
-- Une compétence d’interface
-- Ce que je dois apprendre
+- Charger des données avec `fetch` et les afficher en cartes
+- Valider un formulaire en JavaScript et soigner les états (chargement, vide, erreur)
 
 ## Mon projet (idée en une phrase)
-jsp encore mais surement dans l'événementielle
+AvironLog : un carnet d'entraînement pour un club d'aviron, sur mobile et sur l'écran du club.
 
 ## Comment me trouver
 - Github : florianfcx
@@ -15,41 +15,100 @@ jsp encore mais surement dans l'événementielle
 
 ---
 
-## Projet : AvironLog
+---
 
-**Persona :** Arthur Metzner, 15 ans, rameur très compétitif (indoor et sur l'eau). **Tâche principale (mobile) :** enregistrer un entraînement. **Écran du club :** `#tv`.
+# AvironLog
 
-### Deux façons de l'utiliser
+Le carnet d'entraînement d'un club d'aviron, pour **Arthur (15 ans, rameur compétitif)** qui veut noter ses séances en 30 secondes sur son téléphone, et pour l'écran du club qui affiche les records.
+
+Site : (adresse du site sur mediamatique.ch à écrire ici)
+
+Dossier de design : [design/](design/) · Recherche UX : [UX.md](UX.md) · Tests : [TESTS.md](TESTS.md)
+
+## Écarts avec la maquette
+
+| Écran | Ce que le site fait | Écart avec mes wireframes ? |
+| --- | --- | --- |
+| Connexion | Nom d'utilisateur, mot de passe, création de compte, erreurs dans `#erreurs` | (à compléter en comparant avec le wireframe) |
+| Accueil | Podium du classement et derniers records | (à compléter) |
+| Entraînements | Liste de séances, filtre, tri, bouton « Ajouter » | (à compléter) |
+| Records | Meilleurs résultats par catégorie | (à compléter) |
+| Profil | Réglages (thème, design), import Concept2 | (à compléter) |
+| Écran du club (TV) | Records et séances récentes en grand, rafraîchis seuls | (à compléter) |
+
+## Ce que j'ai ajouté
+
+1. **Le design « Régate »** : le classement est une course, un couloir par rameur, un bateau dont la longueur suit le nombre de séances. *Pourquoi :* Arthur est compétitif, voir où il en est « sur l'eau » le motive plus qu'un tableau. *Où le voir :* Accueil et Records (design par défaut).
+2. **L'import CSV du Logbook Concept2** avec aperçu et détection des doublons. *Pourquoi :* Arthur fait de l'ergomètre, ses séances sont déjà dans le Logbook, il ne veut pas tout ressaisir. *Où le voir :* Profil > « Importer depuis Concept2 ».
+3. **L'écran du club (TV)** : records et dernières séances en grand format, mis à jour automatiquement. *Pourquoi :* le club veut voir les performances dans le local, sans ouvrir un téléphone. *Où le voir :* menu « Club TV ».
+
+**Alternative écartée :** comparer directement deux rameurs côte à côte. Écartée parce que le brief précise qu'Arthur ne se compare pas aux autres rameurs en détail, seulement au classement du club.
+
+## Micro-interactions
+
+- **Bouton qui s'enfonce** au clic (réduction de 4 %). Il dit : « Ton clic est bien pris en compte. »
+- **Coche verte qui se dessine** après l'enregistrement d'une séance. Il dit : « Ta séance est enregistrée. »
+- **Squelettes qui brillent, puis fondu** pendant le chargement de la liste. Il dit : « Je charge tes séances, ça arrive. »
+
+Toutes sont coupées avec `prefers-reduced-motion`.
+
+## Sources des icônes
+
+| Fichier | Source | Licence |
+| --- | --- | --- |
+| `icones/*.svg` (logo, liste, trophée, écran, ajouter, retour, profil) | Dessinées pour ce projet en SVG (traits simples), sans bibliothèque d'icônes | CC0 (libre d'usage) |
+| `icones/favicon.svg` | Dessinée pour ce projet (vague et rame sur fond bleu) | CC0 (libre d'usage) |
+
+Aucune image de photo : le site n'utilise que ces icônes et du texte.
+
+## Journal IA
+
+**1. Connexion avec de vrais profils**
+- Prompt : « fais le site avec des vrais profils, il faut un login, je peux avoir accès à un serveur ».
+- Résultat : un petit serveur Node (`server.js`) avec comptes, mots de passe hachés et connexion.
+- Problème : après une erreur, le formulaire de connexion effaçait le nom tapé.
+- Correction : le nom saisi est gardé dans la variable `saisie` (fonction `vueConnexion`, `js/app.js`).
+
+**2. Un design non conventionnel**
+- Prompt : « refais un design non conventionnel ».
+- Résultat : le design « Régate » (couloirs, angles coupés, bateaux en `<progress>`).
+- Problème : les barres suivaient la distance alors que le rang suit le nombre de séances, et le titre « ENTRAÎNEMENTS » dépassait de l'écran à 390 px.
+- Correction : les barres suivent le nombre de séances, et le titre a une taille adaptée à l'écran (`design-d.css`).
+
+**3. Import CSV et synchro Concept2**
+- Prompt : « importer le CSV et la synchro automatique du Logbook Concept2 ».
+- Résultat : import CSV avec aperçu, et synchro OAuth2 côté serveur.
+- Problème : la synchro n'a été testée que contre un faux serveur ; les noms de routes sont écrits d'après la doc publique.
+- Correction : limite écrite dans ce README, à revérifier avec une vraie clé Concept2.
+
+## État du projet
+
+| Élément | État |
+| --- | --- |
+| Données (`data.json`, 48 fiches, `fetch`) | fait |
+| Liste, filtre, tri, détail, formulaire avec `#erreurs` | fait |
+| Micro-interactions, responsive 390 px, icônes SVG | fait |
+| Écran du club, records, profil | fait |
+| Dossier de design (persona, brief, maquettes) | en cours |
+| UX.md et TESTS.md | à remplir |
+| Publication sur mediamatique.ch | à faire |
+| Dossier `release/` | à faire à la dernière séance |
+
+---
+
+## Pour les développeurs
+
+**Deux façons de l'utiliser**
+
 | Mode | Comment | Comptes |
-|------|---------|---------|
-| **Serveur** (vrais profils) | `node server.js` puis http://localhost:8080 | Vrais comptes : mot de passe haché (scrypt), cookie HttpOnly, données partagées dans `db.json` |
-| **Démo** (GitHub Pages, sans serveur) | Pages publie les fichiers statiques | Profil local sur l'appareil, **mot de passe non vérifié** (indiqué à l'écran) |
+| --- | --- | --- |
+| **Serveur** (vrais profils) | `node server.js` puis http://localhost:8080 | mot de passe haché (scrypt), cookie HttpOnly, données dans `db.json` |
+| **Démo** (hébergement statique) | les fichiers statiques suffisent | profil local sur l'appareil, mot de passe non vérifié (indiqué à l'écran) |
 
-L'app détecte seule le serveur (`/api/health`). Node 18+ suffit, **aucune dépendance**. Membres fictifs de démo : mot de passe `aviron2026` (ex. « Arthur Metzner »). Maximum 50 membres.
+L'app cherche le serveur (`/api/health`) seulement sur le port 8080 ou avec `?api` dans l'adresse. Node 18+ suffit, aucune dépendance. Membres fictifs de démo : mot de passe `aviron2026` (ex. « Arthur Metzner »). Maximum 50 membres, tous inventés.
 
-### Quatre designs
-Choix dans Profil > Réglages > Design, ou avec `?design=a|b|c|d`.
-- **D · Régate (défaut), non conventionnel :** la page est un plan d'eau balisé. Lignes de bouées entre les sections, angles coupés comme une étrave, et le classement est une vraie régate : un couloir par rameur, un bateau (`<progress>` natif à proue pointue) dont la longueur suit le nombre de séances. Pensé pour Arthur et lisible de loin sur la TV.
-- **A · Apple** (clair, doux), **B · Compétition** (tableau de score), **C · Lac** (calme, serif, pour tout le club).
+**Quatre designs** (Profil > Réglages > Design, ou `?design=a|b|c|d`) : A Apple (clair, doux), B Compétition, C Lac (calme, serif), D Régate (défaut).
 
-### Concept2
-- **Import CSV** (marche aussi en mode démo) : Logbook Concept2 > Export CSV, puis Profil > « Importer depuis Concept2 ». Aperçu ligne par ligne, séances d'autres machines (BikeErg, SkiErg) ignorées, doublons repérés (même date, distance et durée, ou même `Log ID`).
-- **Synchro automatique** (serveur seulement) : liaison OAuth2 avec le Logbook, puis bouton « Synchroniser » (on peut le relancer sans créer de doublons). Il faut une clé développeur Concept2, puis :
-  `C2_CLIENT_ID=... C2_CLIENT_SECRET=... C2_REDIRECT=https://ton-site/api/concept2/callback node server.js`
-- **Honnêteté :** la synchro a été testée contre un **faux serveur Concept2** écrit pour le test, pas contre le vrai Logbook (pas de clé ici). Les noms de routes et de champs de l'API sont écrits d'après la documentation publique : à revérifier avec ta clé. Si quelque chose diffère, tout est dans `server.js` (fonctions `synchroniserC2` et `jetonC2`).
+**Concept2.** Import CSV : Logbook Concept2 > Export CSV, puis Profil > « Importer depuis Concept2 ». Synchro automatique (serveur seulement) avec `C2_CLIENT_ID`, `C2_CLIENT_SECRET`, `C2_REDIRECT` : elle a été testée contre un faux serveur, pas contre le vrai Logbook.
 
-### Modern Web Guidance (guides appliqués)
-`<progress>` natif stylé pour la régate, transitions de vue avec focus replacé et `prefers-reduced-motion`, `<meta name="text-scale">` + tailles en `rem` (le texte suit la taille de police du système), `<dialog>` natif pour la suppression.
-
-### Sécurité côté serveur
-Mots de passe scrypt + sel, sessions aléatoires, cookie HttpOnly + SameSite=Strict, 10 essais/min, validation de chaque champ côté serveur, JSON seulement, corps limité, seules ses propres séances sont modifiables, CSP stricte, jetons Concept2 gardés côté serveur. **Vie privée :** la lecture des séances est publique (écran TV) : pas de vrais noms sans l'accord des membres. Pour un vrai déploiement : HTTPS et sauvegarde de `db.json`.
-
-### Vérifications faites
-- Parcours testé dans Chromium (mobile 390 px, TV 1920 px, clair/sombre) : connexion, mauvais mot de passe, inscription, ajout, modification, suppression, filtre, import CSV (aperçu, doublons), synchro Concept2 (faux serveur), mode démo.
-- Audit maison : contraste AA calculé, cibles tactiles ≥ 44 px, noms accessibles, pas de défilement horizontal, aucune erreur console. Les chiffres de rang « creux » du design D sont décoratifs (`aria-hidden`).
-- **Lighthouse non lancé ici : à faire par toi** (Chrome > F12 > Lighthouse > Mobile). Scores : `____`.
-
-### Checklist du cours
-- [x] HTML/CSS/JS vanilla, `fetch()`, 48 fiches, 4 états, tri **et filtre**, séances similaires, formulaire validé (`#erreurs`), micro-interactions + `prefers-reduced-motion`, responsive, icônes SVG
-- [ ] Lighthouse · [ ] commits parlants
-
+**Sécurité.** Mots de passe scrypt + sel, sessions aléatoires, cookie HttpOnly SameSite=Strict, 10 essais/min, validation côté serveur, CSP stricte, jetons Concept2 gardés côté serveur. Pas de vrais noms dans les données (l'écran TV est public).
