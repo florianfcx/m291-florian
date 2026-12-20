@@ -21,7 +21,7 @@ AvironLog : un carnet d'entraînement pour un club d'aviron, sur mobile et sur l
 
 Le carnet d'entraînement d'un club d'aviron, pour **Arthur (15 ans, rameur compétitif)** qui veut noter ses séances en 30 secondes sur son téléphone, et pour l'écran du club qui affiche les records.
 
-Site : (adresse du site sur mediamatique.ch à écrire ici)
+Site : https://fcretegny.eleves.mediamatique.ch/RowingHQ/
 
 Dossier de design : [design/](design/) · Recherche UX : [UX.md](UX.md) · Tests : [TESTS.md](TESTS.md)
 
@@ -92,7 +92,7 @@ Aucune image de photo : le site n'utilise que ces icônes et du texte.
 | Dossier de design (persona, brief, maquettes) | en cours |
 | UX.md et TESTS.md | à remplir |
 | Publication sur mediamatique.ch | à faire |
-| Dossier `release/` | à faire à la dernière séance |
+| Dossier `release/` | préparé (copie du site et `RELEASE.md`) ; commit « Release finale » à faire à la dernière séance |
 
 ---
 

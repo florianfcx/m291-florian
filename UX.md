@@ -32,7 +32,7 @@ Les mesures de taille ont été faites le 19.12.2026 avec un navigateur automati
 
 - **Ce qu'on a observé :** un participant cherchait un entraînement hors des premiers résultats et a dit : « ça n'a pas de sens de ne pas juste envoyer à la page entraînement » · [design/observation.md](design/observation.md)
 - **Ce que j'ai changé :** le bouton « Afficher plus » de l'accueil ouvre maintenant la page Entraînements
-- **Commit :** (adresse du commit sur GitHub, à coller après le push)
+- **Commit :** [fdc1f1c](https://github.com/florianfcx/m291-florian/commit/fdc1f1c9d3f80abc1cce3e15a918db8832c78a90)
 - **Avant / après :** [design/iteration/avant.png](design/iteration/avant.png) et [design/iteration/apres.png](design/iteration/apres.png)
 
 ## 5. Ce qui reste faible

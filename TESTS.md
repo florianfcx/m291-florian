@@ -2,7 +2,7 @@
 
 ## 1. Mon plan de test
 
-**Résultats préremplis le 19.12.2026 par un navigateur automatisé (Chromium, 390 px, copie locale en mode démo), pas par toi.** À refaire par toi sur l'adresse du site, en navigation privée, puis corrige la colonne « Résultat obtenu » avec ce que tu vois. Les résultats attendus sont écrits avant le test ; la colonne « Résultat obtenu » se remplit en regardant l'écran (pas « ça marche »).
+**Résultats préremplis le 19.12.2026 par un navigateur automatisé (Chromium, 390 px, copie locale en mode démo), pas par toi.** À refaire par toi sur https://fcretegny.eleves.mediamatique.ch/RowingHQ/ , en navigation privée, puis corrige la colonne « Résultat obtenu » avec ce que tu vois. Les résultats attendus sont écrits avant le test ; la colonne « Résultat obtenu » se remplit en regardant l'écran (pas « ça marche »).
 
 | N° | Ce qu'on teste | Étapes | Résultat attendu | Résultat obtenu | OK ? |
 | --- | --- | --- | --- | --- | --- |
@@ -15,26 +15,28 @@
 
 ## 2. Test croisé reçu
 
-- **Camarade :**
-- **Date :**
+- **Camarade :** Participant 1 (17 ans, athlète) ; prénom retiré car le dépôt est public
+- **Date :** (à compléter, la même que dans design/observation.md)
 - **Tâche :** ajouter une séance d'entraînement depuis son téléphone
-- **Observations :**
-- **Réussite :** réussie / réussie avec aide / abandonnée, et en combien de minutes
+- **Observations :** il a cliqué sur « Afficher plus » à l'accueil pour trouver un entraînement qui n'était pas dans les premiers, et a dit que ça n'avait pas de sens de ne pas l'envoyer sur la page Entraînements ; pour saisir les informations d'une séance, aucun problème.
+- **Réussite :** réussie, sans problème de saisie (durée non chronométrée)
 
 ## 3. Ce que j'ai corrigé
 
 | Problème | Gravité | Commit |
 | --- | --- | --- |
-| | | |
-| | | |
+| « Afficher plus » sur l'accueil ne menait pas à la page Entraînements (observé en test) | moyenne | [fdc1f1c](https://github.com/florianfcx/m291-florian/commit/fdc1f1c9d3f80abc1cce3e15a918db8832c78a90) |
+| Les plus petits textes étaient à 13,6 px (mesuré le 19.12, pas observé en test) | faible | [e1a15ec](https://github.com/florianfcx/m291-florian/commit/e1a15ecc281bfa274d1d204ca5cc4e78292973ad) |
 
 ## 4. Nouveau test
 
+*Rejoué le 20.12.2026 par un navigateur automatisé après les deux corrections ; à rejouer par toi sur le site publié.*
+
 | N° | Avant | Après | OK ? |
 | --- | --- | --- | --- |
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-| 4 | | | |
-| 5 | | | |
-| 6 | | | |
+| 1 | Séance valide enregistrée | idem après corrections | oui |
+| 2 | 4 erreurs dans `#erreurs`, pas d'`alert` | idem | oui |
+| 3 | « Aucune séance ne correspond à ce filtre. » | idem | oui |
+| 4 | 99 refusé, 100 accepté | idem | oui |
+| 5 | 61 refusé, 60 accepté | idem | oui |
+| 6 | Erreur « 2 caractères minimum » | idem | oui |
