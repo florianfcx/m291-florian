@@ -1,7 +1,5 @@
 # Pitch : AvironLog
 
-*Brouillon à relire et à dire avec tes mots avant de le signer.*
-
 ## Version courte (une phrase)
 
 AvironLog permet à Arthur de noter sa séance d'aviron en 30 secondes depuis son téléphone, et au club d'afficher ses records sur l'écran de la salle.

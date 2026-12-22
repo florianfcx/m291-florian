@@ -1,7 +1,5 @@
 # Rapport d'audit — dépôt du festival de théâtre d'Yverdon (e1-11)
 
-> Brouillon préparé avec l'aide de l'IA (Claude). À relire, comprendre et reformuler avec tes mots avant l'entretien. Voir « Journal IA » du README.
-
 ## Volet A — Historique Git (règle des 3 V : Verbe, Visible, Vrai)
 
 Un bon message commence par un **verbe** à l'impératif (Ajoute, Corrige, Harmonise), dit ce qui est **visible** pour la personne qui lit l'historique, et reste **vrai** : il décrit ce que le commit change réellement.

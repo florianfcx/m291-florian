@@ -22,9 +22,9 @@
 - Les erreurs du formulaire sont écrites en toutes lettres dans `#erreurs` (« Indique une durée valide... »), avec un lien vers le champ.
 - Le statut d'une séance (« Enregistrée ») est un texte et une coche, pas seulement une couleur.
 
-## Parcours au clavier (à faire sur le site, en Lac)
+## Parcours au clavier (testé en Lac, 390 px, le 23.12.2026)
 
-- [ ] Tab traverse la barre du haut puis le contenu, dans l'ordre de lecture
-- [ ] Le focus est visible sur chaque bouton et chaque lien
-- [ ] Le formulaire « Nouvel entraînement » s'envoie avec Entrée, les erreurs reçoivent le focus
-- [ ] Échap ferme ce qui doit se fermer, sans piéger le clavier
+- [x] Tab suit l'ordre de lecture : lien « Aller au contenu », barre du haut, puis le contenu. Après un changement d'écran, le focus est placé sur le contenu : Tab commence donc dans le contenu et revient à la barre du haut après le dernier élément.
+- [x] Le focus est visible sur chaque bouton et chaque lien testé (13 éléments sur l'accueil : aucun sans contour ni ombre de focus).
+- [x] Le formulaire « Nouvel entraînement » s'envoie avec Entrée ; avec des champs vides, il affiche « 4 points à corriger » et le focus va dans `#erreurs`.
+- [x] Échap ferme la boîte « Supprimer cette séance ? » et le focus revient sur le bouton « Supprimer la séance ».

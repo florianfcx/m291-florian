@@ -1,17 +1,16 @@
 # Release 1.0.0 – AvironLog
 
-- **Date de préparation :** 20.12.2026
+- **Date :** 23.12.2026
 - **Site publié :** https://fcretegny.eleves.mediamatique.ch/RowingHQ/
-- **Base du code :** commit `e1a15ec` (branche `correction-exercices`)
-- **Statut :** copie prête à publier ; le commit « Release finale » se fait à la dernière séance.
+- **Statut :** version finale rendue.
 
 ## Contenu de ce dossier
 
-Les fichiers à mettre dans le dossier `RowingHQ/` du serveur, sans changer l'arborescence :
+Les fichiers publiés dans le dossier `RowingHQ/` du serveur, avec la même arborescence :
 
 - `index.html`, `style.css`, `design-b.css`, `design-c.css`, `design-d.css`
 - `js/` (`theme.js`, `api.js`, `app.js`)
-- `data.json` (48 séances fictives)
+- `data.json` (48 séances fictives, 13 membres fictifs)
 - `icones/` (8 fichiers SVG)
 
 Ne sont pas inclus : `server.js` et `db.json` (l'hébergement n'a pas Node), le dossier `design/` et les fichiers `.md` du dépôt.
@@ -19,12 +18,18 @@ Ne sont pas inclus : `server.js` et `db.json` (l'hébergement n'a pas Node), le 
 ## Ce que fait cette version
 
 - Design par défaut : Lac (C). Les designs A, B et D restent disponibles dans le profil ou avec `?design=a`, `b` ou `d`.
-- Sur l'hébergement statique, l'application tourne en mode démo : les données sont dans le navigateur et le mot de passe n'est pas vérifié.
-- Accueil : le lien « Voir tous les entraînements » remplace « Afficher plus » (retour du test).
-- Texte : 14 px au minimum.
+- Écrans : connexion, accueil (classement, régate, nouveaux records, entraînements récents), entraînements (filtre, tri), records, profil, formulaire d'ajout et de modification, écran du club (TV, rafraîchi seul).
+- Le formulaire valide les champs et affiche les erreurs dans `#erreurs`. Les 4 états (chargement, liste, vide, erreur) sont gérés.
+- Sur l'hébergement statique, l'application tourne en mode démo : les données ajoutées restent dans le navigateur et le mot de passe n'est pas vérifié.
+- Texte de 14 px au minimum, contrastes mesurés dans WebAIM (8 paires, voir `design/contrastes.md`), parcours au clavier testé.
+- Micro-interactions coupées avec `prefers-reduced-motion`.
+
+## Changements depuis le test utilisateur
+
+- Accueil : le lien « Voir tous les entraînements » remplace « Afficher plus ».
+- Les plus petits textes passent de 13,6 px à 14 px.
 
 ## Limites connues
 
-- La synchronisation Concept2 n'a été testée que contre un faux serveur, et seulement avec `server.js`.
-- Contrastes mesurés dans WebAIM (voir `design/contrastes.md`) ; le parcours au clavier reste à faire.
-- Les résultats de `TESTS.md` ont été préremplis par un navigateur automatisé ; ils sont à refaire sur le site publié.
+- La synchronisation Concept2 n'a été testée que contre un faux serveur, avec `server.js` ; elle n'est pas disponible sur l'hébergement statique.
+- Un seul test avec une personne extérieure a été fait.

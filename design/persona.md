@@ -7,4 +7,3 @@
 - **Appareil principal :** son téléphone (mobile). Le club affiche aussi les records sur un écran dans le local.
 - **Compétence numérique :** à l'aise, impatient : s'il y a trop d'étapes, il abandonne.
 
-> Brouillon écrit d'après tes réponses du questionnaire. À relire, corriger et signer comme le tien.

@@ -102,9 +102,9 @@ formulaire.addEventListener("submit", function (event) {
     distance: distance,
     strokeRate: strokeRate || "",
     split: split || "",
-    lieu: "", // à compléter avec recherche de lieu
-    weather: "", // à compléter
-    notes: "", // à compléter
+    lieu: "", // le formulaire n'a pas de champ lieu : reste vide pour une session ajoutée
+    weather: "", // pas de champ météo non plus
+    notes: "", // pas de champ notes non plus
     date: dateStr
   };
   

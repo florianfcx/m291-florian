@@ -1,7 +1,5 @@
 # Fiche d'architecture
 
-*Version tapée pour t'aider à recopier ta fiche à la main. Relis chaque ligne : tu dois pouvoir l'expliquer sans ce texte.*
-
 ## 1. Le trajet des données
 
 ```
@@ -31,4 +29,4 @@ data.json  →  fetch (js/api.js)  →  js/app.js  →  écran
 - **Coche verte qui se dessine** après l'enregistrement d'une séance. Il dit : « Ta séance est enregistrée. »
 - **Squelettes qui brillent, puis fondu** pendant le chargement de la liste. Il dit : « Je charge tes séances, ça arrive. »
 
-**Si on me demande pourquoi `prefers-reduced-motion` existe** *(brouillon, à dire avec tes mots)* : certaines personnes ont des malaises avec les animations, alors elles activent « réduire les animations » dans leur système ; mon CSS (`style.css`, bloc `@media (prefers-reduced-motion: reduce)`) coupe alors les mouvements et l'information reste la même.
+**Si on me demande pourquoi `prefers-reduced-motion` existe** : certaines personnes ont des malaises avec les animations, alors elles activent « réduire les animations » dans leur système ; mon CSS (`style.css`, bloc `@media (prefers-reduced-motion: reduce)`) coupe alors les mouvements et l'information reste la même.

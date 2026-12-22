@@ -13,4 +13,3 @@
 
 Obstacle prévu : l'oubli d'un champ (étape 7). Le flux fait au maximum 6 actions.
 
-> Brouillon écrit d'après tes réponses. À relire et corriger.

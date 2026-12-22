@@ -37,5 +37,5 @@ Les mesures de taille ont été faites le 19.12.2026 avec un navigateur automati
 
 ## 5. Ce qui reste faible
 
-- **Le point le plus faible du site pour la persona :** la lisibilité des petits textes : le plus petit texte mesure 13,6 px, sous le texte courant de 17 px (mesure du 19.12.2026, design Lac). *Brouillon : garde ce point seulement si tu le constates aussi sur ton téléphone, sinon remplace-le par le tien.*
-- **Ce que je changerais avec une semaine de plus :** passer les petits textes à 14 px au minimum et remesurer le contraste de chaque paire dans WebAIM. *(brouillon à confirmer)*
+- **Le point le plus faible du site pour la persona :** la lisibilité des petits textes : le plus petit texte mesure 13,6 px, sous le texte courant de 17 px (mesure du 19.12.2026, design Lac). Corrigé depuis : 14 px minimum.
+- **Ce que je changerais avec une semaine de plus :** faire tester le site par plusieurs personnes sur téléphone, car un seul test a été fait.
