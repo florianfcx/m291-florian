@@ -26,5 +26,5 @@ Ne sont pas inclus : `server.js` et `db.json` (l'hébergement n'a pas Node), le 
 ## Limites connues
 
 - La synchronisation Concept2 n'a été testée que contre un faux serveur, et seulement avec `server.js`.
-- Les contrastes ont été calculés à la main ; les valeurs WebAIM sont à confirmer dans `design/contrastes.md`.
+- Contrastes mesurés dans WebAIM (voir `design/contrastes.md`) ; le parcours au clavier reste à faire.
 - Les résultats de `TESTS.md` ont été préremplis par un navigateur automatisé ; ils sont à refaire sur le site publié.

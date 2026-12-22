@@ -92,7 +92,7 @@ Aucune image de photo : le site n'utilise que ces icônes et du texte.
 | Écran du club, records, profil | fait |
 | Dossier de design (persona, brief, maquettes) | en cours |
 | UX.md et TESTS.md | à remplir |
-| Publication sur mediamatique.ch | à faire |
+| Publication sur mediamatique.ch | fait |
 | Dossier `release/` | préparé (copie du site et `RELEASE.md`) ; commit « Release finale » à faire à la dernière séance |
 
 ---
