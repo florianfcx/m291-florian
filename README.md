@@ -90,8 +90,8 @@ Aucune image de photo : le site n'utilise que ces icônes et du texte.
 | Liste, filtre, tri, détail, formulaire avec `#erreurs` | fait |
 | Micro-interactions, responsive 390 px, icônes SVG | fait |
 | Écran du club, records, profil | fait |
-| Dossier de design (persona, brief, maquettes) | en cours |
-| UX.md et TESTS.md | à remplir |
+| Dossier de design (persona, brief, wireframes, maquettes, contrastes) | fait, parcours clavier à faire |
+| UX.md et TESTS.md | remplis ; tests à refaire par moi sur le site |
 | Publication sur mediamatique.ch | fait |
 | Dossier `release/` | préparé (copie du site et `RELEASE.md`) ; commit « Release finale » à faire à la dernière séance |
 
