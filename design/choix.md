@@ -15,7 +15,7 @@ Arthur est compétitif, mais il veut une chose simple : noter une séance vite, 
 
 - **Il a du caractère sans surcharger.** Les titres en serif et le vert d'eau donnent une identité propre au club, sans effet qui détourne de la tâche.
 - **Il est calme.** Pas d'alerte rouge ni d'effet qui presse : après une séance difficile, l'écran reste apaisant.
-- **Il devrait rester lisible sur l'écran du club.** Les grands chiffres en serif sont à vérifier sur la vue TV (à faire avant le rendu).
+- **Il devrait rester lisible sur l'écran du club.** Les grands chiffres en serif sont à vérifier sur la vue TV.
 - **Il est personnel sans être bavard.** Il a une identité (couleur d'eau, titres serif) mais garde chaque écran simple.
 
 Le design D (Régate) est plus spectaculaire et motive la compétition, mais il est plus dense sur un petit écran, et il surcharge la tâche principale. Le design A est sûr, mais il ressemble à beaucoup d'autres applications.
