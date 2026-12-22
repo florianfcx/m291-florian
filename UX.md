@@ -26,14 +26,14 @@ Les chiffres ci-dessous sont à **remesurer par toi** (outils de développement 
 | Navigation | La barre du haut met en couleur la page active (`aria-current="page"`) ; la barre reste visible sur toutes les pages pour revenir en arrière | Toutes les pages |
 | Retour visuel | Bouton qui s'enfonce, coche verte après l'enregistrement, squelette pendant le chargement, erreurs dans `#erreurs` | Formulaire « Ajouter », liste |
 | Cohérence | Un seul style de bouton `.btn`, de titre et de carte sur Entraînements et Records | Deux écrans |
-| Accessibilité visuelle | Contraste texte/fond au moins 12:1 et bouton 6,5:1 pour le design par défaut (calcul maison, à confirmer dans WebAIM) ; le statut « erreur » est écrit en toutes lettres, pas seulement en rouge | [design/contrastes.md](design/contrastes.md) |
+| Accessibilité visuelle | Contraste texte/fond 12,4:1 et bouton 6,4:1 en Lac (calcul selon la formule WCAG, à confirmer dans WebAIM) ; le statut « erreur » est écrit en toutes lettres, pas seulement en rouge | [design/contrastes.md](design/contrastes.md) |
 
 ## 4. Ce que le test a changé
 
-- **Ce qu'on a observé :** (un fait vu pendant un test, pas un avis) · [design/observation.md](design/observation.md) ou `TESTS.md`, partie 2
-- **Ce que j'ai changé :** (un seul changement, tiré de cette observation)
-- **Commit :** (adresse du commit sur GitHub)
-- **Avant / après :** (captures dans `design/iteration/` ou description)
+- **Ce qu'on a observé :** un participant cherchait un entraînement hors des premiers résultats et a dit : « ça n'a pas de sens de ne pas juste envoyer à la page entraînement » · [design/observation.md](design/observation.md)
+- **Ce que j'ai changé :** le bouton « Afficher plus » de l'accueil ouvre maintenant la page Entraînements
+- **Commit :** (adresse du commit sur GitHub, à coller après le push)
+- **Avant / après :** [design/iteration/avant.png](design/iteration/avant.png) et [design/iteration/apres.png](design/iteration/apres.png)
 
 ## 5. Ce qui reste faible
 

@@ -12,6 +12,7 @@ AvironLog : un carnet d'entraînement pour un club d'aviron, sur mobile et sur l
 ## Comment me trouver
 - Github : florianfcx
 - instagram: floriancretegny
+- site web: floriancretegny.ch
 
 ---
 

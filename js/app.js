@@ -220,8 +220,9 @@ function vueConnexion() {
 
 /* ---------- Accueil ---------- */
 function vueAccueil() {
-  const recents = etat.seances.slice().sort(parDateDesc).slice(0, etat.voirPlusAccueil ? 10 : 4);
-  const btnPlus = el("button", { type: "button", class: "btn sec", text: etat.voirPlusAccueil ? "Afficher moins" : "Afficher plus", onclick: () => { etat.voirPlusAccueil = !etat.voirPlusAccueil; vueAccueil(); } });
+  const recents = etat.seances.slice().sort(parDateDesc).slice(0, 4);
+  // Le testeur s'attend à aller directement à la liste complète : « Voir plus » ouvre la page Entraînements.
+  const lienTous = el("a", { class: "btn sec", href: "#entrainements", text: "Voir tous les entraînements" });
   vueDans(el("div", { class: "vue" },
     el("div", { class: "entete-page" }, el("h1", { text: "Le club" }), el("p", { class: "sous", text: `Salut ${etat.user.nom.split(" ")[0]}, qui va battre un record aujourd'hui ?` })),
     el("section", { class: "section podium-bloc", "aria-labelledby": "t-pod" }, el("h2", { id: "t-pod", text: "Classement du mois" }), podium()),
@@ -230,7 +231,7 @@ function vueAccueil() {
       el("div", { class: "grille-2" }, nouveauxRecords(etat.seances, 6).map((r) => tuileRecord(r)))),
     el("section", { class: "carte", "aria-labelledby": "t-rec" }, el("h2", { id: "t-rec", text: "Entraînements récents" }),
       recents.length ? el("ul", { class: "liste" }, recents.map((s) => ligneSeance(s, { nom: true }))) : el("p", { class: "sous", text: "Aucun entraînement pour l'instant." }),
-      el("div", { class: "rangee-actions" }, btnPlus)),
+      el("div", { class: "rangee-actions" }, lienTous)),
     boutonNouvelle()), "Le club");
 }
 
