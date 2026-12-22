@@ -7,7 +7,7 @@ Légende : ✅ présent et vérifié · ✏️ présent, à relire/compléter pa
 | s01 | README (`#`, `##`, gras, 2 puces) | ✅ | `README.md` (racine) |
 | s01 | Page de profil `index.html` | ✏️ | racine = AvironLog ; profil à vérifier |
 | s01 | Section « Déploiement Web » + URL Pages | ⬜ | activer Pages (Settings › Pages) puis ajouter la section |
-| s01 | Modèles d'issues + 4 labels | ✅ fichiers / ⬜ labels | `.github/ISSUE_TEMPLATE/`, labels à créer sur GitHub |
+| s01 | Modèles d'issues + 4 labels | ✅ | `.github/ISSUE_TEMPLATE/` ; les 4 labels sont créés sur GitHub |
 | s01 | `CONTRIBUTING.md` | ✅ | racine |
 | s02 | `kit-ia.md` à la racine | ⬜ | la version actuelle est dans `s02/e1-4-mon-kit-ia.md` ; elle affirme « OUI » pour chaque compte : à confirmer |
 | s02 | `prompt-badge.md`, `composant-badge.html`, `comparatif-ia.md`, `ia/*.md` | ⬜ | demandent de vraies exécutions avec deux IA |
@@ -17,9 +17,9 @@ Légende : ✅ présent et vérifié · ✏️ présent, à relire/compléter pa
 | s03 | `bilan-phase-1.md` | ⬜ | score et priorités à remplir |
 | s03 | `rapport-audit.md` (e1-11) | ✏️ | `s03/exercices-avances/e1-11-audit/` |
 | s03 | `debogage-scope.html`, `refactorisation-app.js` | ✅ | `s03/exercices/s03/` |
-| s04 | `design/roast-grille.md`, `tokens.css`, `audit-gestalt-nielsen.md` | ✅ | `design/` |
-| s05 | `persona.md`, `user-flow.md`, `brief.md` | ✏️ | brouillons dans `design/` d'après tes réponses ; `pitch.md` ⬜ |
-| s06 | wireframes mobiles (3 PNG) | ⬜ | `desktop-1440.md` et `etats-transitions.md` sont dans `design/wireframes/` |
+| s04 | `design/roast-grille.md`, `tokens.css`, `audit-gestalt-nielsen.md` | ✏️ | `design/` ; brouillons à relire et à signer |
+| s05 | `persona.md`, `user-flow.md`, `brief.md` | ✏️ | brouillons dans `design/` d'après tes réponses ; `pitch.md` ajouté (brouillon) |
+| s06 | wireframes mobiles (PNG) | ✅ | 6 images dans `design/wireframes/` |
 | s07 | `design/propositions/piste-*.png`, `critique.md` | ⬜ | `piste-hybride.md`, `matrice-decision.md` dans `s07/design/` |
 | s08 | `tests-utilisateurs.md`, `audit-wcag-avance.md` | ⬜ | `audit-daltonisme.md`, `audit-ech0059.md` dans `s08/design/` |
 | s09 | `container-queries.css`, `theme-has.html` | ✅ | `s09/exercices/s09/` |
