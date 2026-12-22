@@ -10,5 +10,3 @@
 | **Ton et style** | Moderne, avec de la personnalité ; mode clair et sombre |
 | **Interdits** | Comparer deux rameurs côte à côte ; fenêtres `alert` ; plusieurs formulaires ; bibliothèques (Bootstrap, React, Sass) |
 | **Contraintes** | 390 px sans défilement de côté ; contraste texte au moins 4,5:1 ; cibles tactiles d'au moins 44 px |
-
-> Brouillon écrit d'après tes réponses du questionnaire. Complète ou corrige chaque cellule avant de le rendre.
