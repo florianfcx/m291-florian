@@ -16,7 +16,6 @@
 ## 2. Test croisé reçu
 
 - **Camarade :** Participant 1 (17 ans, athlète) ; prénom retiré car le dépôt est public
-- **Date :** (à compléter, la même que dans design/observation.md)
 - **Tâche :** ajouter une séance d'entraînement depuis son téléphone
 - **Observations :** il a cliqué sur « Afficher plus » à l'accueil pour trouver un entraînement qui n'était pas dans les premiers, et a dit que ça n'avait pas de sens de ne pas l'envoyer sur la page Entraînements ; pour saisir les informations d'une séance, aucun problème.
 - **Réussite :** réussie, sans problème de saisie (durée non chronométrée)
