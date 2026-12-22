@@ -26,7 +26,7 @@ Les mesures de taille ont été faites le 19.12.2026 avec un navigateur automati
 | Navigation | La barre du haut met en couleur la page active (`aria-current="page"`) et reste visible sur toutes les pages ; chaque lien mesure au moins 48 × 48 px, le bouton principal 358 × 56 px (cibles tactiles ≥ 44 px) ; pas de défilement de côté à 390 px | Toutes les pages |
 | Retour visuel | Bouton qui s'enfonce, coche verte après l'enregistrement, squelette pendant le chargement, erreurs dans `#erreurs` | Formulaire « Ajouter », liste |
 | Cohérence | Un seul style de bouton `.btn`, de titre et de carte sur Entraînements et Records | Deux écrans |
-| Accessibilité visuelle | Contraste texte/fond 12,4:1 et bouton 6,4:1 en Lac (calcul selon la formule WCAG, à confirmer dans WebAIM) ; le statut « erreur » est écrit en toutes lettres, pas seulement en rouge | [design/contrastes.md](design/contrastes.md) |
+| Accessibilité visuelle | Contraste texte/fond 12,35:1 et bouton 6,4:1 en Lac (mesuré dans WebAIM le 22.12.2026) ; le statut « erreur » est écrit en toutes lettres, pas seulement en rouge | [design/contrastes.md](design/contrastes.md) |
 
 ## 4. Ce que le test a changé
 
