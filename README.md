@@ -53,7 +53,7 @@ AvironLog est un carnet d'entraînement destiné à un club d'aviron. Il permet 
 
 ### Architecture
 
-`index.html` charge `js/theme.js` dans l'en-tête pour appliquer le thème et le design, puis charge `js/api.js` et `js/app.js).
+`index.html` charge `js/theme.js` dans l'en-tête pour appliquer le thème et le design, puis charge `js/api.js` et `js/app.js`).
 
 `js/app.js` appelle la couche `api` au lieu d'accéder directement à la source des données. `js/api.js` choisit entre deux implémentations :
 
