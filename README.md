@@ -1,6 +1,6 @@
 # AvironLog — projet de module M291
 
-AvironLog est un carnet d'entraînement destiné à un club d'aviron. Il permet de consulter des séances, d'enregistrer ses propres entraînements, de suivre des records et d'afficher des statistiques sur un écran de club.
+AvironLog est d'abord un projet scolaire réalisé dans le cadre du module M291. Il explore le fonctionnement d'un carnet d'entraînement pour un club d'aviron : consulter des séances, enregistrer ses entraînements, suivre des records et afficher des statistiques sur un écran de club. Une mise en place réelle dans le club est envisagée à l'avenir, mais nécessitera une étape distincte de sécurisation, de protection des données et de validation avec le club.
 
 - **Persona principal :** Arthur, 15 ans, rameur compétitif.
 - **Tâche principale :** enregistrer une séance rapidement depuis son téléphone.
@@ -145,8 +145,10 @@ Ce journal résume les demandes utilisées pendant le développement. Les modifi
 
 ## Limites et confidentialité
 
+AvironLog reste un prototype scolaire. Le fait que les fonctionnalités aient été testées par le développeur ne signifie pas que le service est prêt à accueillir des comptes et données réels.
+
 - Le mode démo ne vérifie pas le mot de passe et conserve les données localement.
-- Le serveur expose actuellement la liste des séances par une route publique utilisée par l'écran TV. Elle contient notamment les noms, parcours et notes. Le serveur doit rester un prototype avec des données fictives tant qu'un contrôle d'accès et une information/consentement adaptés ne sont pas ajoutés.
+- Le serveur expose actuellement la liste des séances par une route publique utilisée par l'écran TV. Elle contient notamment les noms, parcours et notes. Ne pas connecter de vrais membres ni importer leurs séances avant d'avoir séparé les données publiques de l'écran TV des données privées, ajouté des contrôles d'accès appropriés et défini avec le club les règles d'information, de consentement, de conservation et de suppression.
 - La synchronisation OAuth2 Concept2 n'a pas été testée avec le service réel.
 - Les tests navigateur, clavier, lecteur d'écran et responsive doivent être consignés dans [TESTS.md](TESTS.md).
 
@@ -161,7 +163,7 @@ Ce journal résume les demandes utilisées pendant le développement. Les modifi
 - [Plan de tests](TESTS.md)
 - [Notes de version](release/RELEASE.md)
 
-Les calculs de contraste consignés dans `design/contrastes.md` utilisent la formule WCAG. WebAIM n'a pas été utilisé. Les tests d'interaction non encore réalisés restent marqués comme à effectuer dans `TESTS.md`.
+Les calculs de contraste consignés dans `design/contrastes.md` utilisent la formule WCAG. WebAIM n'a pas été utilisé. Le développeur confirme avoir testé l'application dans Chrome sur ordinateur, téléphone et tablette ; les scénarios et la portée de ce retour sont consignés dans `TESTS.md`. La synchronisation OAuth2 Concept2 avec un compte réel reste non vérifiée.
 
 ## Licence et sources des icônes
 
