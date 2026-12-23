@@ -98,8 +98,12 @@ function validerSeance(b, nom, niveau) {
   const int = (v) => (typeof v === "number" && Number.isFinite(v) ? v : NaN);
   if (!["indoor", "outdoor"].includes(b.categorie)) e.push("categorie");
   if (!TYPES.includes(b.type)) e.push("type");
-  const today = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
-  if (typeof b.date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(b.date) || isNaN(Date.parse(b.date)) || b.date > today) e.push("date");
+  const maintenant = new Date();
+  const today = `${maintenant.getFullYear()}-${String(maintenant.getMonth() + 1).padStart(2, "0")}-${String(maintenant.getDate()).padStart(2, "0")}`;
+  const dateSeance = typeof b.date === "string" ? new Date(`${b.date}T00:00:00Z`) : null;
+  const dateValide = typeof b.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(b.date)
+    && dateSeance && !Number.isNaN(dateSeance.getTime()) && dateSeance.toISOString().slice(0, 10) === b.date;
+  if (!dateValide || b.date > today) e.push("date");
   const duree = int(b.dureeSec), dist = int(b.distanceM), cad = int(b.cadence);
   if (!(duree >= 1 && duree <= 36000)) e.push("min");
   if (!(dist >= 100 && dist <= 60000)) e.push("dist");
