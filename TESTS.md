@@ -11,6 +11,8 @@ Ces contrôles portent sur les fichiers du dépôt. Ils ne remplacent pas les te
 | Catégories et types | Comparaison avec les valeurs utilisées par l'application | Indoor/outdoor et quatre types reconnus | Réussi |
 | Calcul du split | Recalcul de `dureeSec / distanceM × 500` | Écart maximal observé : 0,1 seconde après arrondi au dixième | Réussi |
 | Syntaxe JavaScript | Compilation syntaxique V8 de `js/app.js`, `js/api.js`, `js/theme.js` et `server.js` | Les quatre fichiers sont syntaxiquement valides | Réussi |
+| Fenêtre de 30 jours | Test isolé avec date de référence 23.12.2026 | Inclut le 24.11 et le 23.12 ; exclut le 23.11 et le 24.12 | Réussi |
+| Validation des dates serveur | Test isolé de la logique de validation | Accepte le 23.12.2026 et le 29.02.2024 ; refuse le lendemain et les dates calendaires impossibles | Réussi |
 | Tailles CSS | Scan des déclarations `font-size` dans les quatre feuilles de style | Aucune taille déclarée sous 14 px | Réussi pour les feuilles inspectées |
 | Contrastes | Calcul de la luminance relative selon WCAG 2.1 à partir des couleurs CSS | Les paires principales documentées dépassent 4,5:1 | Réussi pour les paires calculées |
 | WebAIM | Aucun test WebAIM effectué | Non utilisé | Non effectué |
