@@ -2,7 +2,7 @@
 
 ## Méthode
 
-Les ratios ci-dessous ont été recalculés le 23.12.2026 à partir des couleurs hexadécimales définies dans `style.css`, `design-b.css`, `design-c.css` et `design-d.css\), avec la formule de contraste WCAG 2.1 fondée sur la luminance relative.
+Les ratios ci-dessous ont été recalculés le 23.12.2026 à partir des couleurs hexadécimales définies dans `style.css`, `design-b.css`, `design-c.css` et `design-d.css), avec la formule de contraste WCAG 2.1 fondée sur la luminance relative.
 
 **WebAIM n'a pas été utilisé.** Il s'agit de calculs indépendants sur les couleurs CSS, pas de mesures faites avec l'outil WebAIM ni d'un audit complet de toutes les combinaisons visibles.
 
