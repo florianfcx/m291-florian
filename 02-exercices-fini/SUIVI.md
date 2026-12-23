@@ -6,7 +6,7 @@ Légende : ✅ présent et vérifié · ✏️ présent, à relire/compléter pa
 |---|---|---|---|
 | s01 | README (`#`, `##`, gras, 2 puces) | ✅ | `README.md` (racine) |
 | s01 | Page de profil `index.html` | ✏️ | racine = AvironLog ; profil à vérifier |
-| s01 | Section « Déploiement Web » + URL Pages | ⬜ | activer Pages (Settings › Pages) puis ajouter la section |
+| s01 | Publication du site et URL publique | ✅ | [Site AvironLog](https://fcretegny.eleves.mediamatique.ch/RowingHQ/) et lien dans `README.md` |
 | s01 | Modèles d'issues + 4 labels | ✅ fichiers / ⬜ labels | `.github/ISSUE_TEMPLATE/`, labels à créer sur GitHub |
 | s01 | `CONTRIBUTING.md` | ✅ | racine |
 | s02 | `kit-ia.md` à la racine | ⬜ | la version actuelle est dans `s02/e1-4-mon-kit-ia.md` ; elle affirme « OUI » pour chaque compte : à confirmer |
@@ -19,7 +19,7 @@ Légende : ✅ présent et vérifié · ✏️ présent, à relire/compléter pa
 | s03 | `debogage-scope.html`, `refactorisation-app.js` | ✅ | `s03/exercices/s03/` |
 | s04 | `design/roast-grille.md`, `tokens.css`, `audit-gestalt-nielsen.md` | ✅ | `design/` |
 | s05 | `persona.md`, `user-flow.md`, `brief.md` | ✏️ | brouillons dans `design/` d'après tes réponses ; `pitch.md` ⬜ |
-| s06 | wireframes mobiles (3 PNG) | ⬜ | `desktop-1440.md` et `etats-transitions.md` sont dans `design/wireframes/` |
+| s06 | Wireframes mobiles | ✏️ | 6 PNG dans `design/wireframes/` (accueil, connexion, TV, profil, entraînements, records) ; formulaire et détail encore sans wireframe |
 | s07 | `design/propositions/piste-*.png`, `critique.md` | ⬜ | `piste-hybride.md`, `matrice-decision.md` dans `s07/design/` |
 | s08 | `tests-utilisateurs.md`, `audit-wcag-avance.md` | ⬜ | `audit-daltonisme.md`, `audit-ech0059.md` dans `s08/design/` |
 | s09 | `container-queries.css`, `theme-has.html` | ✅ | `s09/exercices/s09/` |
@@ -29,5 +29,5 @@ Légende : ✅ présent et vérifié · ✏️ présent, à relire/compléter pa
 | s10 | `etiquettes.md` + `data.json` (48 fiches) | ✅ | racine |
 | s11 | `etats.md` rempli (6 lignes + 2 questions) | ⬜ | à remplir en regardant chaque test |
 | s11–s13 | code Phare (fetch, 4 états, recherche, formulaire, mouvements) | ✏️ | présent dans les dossiers `s11`–`s13` |
-| s13 | micro-interactions + `prefers-reduced-motion` | ✅ | AvironLog (`style.css`) |
-| s14 | état des lieux, journal IA (3 entrées), icônes SVG + sources | ⬜ | non faits |
+| s13 | micro-interactions + `prefers-reduced-motion` | ✏️ | Implémentées dans AvironLog ; tests visuels et réduction des mouvements à consigner dans `TESTS.md` |
+| s14 | état des lieux, journal IA (3 entrées), icônes SVG + sources | ✏️ | `UX.md`, journal IA dans `README.md`, icônes dans `icones/` ; tests manuels encore à compléter |
