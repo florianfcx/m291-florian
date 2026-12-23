@@ -1,40 +1,79 @@
-# Tests
+# Plan de tests — AvironLog
 
-## 1. Mon plan de test
+## 1. Résultats de vérifications statiques déjà effectuées
 
-À faire sur l'adresse du site, en navigation privée. Les résultats attendus sont écrits avant le test ; la colonne « Résultat obtenu » se remplit en regardant l'écran (pas « ça marche »).
+Ces contrôles portent sur les fichiers du dépôt. Ils ne remplacent pas les tests dans un navigateur.
 
-| N° | Ce qu'on teste | Étapes | Résultat attendu | Résultat obtenu | OK ? |
-| --- | --- | --- | --- | --- | --- |
-| 1 | Cas normal : ajouter une séance valide | Se connecter, « Nouvel entraînement », Indoor, date du jour, 30 min 0 s, 7 000 m, cadence 22, « Enregistrer la séance » | La coche verte s'affiche et la séance apparaît en haut de la liste | | |
-| 2 | Cas vide : formulaire vide | « Nouvel entraînement », ne rien remplir, « Enregistrer la séance » | Un message dans la zone `#erreurs` (pas de fenêtre `alert`), la séance n'est pas créée | | |
-| 3 | Cas vide : filtre sans résultat | Liste des entraînements, choisir un filtre qui ne correspond à aucune séance | Le message « Aucune séance ne correspond à ce filtre. » s'affiche à la place de la liste | | |
-| 4 | Limite : distance à 99 m, puis 100 m | Formulaire valide, distance 99, « Enregistrer la séance » ; puis 100 | 99 est refusé avec « entre 100 et 60 000 m » ; 100 est accepté | | |
-| 5 | Limite : cadence à 61, puis 60 | Formulaire valide, cadence 61, « Enregistrer la séance » ; puis 60 | 61 est refusé avec « entre 10 et 60 » ; 60 est accepté | | |
-| 6 | Saisie bizarre : nom de connexion avec espaces seuls | Écran de connexion, taper 3 espaces dans le nom, Se connecter | Un message d'erreur dans `#erreurs` (2 caractères minimum), pas de connexion | | |
+| Contrôle | Méthode | Résultat obtenu | Statut |
+|---|---|---|---|
+| Structure de \`data.json\` | Analyse JSON et vérification des champs | 48 entrées, structure cohérente | Réussi |
+| Identifiants | Vérification des doublons | 48 identifiants uniques | Réussi |
+| Catégories et types | Comparaison avec les valeurs utilisées par l'application | Indoor/outdoor et quatre types reconnus | Réussi |
+| Calcul du split | Recalcul de \`dureeSec / distanceM × 500\` | Aucun écart supérieur à 0,1 seconde détecté | Réussi |
+| Contrastes | Calcul de la luminance relative selon WCAG 2.1 à partir des couleurs CSS | Les paires principales documentées dépassent 4,5:1 | Réussi pour les paires calculées |
+| WebAIM | Aucun test WebAIM effectué | Non utilisé | Non effectué |
 
-## 2. Test croisé reçu
+## 2. Scénarios à exécuter dans un navigateur
 
-- **Camarade :**
-- **Date :**
-- **Tâche :** ajouter une séance d'entraînement depuis son téléphone
-- **Observations :**
-- **Réussite :** réussie / réussie avec aide / abandonnée, et en combien de minutes
+Pour chaque scénario, remplir « Résultat obtenu », « Date » et « Statut » après l'avoir réellement exécuté. Ne pas recopier le résultat attendu comme résultat obtenu.
 
-## 3. Ce que j'ai corrigé
+| N° | Scénario et étapes | Résultat attendu | Résultat obtenu | Statut |
+|---|---|---|---|---|
+| 1 | Ouvrir le site en mode démo | Les données se chargent et les séances apparaissent | À compléter | À effectuer |
+| 2 | Rendre temporairement \`data.json\` indisponible | Un état d'erreur et un bouton « Réessayer » apparaissent | À compléter | À effectuer |
+| 3 | Ouvrir un compte sans séance personnelle | Un état vide et le bouton de création apparaissent | À compléter | À effectuer |
+| 4 | Filtrer par Indoor puis par un type sans résultat | La liste est filtrée ; un message apparaît si aucun résultat ne correspond | À compléter | À effectuer |
+| 5 | Trier par distance, durée et allure | L'ordre des séances correspond au tri choisi | À compléter | À effectuer |
+| 6 | Enregistrer une séance valide | La confirmation apparaît et la séance est visible dans le carnet | À compléter | À effectuer |
+| 7 | Envoyer le formulaire vide | Les erreurs apparaissent dans \`#erreurs\`, sans fenêtre \`alert\` | À compléter | À effectuer |
+| 8 | Entrer 99 m puis 100 m | 99 m est refusé ; 100 m est accepté si les autres champs sont valides | À compléter | À effectuer |
+| 9 | Entrer 60 000 m puis 60 001 m | 60 000 m est accepté ; 60 001 m est refusé | À compléter | À effectuer |
+| 10 | Entrer une cadence de 9, 10, 60 puis 61 | 10 et 60 sont acceptés ; 9 et 61 sont refusés | À compléter | À effectuer |
+| 11 | Entrer une durée de 10 h puis 10 h 1 s | 10 h est accepté ; 10 h 1 s est refusé | À compléter | À effectuer |
+| 12 | Choisir une date future | Le formulaire refuse la date | À compléter | À effectuer |
+| 13 | Provoquer une erreur puis corriger le formulaire | Les champs restent remplis et les erreurs disparaissent après correction | À compléter | À effectuer |
+| 14 | Changer le thème Auto, Clair et Sombre | Les couleurs et les contrôles restent lisibles | À compléter | À effectuer |
+| 15 | Choisir C puis D | Chaque design s'applique et la navigation reste utilisable | À compléter | À effectuer |
+| 16 | Parcourir le site avec Tab, Entrée, Espace et les flèches | Tous les contrôles sont atteignables ; le groupe Indoor/Sur l'eau réagit aux flèches | À compléter | À effectuer |
+| 17 | Activer \`prefers-reduced-motion: reduce\` | Les animations et transitions non essentielles sont supprimées ou réduites | À compléter | À effectuer |
+| 18 | Afficher les pages principales à 390 px | Aucun défilement horizontal ; contenu et commandes restent lisibles | À compléter | À effectuer |
+| 19 | Importer un CSV valide puis un CSV contenant des doublons | Aperçu correct ; doublons signalés et non réimportés | À compléter | À effectuer |
+| 20 | Afficher Club TV pendant plus de 30 secondes | Les données sont actualisées périodiquement | À compléter | À effectuer |
+| 21 | Tester la synchronisation Concept2 avec un compte de test autorisé | Connexion, récupération et détection des doublons fonctionnent | À compléter | Non vérifié |
 
-| Problème | Gravité | Commit |
-| --- | --- | --- |
-| | | |
-| | | |
+## 3. Corrections apportées pendant la revue
 
-## 4. Nouveau test
+| Problème | Correction | Fichier | Retest nécessaire |
+|---|---|---|---|
+| Classement basé sur la date du dernier entraînement | Calcul basé sur la date actuelle et une fenêtre de 30 jours | \`js/app.js\` | Oui |
+| Mauvais libellés de période | Mention explicite des 30 derniers jours | \`js/app.js\` | Oui |
+| Sauvegarde locale silencieusement refusée | Affichage d'une erreur au lieu d'une fausse confirmation | \`js/api.js\` | Oui |
+| Tailles de texte inférieures à 14 px | Tailles relevées | \`style.css\`, \`design-d.css\` | Oui |
+| Cases à cocher trop petites | Cible portée à 44 × 44 px | \`style.css\` | Oui |
+| Groupe radio sans navigation fléchée | Flèches, Home, End et focus mobile entre les deux options | \`js/app.js\` | Oui |
+| Date initiale calculée en UTC | Calcul de la date locale | \`js/app.js\` | Oui |
+| Métadonnée de mise à l'échelle non standard | Suppression | \`index.html\` | Non |
 
-| N° | Avant | Après | OK ? |
-| --- | --- | --- | --- |
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-| 4 | | | |
-| 5 | | | |
-| 6 | | | |
+## 4. Retests après correction
+
+À remplir après les tests réels. Ajouter la date, le navigateur et la largeur d'écran.
+
+| Correction | Scénario à rejouer | Résultat obtenu | Date / environnement | Statut |
+|---|---|---|---|---|
+| Fenêtre des 30 jours | 20 et 30 | À compléter | À compléter | À effectuer |
+| Sauvegarde locale | 6 et test de stockage indisponible | À compléter | À compléter | À effectuer |
+| Tailles et cibles tactiles | 8, 9, 10, 16 et 18 | À compléter | À compléter | À effectuer |
+| Navigation radio | 16 | À compléter | À compléter | À effectuer |
+| Date locale et durée maximale | 11 et 12 | À compléter | À compléter | À effectuer |
+
+## 5. Test utilisateur croisé
+
+- **Participant :** à compléter (ne pas publier de nom complet).
+- **Date :** à compléter.
+- **Appareil et navigateur :** à compléter.
+- **Tâche :** enregistrer un entraînement depuis un téléphone.
+- **Durée :** à compléter.
+- **Résultat :** réussie / réussie avec aide / abandonnée.
+- **Erreurs observées :** à compléter.
+- **Amélioration décidée :** à compléter.
+
