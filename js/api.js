@@ -6,7 +6,10 @@ const api = (() => {
   const CLES = { user: "avironlog-user", profils: "avironlog-profils", seances: "avironlog-seances" };
   let mode = "demo";
   const lire = (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } };
-  const ecrire = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* ignoré */ } };
+  const ecrire = (k, v) => {
+    try { localStorage.setItem(k, JSON.stringify(v)); }
+    catch (e) { throw new Error("Impossible d'enregistrer les données sur cet appareil. Vérifie l'espace disponible et les autorisations du navigateur."); }
+  };
 
   async function req(methode, url, corps) {
     const r = await fetch(url, { method: methode, headers: corps ? { "Content-Type": "application/json" } : {}, body: corps ? JSON.stringify(corps) : undefined, credentials: "same-origin" });
