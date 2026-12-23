@@ -22,12 +22,12 @@
 
 | Critère | Méthode | Résultat de l'inspection actuelle | Statut |
 |---|---|---|---|
-| Lisibilité | Examiner les tailles CSS et tester le texte à 390 px | Les textes ciblés ont été relevés à au moins 14 px après correction ; contrôle visuel réel encore nécessaire | Partiel |
+| Lisibilité | Examiner les tailles CSS et tester le texte sur les appareils | Textes ciblés relevés à 14 px minimum ; le développeur confirme avoir testé l'application sur ordinateur, téléphone et tablette | Vérifié selon retour utilisateur |
 | Navigation | Parcourir les liens et vérifier la page active | Navigation par ancres, lien de saut, focus du contenu principal et page active ; sous-pages rattachées à leur rubrique | Code inspecté |
 | Retour visuel | Vérifier clic, enregistrement et chargement | État pressé, confirmation et squelettes présents dans le code | Code inspecté, test manuel à faire |
 | Cohérence | Comparer composants entre les écrans | Boutons, cartes, champs et tokens de couleur partagés ; quatre variantes de design documentées | Partiel |
 | Accessibilité | Vérifier contrastes, labels, focus, clavier et mouvement | Ratios calculés ; labels et focus présents ; navigation fléchée du groupe Indoor/Sur l'eau ajoutée | Partiel |
-| Responsive | Tester largeur 390 px et vérifier l'absence de défilement horizontal | Media queries et grilles fluides inspectées ; aucun test navigateur à 390 px n'est déclaré ici | À tester |
+| Responsive | Tester téléphone, tablette et ordinateur | Le développeur confirme avoir testé ces formats dans Chrome et ne signale pas de problème ; largeur exacte et captures non fournies | Vérifié selon retour utilisateur |
 
 ## 4. Contrastes
 
@@ -63,7 +63,7 @@ La date et le commit de cette observation sont encore à renseigner dans la fich
 2. Le test responsive à 390 px n'a pas été exécuté dans un navigateur pendant cette revue.
 3. Le parcours complet au clavier et avec lecteur d'écran reste à vérifier manuellement.
 4. La synchronisation Concept2 n'a pas été validée avec le service réel.
-5. Le serveur rend les séances publiques pour alimenter l'écran TV ; il ne faut pas y mettre de données personnelles réelles avant d'ajouter des contrôles de confidentialité.
+5. Le serveur rend les séances publiques pour alimenter l'écran TV ; il ne faut pas y mettre de données personnelles réelles avant d'ajouter des contrôles de confidentialité. Le projet est scolaire aujourd'hui ; un déploiement dans le club devra faire l'objet d'une préparation séparée.
 6. Les résultats de tests utilisateurs sont encore limités à une observation documentée.
 
 ## 8. Améliorations futures
@@ -71,7 +71,7 @@ La date et le commit de cette observation sont encore à renseigner dans la fich
 - Compléter les wireframes du formulaire et du détail.
 - Faire tester le parcours par au moins deux personnes et noter durée, erreurs et aides nécessaires.
 - Effectuer un test clavier complet et un test avec lecteur d'écran.
-- Vérifier l'absence de débordement à 390 px et avec un agrandissement du texte.
+- Archiver des captures de preuve responsive (téléphone, tablette, ordinateur) et vérifier aussi l'agrandissement du texte.
 - Séparer les données publiques de l'écran TV des données privées des membres avant tout usage réel.
 - Valider l'intégration Concept2 avec un compte de test et des identifiants autorisés.
 
