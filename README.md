@@ -4,7 +4,7 @@ AvironLog est un carnet d'entraînement destiné à un club d'aviron. Il permet 
 
 - **Persona principal :** Arthur, 15 ans, rameur compétitif.
 - **Tâche principale :** enregistrer une séance rapidement depuis son téléphone.
-- **Objectif M291 :** utiliser \`fetch()\`, afficher des données JSON, gérer les états d'interface et valider un formulaire en JavaScript.
+- **Objectif M291 :** utiliser `fetch()`, afficher des données JSON, gérer les états d'interface et valider un formulaire en JavaScript.
 
 **Site publié :** [Ouvrir AvironLog](https://fcretegny.eleves.mediamatique.ch/RowingHQ/)
 
@@ -12,12 +12,12 @@ AvironLog est un carnet d'entraînement destiné à un club d'aviron. Il permet 
 
 ## Fonctionnalités
 
-- Consultation de 48 séances fictives chargées depuis \`data.json\`.
+- Consultation de 48 séances fictives chargées depuis `data.json`.
 - Connexion et création de profil en mode démo ou avec le serveur Node.
 - Ajout, modification et suppression d'entraînements.
 - Filtres par catégorie et type, et tris par date, distance, allure ou durée.
 - États de chargement, liste vide et erreur de chargement.
-- Validation du formulaire avec messages dans \`#erreurs\).
+- Validation du formulaire avec messages dans `#erreurs\).
 - Calcul de l'allure aux 500 mètres.
 - Records personnels et records du club.
 - Classement sur les 30 derniers jours.
@@ -32,35 +32,35 @@ AvironLog est un carnet d'entraînement destiné à un club d'aviron. Il permet 
 - JavaScript vanilla, sans framework.
 - JSON et API Fetch.
 - Node.js 18+ pour le mode serveur, sans dépendance externe.
-- Stockage local avec \`localStorage\` en mode démo.
+- Stockage local avec `localStorage` en mode démo.
 
 ## Structure du projet
 
 | Fichier / dossier | Rôle |
 |---|---|
-| \`index.html\` | Structure de la page et point d'entrée |
-| \`style.css\` | Styles communs, composants et responsive |
-| \`design-b.css\`, \`design-c.css\`, \`design-d.css\` | Variantes graphiques |
-| \`js/app.js\` | Navigation, affichage, formulaires, filtres, records et écran TV |
-| \`js/api.js\` | Couche d'accès aux données : serveur ou mode démo |
-| \`js/theme.js\` | Application du thème et du design avant l'affichage |
-| \`data.json\` | 48 entraînements fictifs |
-| \`server.js\` | API Node, authentification et stockage serveur |
-| \`icones/\` | Icônes SVG dessinées pour le projet |
-| \`design/\` | Brief, personas, user flows, wireframes, maquettes et audits |
-| \`release/\` | Notes de la version candidate |
-| \`02-exercices-fini/\` | Exercices du module conservés dans le dépôt |
+| `index.html` | Structure de la page et point d'entrée |
+| `style.css` | Styles communs, composants et responsive |
+| `design-b.css`, `design-c.css`, `design-d.css` | Variantes graphiques |
+| `js/app.js` | Navigation, affichage, formulaires, filtres, records et écran TV |
+| `js/api.js` | Couche d'accès aux données : serveur ou mode démo |
+| `js/theme.js` | Application du thème et du design avant l'affichage |
+| `data.json` | 48 entraînements fictifs |
+| `server.js` | API Node, authentification et stockage serveur |
+| `icones/` | Icônes SVG dessinées pour le projet |
+| `design/` | Brief, personas, user flows, wireframes, maquettes et audits |
+| `release/` | Notes de la version candidate |
+| `02-exercices-fini/` | Exercices du module conservés dans le dépôt |
 
 ### Architecture
 
-\`index.html\` charge \`js/theme.js\` dans l'en-tête pour appliquer le thème et le design, puis charge \`js/api.js\` et \`js/app.js\).
+`index.html` charge `js/theme.js` dans l'en-tête pour appliquer le thème et le design, puis charge `js/api.js` et `js/app.js\).
 
-\`js/app.js\` appelle la couche \`api\` au lieu d'accéder directement à la source des données. \`js/api.js\` choisit entre deux implémentations :
+`js/app.js` appelle la couche `api` au lieu d'accéder directement à la source des données. `js/api.js` choisit entre deux implémentations :
 
-1. **Mode démo :** \`fetch("data.json")\` charge les séances fictives ; les profils et les nouvelles séances sont conservés dans le stockage local du navigateur.
-2. **Mode serveur :** \`server.js\` fournit les routes \`/api/...\`, vérifie les mots de passe et conserve les données dans \`db.json\`.
+1. **Mode démo :** `fetch("data.json")` charge les séances fictives ; les profils et les nouvelles séances sont conservés dans le stockage local du navigateur.
+2. **Mode serveur :** `server.js` fournit les routes `/api/...`, vérifie les mots de passe et conserve les données dans `db.json`.
 
-Le mode serveur est détecté sur le port 8080 ou lorsque l'URL contient \`?api\`. Sur l'hébergement statique, l'application reste en mode démo.
+Le mode serveur est détecté sur le port 8080 ou lorsque l'URL contient `?api`. Sur l'hébergement statique, l'application reste en mode démo.
 
 ## Lancer le projet
 
@@ -68,9 +68,9 @@ Le mode serveur est détecté sur le port 8080 ou lorsque l'URL contient \`?api\
 
 Depuis le dossier du projet :
 
-\`\`\`bash
+```bash
 python3 -m http.server 8000
-\`\`\`
+```
 
 Ouvrir ensuite [http://localhost:8000](http://localhost:8000).
 
@@ -80,17 +80,17 @@ Le mot de passe n'est pas vérifié dans ce mode. Les profils et séances ajout�
 
 Utiliser Node.js 18 ou une version plus récente :
 
-\`\`\`bash
+```bash
 node server.js
-\`\`\`
+```
 
-Ouvrir [http://localhost:8080](http://localhost:8080). Au premier lancement, le serveur crée \`db.json\` à partir de \`data.json\`. Ce fichier est ignoré par Git.
+Ouvrir [http://localhost:8080](http://localhost:8080). Au premier lancement, le serveur crée `db.json` à partir de `data.json`. Ce fichier est ignoré par Git.
 
-Les comptes fictifs préchargés utilisent le mot de passe de démonstration \`aviron2026\`. Ne pas réutiliser ces identifiants pour un vrai service.
+Les comptes fictifs préchargés utilisent le mot de passe de démonstration `aviron2026`. Ne pas réutiliser ces identifiants pour un vrai service.
 
 ## Choix graphiques
 
-Le design retenu est **C — Lac** : vert d'eau, titres serif et espaces généreux. Il est appliqué par défaut par \`js/theme.js\), sauf si une préférence est déjà enregistrée ou si un paramètre \`?design=a|b|c|d\` est fourni.
+Le design retenu est **C — Lac** : vert d'eau, titres serif et espaces généreux. Il est appliqué par défaut par `js/theme.js\), sauf si une préférence est déjà enregistrée ou si un paramètre `?design=a|b|c|d` est fourni.
 
 Les variantes disponibles sont :
 
@@ -118,11 +118,11 @@ Les wireframes manquants pour l'ajout et le détail sont une limite documentaire
 
 ## Micro-interactions
 
-- **Bouton pressé :** réduction visuelle au clic via \`:active\`.
+- **Bouton pressé :** réduction visuelle au clic via `:active`.
 - **Confirmation :** écran de succès avec coche animée après l'enregistrement.
 - **Chargement :** squelettes animés pendant le chargement initial.
 
-Les animations et transitions sont réduites lorsque \`prefers-reduced-motion: reduce\` est activé. Leur fonctionnement doit encore être confirmé par les scénarios manuels de [TESTS.md](TESTS.md).
+Les animations et transitions sont réduites lorsque `prefers-reduced-motion: reduce` est activé. Leur fonctionnement doit encore être confirmé par les scénarios manuels de [TESTS.md](TESTS.md).
 
 ## Journal d'utilisation de l'IA
 
@@ -135,7 +135,7 @@ Ce journal résume les demandes utilisées pendant le développement. Les modifi
 
 2. **Variante graphique Régate**
    - Demande : proposer un design moins conventionnel.
-   - Résultat : classement en couloirs et barres \`<progress>\`.
+   - Résultat : classement en couloirs et barres `<progress>`.
    - Ajustement : faire correspondre la longueur des barres au nombre de séances et adapter le titre aux petits écrans.
 
 3. **Import Concept2**
@@ -161,8 +161,8 @@ Ce journal résume les demandes utilisées pendant le développement. Les modifi
 - [Plan de tests](TESTS.md)
 - [Notes de version](release/RELEASE.md)
 
-Les calculs de contraste consignés dans \`design/contrastes.md\` utilisent la formule WCAG. WebAIM n'a pas été utilisé. Les tests d'interaction non encore réalisés restent marqués comme à effectuer dans \`TESTS.md\`.
+Les calculs de contraste consignés dans `design/contrastes.md` utilisent la formule WCAG. WebAIM n'a pas été utilisé. Les tests d'interaction non encore réalisés restent marqués comme à effectuer dans `TESTS.md`.
 
 ## Licence et sources des icônes
 
-Les icônes SVG de \`icones/\` ont été dessinées pour ce projet, sans bibliothèque d'icônes. Les fichiers sont déclarés CC0 dans le dossier de documentation du projet.
+Les icônes SVG de `icones/` ont été dessinées pour ce projet, sans bibliothèque d'icônes. Les fichiers sont déclarés CC0 dans le dossier de documentation du projet.
