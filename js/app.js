@@ -129,7 +129,7 @@ function podium() {
   const marche = (m, i) => el("li", { class: "marche p" + (i + 1) }, el("span", { class: "rang", text: i === 0 ? "Le meilleur du club" : (i + 1) + "ème place" }),
     avatar(m.nom, i === 0 ? "grand" : "moyen"), el("span", { class: "nom", text: m.nom }), el("span", { class: "score", text: `${m.n} séance${m.n > 1 ? "s" : ""} · ${fmtDist(m.dist)}` }));
   const ordre = [c[1] && [c[1], 1], [c[0], 0], c[2] && [c[2], 2]].filter(Boolean);
-  return el("ol", { class: "podium liste", "aria-label": "Podium du mois" }, ordre.map(([m, i]) => marche(m, i)));
+  return el("ol", { class: "podium liste", "aria-label": "Podium des 30 derniers jours" }, ordre.map(([m, i]) => marche(m, i)));
 }
 
 /* Régate : un couloir par rameur. <progress> natif = sémantique et lecteurs d'écran gratuits. */
@@ -229,7 +229,7 @@ function vueAccueil() {
   vueDans(el("div", { class: "vue" },
     el("div", { class: "entete-page" }, el("h1", { text: "Le club" }), el("p", { class: "sous", text: `Salut ${etat.user.nom.split(" ")[0]}, qui va battre un record aujourd'hui ?` })),
     el("section", { class: "section podium-bloc", "aria-labelledby": "t-pod" }, el("h2", { id: "t-pod", text: "Classement des 30 derniers jours" }), podium()),
-    el("section", { class: "section regate-bloc", "aria-labelledby": "t-reg2" }, el("h2", { id: "t-reg2", text: "Régate du mois" }), regate(5)),
+    el("section", { class: "section regate-bloc", "aria-labelledby": "t-reg2" }, el("h2", { id: "t-reg2", text: "Régate des 30 derniers jours" }), regate(5)),
     el("section", { class: "section", "aria-labelledby": "t-new" }, el("h2", { id: "t-new", text: "Nouveaux records" }),
       el("div", { class: "grille-2" }, nouveauxRecords(etat.seances, 6).map((r) => tuileRecord(r)))),
     el("section", { class: "carte", "aria-labelledby": "t-rec" }, el("h2", { id: "t-rec", text: "Entraînements récents" }),
@@ -495,8 +495,10 @@ function vueFormulaire(id) {
   }
   function clavierCategorie(e) {
     let cible = null;
-    if (e.key === "ArrowRight" || e.key === "ArrowDown" || e.key === "End") cible = "outdoor";
-    if (e.key === "ArrowLeft" || e.key === "ArrowUp" || e.key === "Home") cible = "indoor";
+    if (e.key === "ArrowRight" || e.key === "ArrowDown") cible = e.currentTarget === bIn ? "outdoor" : "indoor";
+    if (e.key === "ArrowLeft" || e.key === "ArrowUp") cible = e.currentTarget === bOut ? "indoor" : "outdoor";
+    if (e.key === "Home") cible = "indoor";
+    if (e.key === "End") cible = "outdoor";
     if (!cible) return;
     e.preventDefault(); choisir(cible); (cible === "indoor" ? bIn : bOut).focus();
   }
@@ -587,7 +589,7 @@ function vueTv() {
       el("div", { class: "tv-col" },
         el("section", { class: "carte", "aria-labelledby": "tv-d" }, el("h2", { id: "tv-d", text: "Distance des 30 derniers jours" }), el("p", { class: "grand-chiffre", text: fmtDist(dist) }), el("p", { class: "sous", text: `${m.length} séances sur 30 jours` })),
         el("section", { class: "carte", "aria-labelledby": "tv-c" }, el("h2", { id: "tv-c", text: "Classement des 30 derniers jours" }),
-          clas.length ? regate(5) : el("p", { class: "sous", text: "Aucune séance ce mois-ci." }))))), "Écran du club");
+          clas.length ? regate(5) : el("p", { class: "sous", text: "Aucune séance sur les 30 derniers jours." }))))), "Écran du club");
 }
 async function rafraichirTv() {
   try { etat.seances = await api.seances(); etat.majTv = new Date(); if (location.hash === "#tv") { vueTv(); } } catch (e) { /* on garde l'affichage précédent */ }
