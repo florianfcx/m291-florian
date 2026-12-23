@@ -15,7 +15,7 @@
 
 ## Deux issues possibles
 
-- **Erreur :** le formulaire reste affiché, les champs à corriger sont signalés dans \`#erreurs\`, et Arthur peut accéder directement au champ concerné.
+- **Erreur :** le formulaire reste affiché, les champs à corriger sont signalés dans `#erreurs`, et Arthur peut accéder directement au champ concerné.
 - **Succès :** une confirmation avec une coche apparaît ; la séance est enregistrée et peut être consultée dans le détail ou dans la liste.
 
 Le parcours principal comporte six étapes. L'erreur de validation est un chemin alternatif, pas une étape obligatoire.
