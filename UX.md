@@ -1,41 +1,77 @@
-# UX
+# Recherche et évaluation UX — AvironLog
 
-## 1. Pour qui, pour quoi
+## 1. Public cible et tâche principale
 
-- **Persona :** Arthur, 15 ans, rameur compétitif : il note ses séances sur papier ou de tête, donc il perd ses chiffres et ne sait plus où il en est. · [design/persona.md](design/persona.md)
-- **Tâche principale :** « Noter mon entraînement juste après la séance, depuis mon téléphone. » · [design/user-flow.md](design/user-flow.md)
-- **Ce que le site lui apporte :** un formulaire unique et rapide, ses records et le classement du club au même endroit.
+- **Persona principal :** Arthur, 15 ans, rameur compétitif. Il veut enregistrer une séance juste après l'entraînement, depuis son téléphone. Voir [design/persona.md](design/persona.md).
+- **Persona secondaire :** Jean-Luc, entraîneur bénévole qui a besoin d'une interface lisible et de commandes explicites. Voir [design/persona-secondaire.md](design/persona-secondaire.md).
+- **Tâche principale :** se connecter, ouvrir le formulaire, saisir les informations utiles et enregistrer une séance.
+- **Bénéfice :** retrouver son historique, ses records et le classement du club sans ressaisir ses séances sur papier.
 
-## 2. Du brief au site
+## 2. Du brief au produit
 
-| Écran du brief | Ce que le site fait | Écart avec le brief ? | Où le voir |
-| --- | --- | --- | --- |
-| Ajouter une séance | Un seul formulaire (date, durée, distance, cadence, type) ; les champs « sur l'eau » apparaissent seulement en sortie sur l'eau | (à compléter après relecture de design/brief.md) | Bouton « Nouvel entraînement » sur l'écran Entraînements |
-| Liste des entraînements | Cartes triées par date, avec filtre et tri | (à compléter) | Onglet « Entraînements » |
-| Écran du club (TV) | Records et dernières séances en grand, mis à jour automatiquement | (à compléter) | Onglet « Club TV » |
+| Besoin du brief | Réponse dans le site | Écart / limite |
+|---|---|---|
+| Ajouter une séance avec un formulaire unique | Un formulaire adapte les champs selon Indoor ou Sur l'eau | Pas de wireframe dédié au formulaire dans le dépôt |
+| Consulter les entraînements | Liste, filtres, tris, détail et modification | Les filtres et tris sont des ajouts par rapport au wireframe |
+| Voir les records | Records personnels et records du club | Les deux groupes sont présents |
+| Voir le classement du club | Podium en C ; régate en D | La variante visuelle dépend du design choisi |
+| Utiliser un écran TV | Vue TV avec records, séances récentes, distance et classement | La distance et le classement sont des ajouts par rapport au wireframe |
+| Utiliser le site sur mobile | Mise en page fluide et media query pour les petits écrans | Le contrôle réel à 390 px reste à effectuer dans un navigateur |
 
-Liens utiles : [design/brief.md](design/brief.md) · [design/maquette-finale.html](design/maquette-finale.html)
+## 3. Critères UX et méthodes de vérification
 
-## 3. Les cinq critères
+| Critère | Méthode | Résultat de l'inspection actuelle | Statut |
+|---|---|---|---|
+| Lisibilité | Examiner les tailles CSS et tester le texte à 390 px | Les textes ciblés ont été relevés à au moins 14 px après correction ; contrôle visuel réel encore nécessaire | Partiel |
+| Navigation | Parcourir les liens et vérifier la page active | Navigation par ancres, lien de saut, focus du contenu principal et page active ; sous-pages rattachées à leur rubrique | Code inspecté |
+| Retour visuel | Vérifier clic, enregistrement et chargement | État pressé, confirmation et squelettes présents dans le code | Code inspecté, test manuel à faire |
+| Cohérence | Comparer composants entre les écrans | Boutons, cartes, champs et tokens de couleur partagés ; quatre variantes de design documentées | Partiel |
+| Accessibilité | Vérifier contrastes, labels, focus, clavier et mouvement | Ratios calculés ; labels et focus présents ; navigation fléchée du groupe Indoor/Sur l'eau ajoutée | Partiel |
+| Responsive | Tester largeur 390 px et vérifier l'absence de défilement horizontal | Media queries et grilles fluides inspectées ; aucun test navigateur à 390 px n'est déclaré ici | À tester |
 
-Les chiffres ci-dessous sont à **remesurer par toi** (outils de développement et WebAIM) avant le rendu.
+## 4. Contrastes
 
-| Critère | Ma preuve | Où l'ouvrir |
-| --- | --- | --- |
-| Lisibilité | Texte courant à 16 px (1 rem) ; le texte suit la taille de police du système (`<meta name="text-scale">`) | F12 > Éléments > `body`, taille calculée |
-| Navigation | La barre du haut met en couleur la page active (`aria-current="page"`) ; la barre reste visible sur toutes les pages pour revenir en arrière | Toutes les pages |
-| Retour visuel | Bouton qui s'enfonce, coche verte après l'enregistrement, squelette pendant le chargement, erreurs dans `#erreurs` | Formulaire « Ajouter », liste |
-| Cohérence | Un seul style de bouton `.btn`, de titre et de carte sur Entraînements et Records | Deux écrans |
-| Accessibilité visuelle | Contraste texte/fond 12,4:1 et bouton 6,4:1 en Lac (calcul selon la formule WCAG, à confirmer dans WebAIM) ; le statut « erreur » est écrit en toutes lettres, pas seulement en rouge | [design/contrastes.md](design/contrastes.md) |
+Les contrastes des quatre variantes et de leurs thèmes clair/sombre ont été recalculés à partir des couleurs CSS avec la formule WCAG 2.1. Les paires principales dépassent 4,5:1. Les valeurs détaillées sont dans [design/contrastes.md](design/contrastes.md).
 
-## 4. Ce que le test a changé
+**WebAIM n'a pas été utilisé.** Les valeurs sont des calculs, pas des mesures effectuées avec cet outil.
 
-- **Ce qu'on a observé :** un participant cherchait un entraînement hors des premiers résultats et a dit : « ça n'a pas de sens de ne pas juste envoyer à la page entraînement » · [design/observation.md](design/observation.md)
-- **Ce que j'ai changé :** le bouton « Afficher plus » de l'accueil ouvre maintenant la page Entraînements
-- **Commit :** (adresse du commit sur GitHub, à coller après le push)
-- **Avant / après :** [design/iteration/avant.png](design/iteration/avant.png) et [design/iteration/apres.png](design/iteration/apres.png)
+## 5. Observation utilisateur
 
-## 5. Ce qui reste faible
+Une fiche d'observation déjà présente dans [design/observation.md](design/observation.md) décrit un test avec un participant de 17 ans.
 
-- **Le point le plus faible du site pour la persona :** (un critère de la partie 3, avec la preuve)
-- **Ce que je changerais avec une semaine de plus :**
+- **Tâche :** trouver un entraînement puis en inscrire un.
+- **Observation :** le participant cherchait une séance au-delà des premiers résultats de l'accueil.
+- **Retour cité :** « ça n'a pas de sens de ne pas juste envoyer à la page entraînement. »
+- **Décision :** remplacer l'ancien bouton « Afficher plus » par « Voir tous les entraînements », qui ouvre la liste complète.
+
+La date et le commit de cette observation sont encore à renseigner dans la fiche d'origine. Ils ne sont pas inventés ici.
+
+## 6. Améliorations réalisées pendant cette revue
+
+- Le classement utilise maintenant les 30 jours précédant la date actuelle, et non la date du dernier entraînement.
+- Les libellés indiquent explicitement « 30 derniers jours ».
+- Les textes CSS identifiés comme trop petits ont été relevés à 14 px minimum.
+- Les cases à cocher d'import ont une cible de 44 × 44 px.
+- Le groupe Indoor/Sur l'eau accepte les flèches, Home et End au clavier.
+- Les sous-pages affichent leur rubrique active dans la navigation.
+- Le mode démo signale une erreur si le navigateur refuse une sauvegarde locale.
+- Une métadonnée non standard qui prétendait contrôler la taille du texte a été supprimée.
+
+## 7. Points faibles et limites connues
+
+1. Les wireframes de l'ajout et du détail d'une séance manquent.
+2. Le test responsive à 390 px n'a pas été exécuté dans un navigateur pendant cette revue.
+3. Le parcours complet au clavier et avec lecteur d'écran reste à vérifier manuellement.
+4. La synchronisation Concept2 n'a pas été validée avec le service réel.
+5. Le serveur rend les séances publiques pour alimenter l'écran TV ; il ne faut pas y mettre de données personnelles réelles avant d'ajouter des contrôles de confidentialité.
+6. Les résultats de tests utilisateurs sont encore limités à une observation documentée.
+
+## 8. Améliorations futures
+
+- Compléter les wireframes du formulaire et du détail.
+- Faire tester le parcours par au moins deux personnes et noter durée, erreurs et aides nécessaires.
+- Effectuer un test clavier complet et un test avec lecteur d'écran.
+- Vérifier l'absence de débordement à 390 px et avec un agrandissement du texte.
+- Séparer les données publiques de l'écran TV des données privées des membres avant tout usage réel.
+- Valider l'intégration Concept2 avec un compte de test et des identifiants autorisés.
+
