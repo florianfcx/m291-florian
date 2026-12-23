@@ -17,7 +17,7 @@ AvironLog est un carnet d'entraînement destiné à un club d'aviron. Il permet 
 - Ajout, modification et suppression d'entraînements.
 - Filtres par catégorie et type, et tris par date, distance, allure ou durée.
 - États de chargement, liste vide et erreur de chargement.
-- Validation du formulaire avec messages dans `#erreurs\).
+- Validation du formulaire avec messages dans `#erreurs).
 - Calcul de l'allure aux 500 mètres.
 - Records personnels et records du club.
 - Classement sur les 30 derniers jours.
@@ -53,7 +53,7 @@ AvironLog est un carnet d'entraînement destiné à un club d'aviron. Il permet 
 
 ### Architecture
 
-`index.html` charge `js/theme.js` dans l'en-tête pour appliquer le thème et le design, puis charge `js/api.js` et `js/app.js\).
+`index.html` charge `js/theme.js` dans l'en-tête pour appliquer le thème et le design, puis charge `js/api.js` et `js/app.js).
 
 `js/app.js` appelle la couche `api` au lieu d'accéder directement à la source des données. `js/api.js` choisit entre deux implémentations :
 
@@ -90,7 +90,7 @@ Les comptes fictifs préchargés utilisent le mot de passe de démonstration `av
 
 ## Choix graphiques
 
-Le design retenu est **C — Lac** : vert d'eau, titres serif et espaces généreux. Il est appliqué par défaut par `js/theme.js\), sauf si une préférence est déjà enregistrée ou si un paramètre `?design=a|b|c|d` est fourni.
+Le design retenu est **C — Lac** : vert d'eau, titres serif et espaces généreux. Il est appliqué par défaut par `js/theme.js), sauf si une préférence est déjà enregistrée ou si un paramètre `?design=a|b|c|d` est fourni.
 
 Les variantes disponibles sont :
 
