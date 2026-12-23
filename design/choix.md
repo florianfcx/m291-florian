@@ -20,9 +20,9 @@ Arthur veut noter une séance rapidement et consulter ses records sans que l'int
 
 ## Statut du design dans le code
 
-Le design C est le design par défaut défini dans \`js/theme.js\`. Il reste possible de choisir A, B ou D depuis le profil ou avec \`?design=a|b|c|d\`. Une préférence déjà enregistrée peut remplacer le défaut.
+Le design C est le design par défaut défini dans `js/theme.js`. Il reste possible de choisir A, B ou D depuis le profil ou avec `?design=a|b|c|d`. Une préférence déjà enregistrée peut remplacer le défaut.
 
-Les maquettes de départ comparent A, C et D. **B — Compétition** est une quatrième variante ajoutée dans le code, mais elle ne possède pas de maquette PNG dans le dossier \`design/maquettes/\`. Elle n'a donc pas participé à la comparaison initiale.
+Les maquettes de départ comparent A, C et D. **B — Compétition** est une quatrième variante ajoutée dans le code, mais elle ne possède pas de maquette PNG dans le dossier `design/maquettes/`. Elle n'a donc pas participé à la comparaison initiale.
 
 ## Fiches critiques
 
