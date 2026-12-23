@@ -17,7 +17,7 @@ AvironLog est un carnet d'entraînement destiné à un club d'aviron. Il permet 
 - Ajout, modification et suppression d'entraînements.
 - Filtres par catégorie et type, et tris par date, distance, allure ou durée.
 - États de chargement, liste vide et erreur de chargement.
-- Validation du formulaire avec messages dans `#erreurs).
+- Validation du formulaire avec messages dans `#erreurs`.
 - Calcul de l'allure aux 500 mètres.
 - Records personnels et records du club.
 - Classement sur les 30 derniers jours.
