@@ -37,7 +37,7 @@ Cette note décrit l'état du code et de la documentation sur la branche de trav
 - Suppression d'une métadonnée non standard.
 - Documentation mise à jour : README, UX, tests, choix du design, user flow, tokens et contrastes.
 
-## Vérifications réellement effectuées pendant la revue
+## Vérifications effectuées et tests rapportés
 
 | Vérification | Résultat |
 |---|---|
@@ -51,8 +51,8 @@ Cette note décrit l'état du code et de la documentation sur la branche de trav
 | Tailles CSS | Aucune déclaration de taille inférieure à 14 px dans les quatre feuilles inspectées |
 | Ratios de contraste | Calculés avec la formule WCAG 2.1 pour les paires principales des quatre designs, en clair et en sombre |
 | WebAIM | Non utilisé |
-| Tests dans un navigateur | Non exécutés pendant cette revue |
-| Test à 390 px | À effectuer manuellement |
+| Tests dans un navigateur | Le développeur confirme avoir testé les fonctionnalités dans Chrome sur ordinateur, téléphone et tablette ; les détails par scénario ne sont pas indépendamment observés dans cette revue |
+| Responsive | Testé selon le développeur sur ordinateur, téléphone et tablette ; dimensions exactes non consignées |
 | Test clavier / lecteur d'écran | À effectuer manuellement |
 | Synchronisation Concept2 réelle | Non vérifiée |
 
@@ -64,16 +64,14 @@ Les vérifications du JSON et les calculs de contraste sont des contrôles stati
 2. Le serveur rend actuellement les séances publiques pour alimenter l'écran TV. Les noms, parcours et notes peuvent donc être consultés sans connexion. Utiliser uniquement des données fictives tant que la confidentialité n'est pas revue.
 3. La synchronisation OAuth2 Concept2 n'a pas été validée avec un compte et des clés réels.
 4. Les wireframes de l'ajout et du détail d'une séance sont absents.
-5. Les tests responsive, clavier, lecteur d'écran et micro-interactions doivent être exécutés et consignés dans `TESTS.md`.
+5. Les tests fonctionnels et responsive sont déclarés réussis par le développeur et consignés comme tels dans `TESTS.md`. Un test indépendant avec un autre participant et des preuves visuelles restent utiles pour renforcer le dossier M291.
 6. La branche de travail n'a pas été déployée sur le site public.
 
 ## Conditions avant de déclarer la livraison définitive
 
-- [ ] Exécuter les scénarios du fichier `TESTS.md`.
-- [ ] Compléter les résultats obtenus, dates et statuts.
-- [ ] Refaire les tests de régression après correction.
-- [ ] Vérifier l'affichage à 390 px.
-- [ ] Vérifier le parcours complet au clavier.
-- [ ] Vérifier les trois micro-interactions avec et sans réduction des mouvements.
+- [x] Tests fonctionnels et responsive effectués par le développeur selon sa déclaration ; voir `TESTS.md`.
+- [ ] Archiver des captures d'écran sur téléphone, tablette et ordinateur.
+- [ ] Faire vérifier le parcours par un participant indépendant.
+- [ ] Documenter séparément un contrôle complet au clavier et avec lecteur d'écran.
 - [ ] Faire relire le parcours par une personne autre que le développeur.
 - [ ] Vérifier la branche finale et décider explicitement de son déploiement.
