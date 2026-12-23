@@ -2,7 +2,7 @@
 
 ## Méthode
 
-Les ratios ci-dessous ont été recalculés le 23.12.2026 à partir des couleurs hexadécimales définies dans \`style.css\`, \`design-b.css\`, \`design-c.css\` et \`design-d.css\), avec la formule de contraste WCAG 2.1 fondée sur la luminance relative.
+Les ratios ci-dessous ont été recalculés le 23.12.2026 à partir des couleurs hexadécimales définies dans `style.css`, `design-b.css`, `design-c.css` et `design-d.css\), avec la formule de contraste WCAG 2.1 fondée sur la luminance relative.
 
 **WebAIM n'a pas été utilisé.** Il s'agit de calculs indépendants sur les couleurs CSS, pas de mesures faites avec l'outil WebAIM ni d'un audit complet de toutes les combinaisons visibles.
 
@@ -30,12 +30,12 @@ Seuil WCAG AA pour le texte normal : **4,5:1**. Les ratios indiqués sont arrond
 
 | Élément | Thème clair | Thème sombre |
 |---|---|---|
-| Fond | \`#eaf2ee\` | \`#0c1917\` |
-| Carte | \`#fbfdfc\` | \`#13262a\` |
-| Texte principal | \`#16302b\` | \`#e6f2ee\` |
-| Texte secondaire | \`#466059\` | \`#9db8b0\` |
-| Accent | \`#0f6b5c\` | \`#5fd0b8\` |
-| Texte sur bouton | \`#ffffff\` | \`#04201a\` |
+| Fond | `#eaf2ee` | `#0c1917` |
+| Carte | `#fbfdfc` | `#13262a` |
+| Texte principal | `#16302b` | `#e6f2ee` |
+| Texte secondaire | `#466059` | `#9db8b0` |
+| Accent | `#0f6b5c` | `#5fd0b8` |
+| Texte sur bouton | `#ffffff` | `#04201a` |
 
 Les paires principales du design C dépassent le seuil de 4,5:1 en clair comme en sombre.
 
@@ -49,7 +49,7 @@ Les paires principales du design C dépassent le seuil de 4,5:1 en clair comme e
 
 ## Parcours clavier
 
-Le code contient un lien d'évitement, des indicateurs \`:focus-visible\` et des libellés associés aux champs.
+Le code contient un lien d'évitement, des indicateurs `:focus-visible` et des libellés associés aux champs.
 
 Le groupe Indoor/Sur l'eau prend en charge les flèches, Home et End avec un seul bouton dans l'ordre de tabulation. Les vérifications suivantes doivent encore être réalisées dans un navigateur :
 
