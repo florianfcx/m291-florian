@@ -46,6 +46,8 @@ Cette note décrit l'état du code et de la documentation sur la branche de trav
 | Structure des données | Champs et valeurs attendus présents |
 | Calcul du split | Écart maximal observé : 0,1 seconde après arrondi au dixième |
 | Syntaxe JavaScript | Les quatre fichiers JS principaux sont syntaxiquement valides selon le parseur V8 |
+| Fenêtre de 30 jours | Test isolé réussi : 24.11–23.12.2026 inclus, bornes voisines exclues |
+| Validation de date serveur | Test isolé réussi : date valide et année bissextile acceptées ; lendemain et dates impossibles refusés |
 | Tailles CSS | Aucune déclaration de taille inférieure à 14 px dans les quatre feuilles inspectées |
 | Ratios de contraste | Calculés avec la formule WCAG 2.1 pour les paires principales des quatre designs, en clair et en sombre |
 | WebAIM | Non utilisé |
