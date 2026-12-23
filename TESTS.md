@@ -44,6 +44,8 @@ Pour chaque scénario, remplir « Résultat obtenu », « Date » et « Statut �
 | 19 | Importer un CSV valide puis un CSV contenant des doublons | Aperçu correct ; doublons signalés et non réimportés | À compléter | À effectuer |
 | 20 | Afficher Club TV pendant plus de 30 secondes | Les données sont actualisées périodiquement | À compléter | À effectuer |
 | 21 | Tester la synchronisation Concept2 avec un compte de test autorisé | Connexion, récupération et détection des doublons fonctionnent | À compléter | Non vérifié |
+| 22 | Appuyer sur un bouton principal | Le bouton donne un retour visuel pressé, sans bloquer l'action | À compléter | À effectuer |
+| 23 | Ralentir le réseau puis charger la page | Les squelettes apparaissent pendant le chargement et sont remplacés par le contenu | À compléter | À effectuer |
 
 ## 3. Corrections apportées pendant la revue
 
