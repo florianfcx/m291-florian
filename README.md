@@ -90,7 +90,7 @@ Les comptes fictifs préchargés utilisent le mot de passe de démonstration `av
 
 ## Choix graphiques
 
-Le design retenu est **C — Lac** : vert d'eau, titres serif et espaces généreux. Il est appliqué par défaut par `js/theme.js), sauf si une préférence est déjà enregistrée ou si un paramètre `?design=a|b|c|d` est fourni.
+Le design retenu est **C — Lac** : vert d'eau, titres serif et espaces généreux. Il est appliqué par défaut par `js/theme.js`), sauf si une préférence est déjà enregistrée ou si un paramètre `?design=a|b|c|d` est fourni.
 
 Les variantes disponibles sont :
 
