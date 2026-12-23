@@ -40,6 +40,7 @@ function sansStockage(k) { try { localStorage.removeItem(k); } catch (e) { /* ig
 
 /* ---------- Formats ---------- */
 const pad = (n) => String(n).padStart(2, "0");
+const dateISO = (date = new Date()) => `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
 function fmtTemps(sec) { sec = Math.round(sec); const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60; return h ? `${h}:${pad(m)}:${pad(s)}` : `${m}:${pad(s)}`; }
 function fmtSplit(sec) { const m = Math.floor(sec / 60), s = sec - m * 60; return `${m}:${s.toFixed(1).padStart(4, "0")}`; }
 const fmtDist = (m) => new Intl.NumberFormat("fr-CH").format(m) + " m";
@@ -83,14 +84,15 @@ function nouveauxRecords(liste, n) {
   }
   return ev.sort((a, b) => parDateDesc(a.seance, b.seance)).slice(0, n);
 }
-function dateRef(l) { return l.reduce((m, s) => (s.date > m ? s.date : m), "2000-01-01"); }
-function seancesDuMois(l) {
-  const r = new Date(dateRef(l) + "T00:00:00"); r.setDate(r.getDate() - 30);
-  const lim = r.toISOString().slice(0, 10); return l.filter((s) => s.date > lim);
+function seancesDes30Jours(l) {
+  const maintenant = new Date();
+  const fin = dateISO(maintenant);
+  const debut = new Date(Date.UTC(maintenant.getFullYear(), maintenant.getMonth(), maintenant.getDate() - 29)).toISOString().slice(0, 10);
+  return l.filter((s) => s.date >= debut && s.date <= fin);
 }
 function classement(l) {
   const map = new Map();
-  for (const s of seancesDuMois(l)) {
+  for (const s of seancesDes30Jours(l)) {
     const m = map.get(s.membre) || { nom: s.membre, niveau: s.niveau, n: 0, dist: 0 }; m.n++; m.dist += s.distanceM; map.set(s.membre, m);
   }
   return [...map.values()].sort((a, b) => b.n - a.n || b.dist - a.dist);
@@ -135,7 +137,7 @@ function regate(max) {
   const c = classement(etat.seances).slice(0, max);
   if (!c.length) return el("p", { class: "sous", text: "Aucune séance ces 30 derniers jours." });
   const top = c[0].n || 1; // classement par nombre de séances : la longueur du bateau suit le même critère
-  return el("ol", { class: "regate", "aria-label": "Régate du mois : nombre de séances sur 30 jours" }, c.map((m, i) => {
+  return el("ol", { class: "regate", "aria-label": "Régate : nombre de séances sur les 30 derniers jours" }, c.map((m, i) => {
     const pid = "reg-" + i + "-" + Math.random().toString(36).slice(2, 6);
     return el("li", { class: "couloir" },
       el("span", { class: "rang-n", "aria-hidden": "true", text: i + 1 }),
@@ -153,7 +155,8 @@ function afficher(noeud, titre) {
 }
 function aller(hash) { if (location.hash === hash) route(); else location.hash = hash; }
 function majNav(nom) {
-  document.querySelectorAll("#nav a").forEach((a) => (a.dataset.vue === nom || (nom === "seance" && a.dataset.vue === "entrainements") ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
+  const parent = ["seance", "ajouter", "modifier"].includes(nom) ? "entrainements" : nom === "importer" ? "profil" : nom;
+  document.querySelectorAll("#nav a").forEach((a) => (a.dataset.vue === parent ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
   const p = document.getElementById("nav-profil");
   if (etat.user) {
     const a = avatar(etat.user.nom, "petit"); a.removeAttribute("aria-hidden"); p.replaceChildren(a);
@@ -225,7 +228,7 @@ function vueAccueil() {
   const lienTous = el("a", { class: "btn sec", href: "#entrainements", text: "Voir tous les entraînements" });
   vueDans(el("div", { class: "vue" },
     el("div", { class: "entete-page" }, el("h1", { text: "Le club" }), el("p", { class: "sous", text: `Salut ${etat.user.nom.split(" ")[0]}, qui va battre un record aujourd'hui ?` })),
-    el("section", { class: "section podium-bloc", "aria-labelledby": "t-pod" }, el("h2", { id: "t-pod", text: "Classement du mois" }), podium()),
+    el("section", { class: "section podium-bloc", "aria-labelledby": "t-pod" }, el("h2", { id: "t-pod", text: "Classement des 30 derniers jours" }), podium()),
     el("section", { class: "section regate-bloc", "aria-labelledby": "t-reg2" }, el("h2", { id: "t-reg2", text: "Régate du mois" }), regate(5)),
     el("section", { class: "section", "aria-labelledby": "t-new" }, el("h2", { id: "t-new", text: "Nouveaux records" }),
       el("div", { class: "grille-2" }, nouveauxRecords(etat.seances, 6).map((r) => tuileRecord(r)))),
@@ -464,7 +467,7 @@ function vueDetail(id) {
 function vueFormulaire(id) {
   const ex = id ? etat.seances.find((s) => String(s.id) === String(id) && s.membre === etat.user.nom) : null;
   if (id && !ex) return vueDans(el("div", { class: "carte vide" }, el("h1", { text: "Séance introuvable" }), el("a", { class: "btn", href: "#entrainements", text: "Mes entraînements" })), "Introuvable");
-  const aujourdhui = new Date().toISOString().slice(0, 10);
+  const aujourdhui = dateISO();
   let cat = ex ? ex.categorie : "indoor";
   const champ = (cid, lib, input, aide) => el("div", { class: "champ" }, el("label", { for: cid, text: lib }), input, aide ? el("span", { class: "aide", text: aide }) : null);
   const f = {
@@ -482,9 +485,22 @@ function vueFormulaire(id) {
   const eau = el("fieldset", { hidden: cat === "indoor" }, el("legend", { class: "etiquette", text: "Sur l'eau" }), champ("parcours", "Parcours / destination", f.parcours), el("div", { class: "deux" }, champ("bateau", "Bateau", f.bateau), champ("meteo", "Météo (facultatif)", f.meteo)));
   const erreurs = el("div", { class: "erreurs", id: "erreurs", tabindex: "-1", hidden: true });
   const sugg = el("section", { class: "section", "aria-live": "polite" });
-  const bIn = el("button", { type: "button", role: "radio", "aria-checked": String(cat === "indoor"), text: "Indoor", onclick: () => choisir("indoor") });
-  const bOut = el("button", { type: "button", role: "radio", "aria-checked": String(cat === "outdoor"), text: "Sur l'eau", onclick: () => choisir("outdoor") });
-  function choisir(c) { cat = c; bIn.setAttribute("aria-checked", String(c === "indoor")); bOut.setAttribute("aria-checked", String(c === "outdoor")); eau.hidden = c === "indoor"; majSugg(); }
+  const bIn = el("button", { type: "button", role: "radio", "aria-checked": String(cat === "indoor"), tabindex: cat === "indoor" ? "0" : "-1", text: "Indoor", onclick: () => choisir("indoor") });
+  const bOut = el("button", { type: "button", role: "radio", "aria-checked": String(cat === "outdoor"), tabindex: cat === "outdoor" ? "0" : "-1", text: "Sur l'eau", onclick: () => choisir("outdoor") });
+  function choisir(c) {
+    cat = c;
+    bIn.setAttribute("aria-checked", String(c === "indoor")); bOut.setAttribute("aria-checked", String(c === "outdoor"));
+    bIn.tabIndex = c === "indoor" ? 0 : -1; bOut.tabIndex = c === "outdoor" ? 0 : -1;
+    eau.hidden = c === "indoor"; majSugg();
+  }
+  function clavierCategorie(e) {
+    let cible = null;
+    if (e.key === "ArrowRight" || e.key === "ArrowDown" || e.key === "End") cible = "outdoor";
+    if (e.key === "ArrowLeft" || e.key === "ArrowUp" || e.key === "Home") cible = "indoor";
+    if (!cible) return;
+    e.preventDefault(); choisir(cible); (cible === "indoor" ? bIn : bOut).focus();
+  }
+  bIn.addEventListener("keydown", clavierCategorie); bOut.addEventListener("keydown", clavierCategorie);
   function majSugg() {
     const l = etat.seances.filter((s) => s.categorie === cat && s.type === f.type.value && (!ex || s.id !== ex.id)).sort((a, b) => (b.membre === etat.user.nom) - (a.membre === etat.user.nom) || parDateDesc(a, b)).slice(0, 3);
     sugg.replaceChildren(l.length ? el("div", { class: "carte" }, el("h2", { text: "Séances similaires" }), el("ul", { class: "liste" }, l.map((s) => ligneSeance(s, { nom: true })))) : el("p", { class: "sous", text: "Aucune séance similaire pour l'instant." }));
@@ -493,7 +509,7 @@ function vueFormulaire(id) {
   function valider() {
     const e = [], dm = Number(f.min.value || 0), ds = Number(f.sec.value || 0), dist = Number(f.dist.value), cad = Number(f.cad.value);
     if (!f.date.value || f.date.value > aujourdhui) e.push(["date", "La date est obligatoire et ne peut pas être dans le futur."]);
-    if (!(dm * 60 + ds > 0) || dm > 600 || ds > 59 || dm < 0 || ds < 0) e.push(["min", "Indique une durée valide (secondes entre 0 et 59)."]);
+    if (!(dm * 60 + ds >= 1 && dm * 60 + ds <= 36000) || ds > 59 || dm < 0 || ds < 0) e.push(["min", "La durée doit être comprise entre 1 seconde et 10 heures (secondes entre 0 et 59)."]);
     if (!(dist >= 100 && dist <= 60000)) e.push(["dist", "La distance doit être comprise entre 100 et 60 000 m."]);
     if (!(cad >= 10 && cad <= 60)) e.push(["cad", "La cadence doit être comprise entre 10 et 60 coups/min."]);
     if (cat === "outdoor" && f.parcours.value.trim().length < 3) e.push(["parcours", "Indique le parcours ou la destination."]);
@@ -559,7 +575,7 @@ function vueSucces(s, battus, modif) {
 
 /* ---------- Écran TV (public, pas de connexion) ---------- */
 function vueTv() {
-  const l = etat.seances, m = seancesDuMois(l), dist = m.reduce((t, s) => t + s.distanceM, 0);
+  const l = etat.seances, m = seancesDes30Jours(l), dist = m.reduce((t, s) => t + s.distanceM, 0);
   const heure = (etat.majTv || new Date()).toLocaleTimeString("fr-CH", { hour: "2-digit", minute: "2-digit" });
   const clas = classement(l).slice(0, 5);
   vueDans(el("div", { class: "vue" },
@@ -569,8 +585,8 @@ function vueTv() {
         el("section", { class: "section", "aria-labelledby": "tv-r" }, el("h2", { id: "tv-r", text: "Records du club" }), el("div", { class: "liste" }, calculerRecords(l).slice(0, 5).map((r) => tuileRecord(r, { avatar: true })))),
         el("section", { class: "carte", "aria-labelledby": "tv-e" }, el("h2", { id: "tv-e", text: "Entraînements récents" }), el("ul", { class: "liste" }, l.slice().sort(parDateDesc).slice(0, 4).map((s) => ligneSeance(s, { nom: true }))))),
       el("div", { class: "tv-col" },
-        el("section", { class: "carte", "aria-labelledby": "tv-d" }, el("h2", { id: "tv-d", text: "Distance du mois" }), el("p", { class: "grand-chiffre", text: fmtDist(dist) }), el("p", { class: "sous", text: `${m.length} séances sur 30 jours` })),
-        el("section", { class: "carte", "aria-labelledby": "tv-c" }, el("h2", { id: "tv-c", text: "Classement du mois" }),
+        el("section", { class: "carte", "aria-labelledby": "tv-d" }, el("h2", { id: "tv-d", text: "Distance des 30 derniers jours" }), el("p", { class: "grand-chiffre", text: fmtDist(dist) }), el("p", { class: "sous", text: `${m.length} séances sur 30 jours` })),
+        el("section", { class: "carte", "aria-labelledby": "tv-c" }, el("h2", { id: "tv-c", text: "Classement des 30 derniers jours" }),
           clas.length ? regate(5) : el("p", { class: "sous", text: "Aucune séance ce mois-ci." }))))), "Écran du club");
 }
 async function rafraichirTv() {
