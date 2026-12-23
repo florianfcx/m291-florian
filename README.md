@@ -1,115 +1,168 @@
-# M291 — Florian
-Je m'appelle florian j'étudie la Médiamatique au CPNV je suis en 3ème année (2026-7) 
-Mes passions sont l'aviron et la photo,
+# AvironLog — projet de module M291
 
-## Ce que je veux apprendre
-- Charger des données avec `fetch` et les afficher en cartes
-- Valider un formulaire en JavaScript et soigner les états (chargement, vide, erreur)
+AvironLog est un carnet d'entraînement destiné à un club d'aviron. Il permet de consulter des séances, d'enregistrer ses propres entraînements, de suivre des records et d'afficher des statistiques sur un écran de club.
 
-## Mon projet (idée en une phrase)
-AvironLog : un carnet d'entraînement pour un club d'aviron, sur mobile et sur l'écran du club.
+- **Persona principal :** Arthur, 15 ans, rameur compétitif.
+- **Tâche principale :** enregistrer une séance rapidement depuis son téléphone.
+- **Objectif M291 :** utiliser \`fetch()\`, afficher des données JSON, gérer les états d'interface et valider un formulaire en JavaScript.
 
-## Comment me trouver
-- Github : florianfcx
-- instagram: floriancretegny
-- site web: floriancretegny.ch
+**Site publié :** [Ouvrir AvironLog](https://fcretegny.eleves.mediamatique.ch/RowingHQ/)
 
----
+**Dépôt :** [florianfcx/m291-florian](https://github.com/florianfcx/m291-florian)
 
----
+## Fonctionnalités
 
-# AvironLog
+- Consultation de 48 séances fictives chargées depuis \`data.json\`.
+- Connexion et création de profil en mode démo ou avec le serveur Node.
+- Ajout, modification et suppression d'entraînements.
+- Filtres par catégorie et type, et tris par date, distance, allure ou durée.
+- États de chargement, liste vide et erreur de chargement.
+- Validation du formulaire avec messages dans \`#erreurs\).
+- Calcul de l'allure aux 500 mètres.
+- Records personnels et records du club.
+- Classement sur les 30 derniers jours.
+- Écran TV du club avec actualisation périodique.
+- Thème clair/sombre et quatre variantes graphiques.
+- Import CSV du Logbook Concept2 ; synchronisation OAuth2 prévue côté serveur.
 
-Le carnet d'entraînement d'un club d'aviron, pour **Arthur (15 ans, rameur compétitif)** qui veut noter ses séances en 30 secondes sur son téléphone, et pour l'écran du club qui affiche les records.
+## Technologies
 
-Site : (adresse du site sur mediamatique.ch à écrire ici)
+- HTML sémantique.
+- CSS natif, media queries et variables CSS.
+- JavaScript vanilla, sans framework.
+- JSON et API Fetch.
+- Node.js 18+ pour le mode serveur, sans dépendance externe.
+- Stockage local avec \`localStorage\` en mode démo.
 
-Dossier de design : [design/](design/) · Recherche UX : [UX.md](UX.md) · Tests : [TESTS.md](TESTS.md)
+## Structure du projet
 
-## Écarts avec la maquette
+| Fichier / dossier | Rôle |
+|---|---|
+| \`index.html\` | Structure de la page et point d'entrée |
+| \`style.css\` | Styles communs, composants et responsive |
+| \`design-b.css\`, \`design-c.css\`, \`design-d.css\` | Variantes graphiques |
+| \`js/app.js\` | Navigation, affichage, formulaires, filtres, records et écran TV |
+| \`js/api.js\` | Couche d'accès aux données : serveur ou mode démo |
+| \`js/theme.js\` | Application du thème et du design avant l'affichage |
+| \`data.json\` | 48 entraînements fictifs |
+| \`server.js\` | API Node, authentification et stockage serveur |
+| \`icones/\` | Icônes SVG dessinées pour le projet |
+| \`design/\` | Brief, personas, user flows, wireframes, maquettes et audits |
+| \`release/\` | Notes de la version candidate |
+| \`02-exercices-fini/\` | Exercices du module conservés dans le dépôt |
 
-| Écran | Ce que le site fait | Écart avec mes wireframes ? |
-| --- | --- | --- |
-| Connexion | Nom d'utilisateur, mot de passe, création de compte, erreurs dans `#erreurs` | (à compléter en comparant avec le wireframe) |
-| Accueil | Podium du classement et derniers records | (à compléter) |
-| Entraînements | Liste de séances, filtre, tri, bouton « Ajouter » | (à compléter) |
-| Records | Meilleurs résultats par catégorie | (à compléter) |
-| Profil | Réglages (thème, design), import Concept2 | (à compléter) |
-| Écran du club (TV) | Records et séances récentes en grand, rafraîchis seuls | (à compléter) |
+### Architecture
 
-## Ce que j'ai ajouté
+\`index.html\` charge \`js/theme.js\` dans l'en-tête pour appliquer le thème et le design, puis charge \`js/api.js\` et \`js/app.js\).
 
-1. **Le design « Régate »** : le classement est une course, un couloir par rameur, un bateau dont la longueur suit le nombre de séances. *Pourquoi :* Arthur est compétitif, voir où il en est « sur l'eau » le motive plus qu'un tableau. *Où le voir :* Accueil et Records (design par défaut).
-2. **L'import CSV du Logbook Concept2** avec aperçu et détection des doublons. *Pourquoi :* Arthur fait de l'ergomètre, ses séances sont déjà dans le Logbook, il ne veut pas tout ressaisir. *Où le voir :* Profil > « Importer depuis Concept2 ».
-3. **L'écran du club (TV)** : records et dernières séances en grand format, mis à jour automatiquement. *Pourquoi :* le club veut voir les performances dans le local, sans ouvrir un téléphone. *Où le voir :* menu « Club TV ».
+\`js/app.js\` appelle la couche \`api\` au lieu d'accéder directement à la source des données. \`js/api.js\` choisit entre deux implémentations :
 
-**Alternative écartée :** comparer directement deux rameurs côte à côte. Écartée parce que le brief précise qu'Arthur ne se compare pas aux autres rameurs en détail, seulement au classement du club.
+1. **Mode démo :** \`fetch("data.json")\` charge les séances fictives ; les profils et les nouvelles séances sont conservés dans le stockage local du navigateur.
+2. **Mode serveur :** \`server.js\` fournit les routes \`/api/...\`, vérifie les mots de passe et conserve les données dans \`db.json\`.
+
+Le mode serveur est détecté sur le port 8080 ou lorsque l'URL contient \`?api\`. Sur l'hébergement statique, l'application reste en mode démo.
+
+## Lancer le projet
+
+### Mode démo avec un serveur statique
+
+Depuis le dossier du projet :
+
+\`\`\`bash
+python3 -m http.server 8000
+\`\`\`
+
+Ouvrir ensuite [http://localhost:8000](http://localhost:8000).
+
+Le mot de passe n'est pas vérifié dans ce mode. Les profils et séances ajoutés restent sur l'appareil, dans le navigateur.
+
+### Mode serveur Node.js
+
+Utiliser Node.js 18 ou une version plus récente :
+
+\`\`\`bash
+node server.js
+\`\`\`
+
+Ouvrir [http://localhost:8080](http://localhost:8080). Au premier lancement, le serveur crée \`db.json\` à partir de \`data.json\`. Ce fichier est ignoré par Git.
+
+Les comptes fictifs préchargés utilisent le mot de passe de démonstration \`aviron2026\`. Ne pas réutiliser ces identifiants pour un vrai service.
+
+## Choix graphiques
+
+Le design retenu est **C — Lac** : vert d'eau, titres serif et espaces généreux. Il est appliqué par défaut par \`js/theme.js\), sauf si une préférence est déjà enregistrée ou si un paramètre \`?design=a|b|c|d\` est fourni.
+
+Les variantes disponibles sont :
+
+- A — Apple : interface claire et douce.
+- B — Compétition : chiffres monospace et accent orange.
+- C — Lac : variante retenue pour le projet.
+- D — Régate : couloirs inspirés d'une course d'aviron.
+
+Les maquettes initiales comparent A, C et D. B est une variante supplémentaire implémentée ensuite ; elle ne fait pas partie de cette comparaison initiale. Les justifications se trouvent dans [design/choix.md](design/choix.md).
+
+## Écarts entre wireframes, maquettes et site final
+
+| Écran | Wireframe / maquette | Résultat final et écart |
+|---|---|---|
+| Connexion | Écran simplifié avec nom d'utilisateur et informations de club | Le site distingue connexion et création de compte. Le mot de passe est requis en mode serveur ; il n'est pas vérifié en mode démo. |
+| Accueil | Podium, nouveaux records et entraînements récents | Les trois zones sont présentes. En design D, le podium est remplacé visuellement par la régate. |
+| Entraînements | Liste de séances | Le site ajoute des filtres, des tris et la modification d'une séance. |
+| Ajout d'une séance | Pas de wireframe dédié dans le dépôt | Un formulaire unique affiche les champs du parcours, du bateau et de la météo uniquement pour une sortie sur l'eau. |
+| Détail d'une séance | Pas de wireframe dédié dans le dépôt | Le site affiche les données détaillées, une comparaison et des séances similaires. |
+| Records | Records personnels et du club | Les deux groupes sont présents. |
+| Profil | Profil et entraînements récents | Le site ajoute les réglages d'apparence, le choix du design, l'import Concept2 et la déconnexion. |
+| Écran TV | Records et entraînements récents | Le site ajoute la distance et le classement sur les 30 derniers jours, avec actualisation périodique. |
+
+Les wireframes manquants pour l'ajout et le détail sont une limite documentaire à compléter si une nouvelle itération de design est demandée.
 
 ## Micro-interactions
 
-- **Bouton qui s'enfonce** au clic (réduction de 4 %). Il dit : « Ton clic est bien pris en compte. »
-- **Coche verte qui se dessine** après l'enregistrement d'une séance. Il dit : « Ta séance est enregistrée. »
-- **Squelettes qui brillent, puis fondu** pendant le chargement de la liste. Il dit : « Je charge tes séances, ça arrive. »
+- **Bouton pressé :** réduction visuelle au clic via \`:active\`.
+- **Confirmation :** écran de succès avec coche animée après l'enregistrement.
+- **Chargement :** squelettes animés pendant le chargement initial.
 
-Toutes sont coupées avec `prefers-reduced-motion`.
+Les animations et transitions sont réduites lorsque \`prefers-reduced-motion: reduce\` est activé. Leur fonctionnement doit encore être confirmé par les scénarios manuels de [TESTS.md](TESTS.md).
 
-## Sources des icônes
+## Journal d'utilisation de l'IA
 
-| Fichier | Source | Licence |
-| --- | --- | --- |
-| `icones/*.svg` (logo, liste, trophée, écran, ajouter, retour, profil) | Dessinées pour ce projet en SVG (traits simples), sans bibliothèque d'icônes | CC0 (libre d'usage) |
-| `icones/favicon.svg` | Dessinée pour ce projet (vague et rame sur fond bleu) | CC0 (libre d'usage) |
+Ce journal résume les demandes utilisées pendant le développement. Les modifications ont été relues et adaptées au projet.
 
-Aucune image de photo : le site n'utilise que ces icônes et du texte.
+1. **Connexion et profils**
+   - Demande : créer une connexion et des profils utilisables avec un serveur.
+   - Résultat : ajout d'un serveur Node, de comptes et de mots de passe hachés.
+   - Ajustement : conserver le nom d'utilisateur saisi après une erreur.
 
-## Journal IA
+2. **Variante graphique Régate**
+   - Demande : proposer un design moins conventionnel.
+   - Résultat : classement en couloirs et barres \`<progress>\`.
+   - Ajustement : faire correspondre la longueur des barres au nombre de séances et adapter le titre aux petits écrans.
 
-**1. Connexion avec de vrais profils**
-- Prompt : « fais le site avec des vrais profils, il faut un login, je peux avoir accès à un serveur ».
-- Résultat : un petit serveur Node (`server.js`) avec comptes, mots de passe hachés et connexion.
-- Problème : après une erreur, le formulaire de connexion effaçait le nom tapé.
-- Correction : le nom saisi est gardé dans la variable `saisie` (fonction `vueConnexion`, `js/app.js`).
+3. **Import Concept2**
+   - Demande : importer un export CSV et étudier une synchronisation automatique.
+   - Résultat : import CSV avec aperçu et détection de doublons ; routes OAuth2 côté serveur.
+   - Limite : la synchronisation n'a pas été validée avec un véritable compte et des clés Concept2. Ne pas la présenter comme une intégration opérationnelle vérifiée.
 
-**2. Un design non conventionnel**
-- Prompt : « refais un design non conventionnel ».
-- Résultat : le design « Régate » (couloirs, angles coupés, bateaux en `<progress>`).
-- Problème : les barres suivaient la distance alors que le rang suit le nombre de séances, et le titre « ENTRAÎNEMENTS » dépassait de l'écran à 390 px.
-- Correction : les barres suivent le nombre de séances, et le titre a une taille adaptée à l'écran (`design-d.css`).
+## Limites et confidentialité
 
-**3. Import CSV et synchro Concept2**
-- Prompt : « importer le CSV et la synchro automatique du Logbook Concept2 ».
-- Résultat : import CSV avec aperçu, et synchro OAuth2 côté serveur.
-- Problème : la synchro n'a été testée que contre un faux serveur ; les noms de routes sont écrits d'après la doc publique.
-- Correction : limite écrite dans ce README, à revérifier avec une vraie clé Concept2.
+- Le mode démo ne vérifie pas le mot de passe et conserve les données localement.
+- Le serveur expose actuellement la liste des séances par une route publique utilisée par l'écran TV. Elle contient notamment les noms, parcours et notes. Le serveur doit rester un prototype avec des données fictives tant qu'un contrôle d'accès et une information/consentement adaptés ne sont pas ajoutés.
+- La synchronisation OAuth2 Concept2 n'a pas été testée avec le service réel.
+- Les tests navigateur, clavier, lecteur d'écran et responsive doivent être consignés dans [TESTS.md](TESTS.md).
 
-## État du projet
+## Documentation et preuves
 
-| Élément | État |
-| --- | --- |
-| Données (`data.json`, 48 fiches, `fetch`) | fait |
-| Liste, filtre, tri, détail, formulaire avec `#erreurs` | fait |
-| Micro-interactions, responsive 390 px, icônes SVG | fait |
-| Écran du club, records, profil | fait |
-| Dossier de design (persona, brief, maquettes) | en cours |
-| UX.md et TESTS.md | à remplir |
-| Publication sur mediamatique.ch | à faire |
-| Dossier `release/` | à faire à la dernière séance |
+- [Brief](design/brief.md)
+- [Persona principal](design/persona.md)
+- [User flow](design/user-flow.md)
+- [Choix du design](design/choix.md)
+- [Contrastes et clavier](design/contrastes.md)
+- [Recherche UX](UX.md)
+- [Plan de tests](TESTS.md)
+- [Notes de version](release/RELEASE.md)
 
----
+Les calculs de contraste consignés dans \`design/contrastes.md\` utilisent la formule WCAG. WebAIM n'a pas été utilisé. Les tests d'interaction non encore réalisés restent marqués comme à effectuer dans \`TESTS.md\`.
 
-## Pour les développeurs
+## Licence et sources des icônes
 
-**Deux façons de l'utiliser**
-
-| Mode | Comment | Comptes |
-| --- | --- | --- |
-| **Serveur** (vrais profils) | `node server.js` puis http://localhost:8080 | mot de passe haché (scrypt), cookie HttpOnly, données dans `db.json` |
-| **Démo** (hébergement statique) | les fichiers statiques suffisent | profil local sur l'appareil, mot de passe non vérifié (indiqué à l'écran) |
-
-L'app cherche le serveur (`/api/health`) seulement sur le port 8080 ou avec `?api` dans l'adresse. Node 18+ suffit, aucune dépendance. Membres fictifs de démo : mot de passe `aviron2026` (ex. « Arthur Metzner »). Maximum 50 membres, tous inventés.
-
-**Quatre designs** (Profil > Réglages > Design, ou `?design=a|b|c|d`) : A Apple (clair, doux), B Compétition, C Lac (calme, serif), D Régate (défaut).
-
-**Concept2.** Import CSV : Logbook Concept2 > Export CSV, puis Profil > « Importer depuis Concept2 ». Synchro automatique (serveur seulement) avec `C2_CLIENT_ID`, `C2_CLIENT_SECRET`, `C2_REDIRECT` : elle a été testée contre un faux serveur, pas contre le vrai Logbook.
-
-**Sécurité.** Mots de passe scrypt + sel, sessions aléatoires, cookie HttpOnly SameSite=Strict, 10 essais/min, validation côté serveur, CSP stricte, jetons Concept2 gardés côté serveur. Pas de vrais noms dans les données (l'écran TV est public).
+Les icônes SVG de \`icones/\` ont été dessinées pour ce projet, sans bibliothèque d'icônes. Les fichiers sont déclarés CC0 dans le dossier de documentation du projet.
