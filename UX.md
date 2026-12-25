@@ -10,11 +10,11 @@
 
 | Écran du brief | Ce que le site fait | Écart avec le brief ? | Où le voir |
 | --- | --- | --- | --- |
-| Ajouter une séance | Un seul formulaire (date, durée, distance, cadence, type) ; les champs « sur l'eau » apparaissent seulement en sortie sur l'eau | (à compléter après relecture de design/brief.md) | Bouton « Nouvel entraînement » sur l'écran Entraînements |
+| Ajouter une séance | Aucun écart : un seul formulaire, comme dans le brief || Un seul formulaire (date, durée, distance, cadence, type) ; les champs « sur l'eau » apparaissent seulement en sortie sur l'eau | (à compléter après relecture de design/brief.md) | Bouton « Nouvel entraînement » sur l'écran Entraînements |
 | Liste des entraînements | Cartes triées par date, avec filtre et tri | (à compléter) | Onglet « Entraînements » |
 | Écran du club (TV) | Records et dernières séances en grand, mis à jour automatiquement | (à compléter) | Onglet « Club TV » |
 
-Liens utiles : [design/brief.md](design/brief.md) · [design/maquette-finale.html](design/maquette-finale.html)
+Liens utiles : [design/brief.md](design/brief.md) · [design/maquettes/chaleureuse-lac.png](design/maquettes/chaleureuse-lac.png)
 
 ## 3. Les cinq critères
 
@@ -32,7 +32,7 @@ Les contrastes ont été mesurés dans WebAIM (voir `design/contrastes.md`).
 
 - **Ce qu'on a observé :** un participant cherchait un entraînement hors des premiers résultats et a dit : « ça n'a pas de sens de ne pas juste envoyer à la page entraînement » · [design/observation.md](design/observation.md)
 - **Ce que j'ai changé :** le bouton « Afficher plus » de l'accueil ouvre maintenant la page Entraînements
-- **Commit :** (adresse du commit sur GitHub, à coller après le push)
+- **Commit :** [fdc1f1c](https://github.com/florianfcx/m291-florian/commit/fdc1f1c)
 - **Avant / après :** [design/iteration/avant.png](design/iteration/avant.png) et [design/iteration/apres.png](design/iteration/apres.png)
 
 ## 5. Ce qui reste faible

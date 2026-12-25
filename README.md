@@ -30,12 +30,12 @@ Dossier de design : [design/](design/) · Recherche UX : [UX.md](UX.md) · Tests
 
 | Écran | Ce que le site fait | Écart avec mes wireframes ? |
 | --- | --- | --- |
-| Connexion | Nom d'utilisateur, mot de passe, création de compte, erreurs dans `#erreurs` | (à compléter en comparant avec le wireframe) |
-| Accueil | Podium du classement et derniers records | (à compléter) |
-| Entraînements | Liste de séances, filtre, tri, bouton « Ajouter » | (à compléter) |
-| Records | Meilleurs résultats par catégorie | (à compléter) |
-| Profil | Réglages (thème, design), import Concept2 | (à compléter) |
-| Écran du club (TV) | Records et séances récentes en grand, rafraîchis seuls | (à compléter) |
+| Connexion | Nom d'utilisateur, mot de passe, création de compte, erreurs dans `#erreurs` | Le site garde l'avatar, les 2 champs et le bouton principal du wireframe. Il ajoute un lien « Créer un compte » qui affiche en plus les champs Club et Niveau, et la zone `#erreurs`. |
+| Accueil | Podium du classement et derniers records | Même structure que le wireframe (podium, 6 tuiles de nouveaux records, 4 entraînements récents). Ajout : le bouton « Voir tous les entraînements », né du test utilisateur, et le podium dessiné en couloirs dans le design Régate. |
+| Entraînements | Liste de séances, filtre, tri, bouton « Ajouter » | Le wireframe montre une liste, « Edit » sur chaque séance et « log new workout » en bas. Le site garde cela mais place le bouton « Nouvel entraînement » en haut, et ajoute le filtre, le tri et le total de la distance. |
+| Records | Meilleurs résultats par catégorie | Même découpage que le wireframe (Records personnels, puis Records du club avec avatar, nom, date). Les tuiles sont 6 par section et passent à 3 colonnes dès 900 px. |
+| Profil | Réglages (thème, design), import Concept2 | Le wireframe prévoit le nom, le club, « Détiens 3 records club », les entraînements récents avec « show more » et « log new workout ». Le site garde cela et ajoute les réglages (thème, design) et l'import Concept2. |
+| Écran du club (TV) | Records et séances récentes en grand, rafraîchis seuls | Le wireframe grand format a Records du club et Entraînements récents. Le site y ajoute « Distance du mois » et « Classement du mois », et se rafraîchit seul. |
 
 ## Ce que j'ai ajouté
 
