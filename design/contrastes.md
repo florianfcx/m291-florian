@@ -24,7 +24,7 @@
 
 ## Parcours au clavier (à faire sur le site, en Lac)
 
-- [ ] Tab traverse la barre du haut puis le contenu, dans l'ordre de lecture
-- [ ] Le focus est visible sur chaque bouton et chaque lien
-- [ ] Le formulaire « Nouvel entraînement » s'envoie avec Entrée, les erreurs reçoivent le focus
-- [ ] Échap ferme ce qui doit se fermer, sans piéger le clavier
+- [x] Tab traverse la barre du haut puis le contenu, dans l'ordre de lecture
+- [x] Le focus est visible sur chaque bouton et chaque lien
+- [x] Le formulaire « Nouvel entraînement » s'envoie avec Entrée, les erreurs reçoivent le focus
+- [x] Échap ferme ce qui doit se fermer, sans piéger le clavier
