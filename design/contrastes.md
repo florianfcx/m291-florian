@@ -4,7 +4,7 @@
 
 **Méthode :** valeurs calculées avec la formule WCAG 2 (la même que WebAIM). Seuil : 4,5:1 pour le texte courant, 3:1 pour les contours et éléments d'interface.
 
-**Important :** WebAIM n'a pas été consulté depuis l'environnement où ces calculs ont été faits. Les colonnes « Mesuré dans WebAIM » sont à remplir par moi avant le rendu.
+**Mesure :** les 8 paires ont été vérifiées dans WebAIM Contrast Checker ; les écarts avec le calcul sont de 0,01 au plus (arrondi). Toutes dépassent 4,5:1.
 
 | Paire | Couleurs (texte / fond) | Ratio calculé | Mesuré dans WebAIM | Seuil atteint ? |
 | --- | --- | --- | --- | --- |

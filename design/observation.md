@@ -1,7 +1,7 @@
 # Fiche d'observation
 
 - **Personne testée :** Participant 1 (17 ans, athlète). Prénom retiré car le dépôt est public.
-- **Date :** (à compléter)
+- **Date :** non notée
 - **Tâche donnée :** trouver un entraînement, puis en inscrire un.
 - **Design utilisé pendant le test :** D (Régate), qui était le design par défaut à ce moment. À refaire en Lac si possible.
 

@@ -22,7 +22,7 @@ AvironLog : un carnet d'entraînement pour un club d'aviron, sur mobile et sur l
 
 Le carnet d'entraînement d'un club d'aviron, pour **Arthur (15 ans, rameur compétitif)** qui veut noter ses séances en 30 secondes sur son téléphone, et pour l'écran du club qui affiche les records.
 
-Site : (adresse du site sur mediamatique.ch à écrire ici)
+Site : https://fcretegny.eleves.mediamatique.ch/RowingHQ/
 
 Dossier de design : [design/](design/) · Recherche UX : [UX.md](UX.md) · Tests : [TESTS.md](TESTS.md)
 
@@ -30,16 +30,16 @@ Dossier de design : [design/](design/) · Recherche UX : [UX.md](UX.md) · Tests
 
 | Écran | Ce que le site fait | Écart avec mes wireframes ? |
 | --- | --- | --- |
-| Connexion | Nom d'utilisateur, mot de passe, création de compte, erreurs dans `#erreurs` | (à compléter en comparant avec le wireframe) |
-| Accueil | Podium du classement et derniers records | (à compléter) |
-| Entraînements | Liste de séances, filtre, tri, bouton « Ajouter » | (à compléter) |
-| Records | Meilleurs résultats par catégorie | (à compléter) |
-| Profil | Réglages (thème, design), import Concept2 | (à compléter) |
-| Écran du club (TV) | Records et séances récentes en grand, rafraîchis seuls | (à compléter) |
+| Connexion | Nom d'utilisateur, mot de passe, création de compte, erreurs dans `#erreurs` | Le site garde l'avatar, les 2 champs et le bouton principal du wireframe. Il ajoute un lien « Créer un compte » qui affiche en plus les champs Club et Niveau, et la zone `#erreurs`. |
+| Accueil | Podium du classement et derniers records | Même structure que le wireframe (podium, 6 tuiles de nouveaux records, 4 entraînements récents). Ajout : le bouton « Voir tous les entraînements », né du test utilisateur, et le podium dessiné en couloirs dans le design Régate. |
+| Entraînements | Liste de séances, filtre, tri, bouton « Ajouter » | Le wireframe montre une liste, « Edit » sur chaque séance et « log new workout » en bas. Le site garde cela mais place le bouton « Nouvel entraînement » en haut, et ajoute le filtre, le tri et le total de la distance. |
+| Records | Meilleurs résultats par catégorie | Même découpage que le wireframe (Records personnels, puis Records du club avec avatar, nom, date). Les tuiles sont 6 par section et passent à 3 colonnes dès 900 px. |
+| Profil | Réglages (thème, design), import Concept2 | Le wireframe prévoit le nom, le club, « Détiens 3 records club », les entraînements récents avec « show more » et « log new workout ». Le site garde cela et ajoute les réglages (thème, design) et l'import Concept2. |
+| Écran du club (TV) | Records et séances récentes en grand, rafraîchis seuls | Le wireframe grand format a Records du club et Entraînements récents. Le site y ajoute « Distance du mois » et « Classement du mois », et se rafraîchit seul. |
 
 ## Ce que j'ai ajouté
 
-1. **Le design « Régate »** : le classement est une course, un couloir par rameur, un bateau dont la longueur suit le nombre de séances. *Pourquoi :* Arthur est compétitif, voir où il en est « sur l'eau » le motive plus qu'un tableau. *Où le voir :* Accueil et Records (design par défaut).
+1. **Le design « Régate »** : le classement est une course, un couloir par rameur, un bateau dont la longueur suit le nombre de séances. *Pourquoi :* Arthur est compétitif, voir où il en est « sur l'eau » le motive plus qu'un tableau. *Où le voir :* Accueil et Records (design D, à choisir dans Profil > Réglages ; le design par défaut est Lac).
 2. **L'import CSV du Logbook Concept2** avec aperçu et détection des doublons. *Pourquoi :* Arthur fait de l'ergomètre, ses séances sont déjà dans le Logbook, il ne veut pas tout ressaisir. *Où le voir :* Profil > « Importer depuis Concept2 ».
 3. **L'écran du club (TV)** : records et dernières séances en grand format, mis à jour automatiquement. *Pourquoi :* le club veut voir les performances dans le local, sans ouvrir un téléphone. *Où le voir :* menu « Club TV ».
 
@@ -92,7 +92,7 @@ Aucune image de photo : le site n'utilise que ces icônes et du texte.
 | Écran du club, records, profil | fait |
 | Dossier de design (persona, brief, maquettes) | en cours |
 | UX.md et TESTS.md | à remplir |
-| Publication sur mediamatique.ch | à faire |
+| Publication sur mediamatique.ch | fait (https://fcretegny.eleves.mediamatique.ch/RowingHQ/) |
 | Dossier `release/` | à faire à la dernière séance |
 
 ---
@@ -108,7 +108,7 @@ Aucune image de photo : le site n'utilise que ces icônes et du texte.
 
 L'app cherche le serveur (`/api/health`) seulement sur le port 8080 ou avec `?api` dans l'adresse. Node 18+ suffit, aucune dépendance. Membres fictifs de démo : mot de passe `aviron2026` (ex. « Arthur Metzner »). Maximum 50 membres, tous inventés.
 
-**Quatre designs** (Profil > Réglages > Design, ou `?design=a|b|c|d`) : A Apple (clair, doux), B Compétition, C Lac (calme, serif), D Régate (défaut).
+**Quatre designs** (Profil > Réglages > Design, ou `?design=a|b|c|d`) : A Apple (clair, doux), B Compétition, C Lac (calme, serif), D Régate. Le design par défaut est C Lac (`js/theme.js`).
 
 **Concept2.** Import CSV : Logbook Concept2 > Export CSV, puis Profil > « Importer depuis Concept2 ». Synchro automatique (serveur seulement) avec `C2_CLIENT_ID`, `C2_CLIENT_SECRET`, `C2_REDIRECT` : elle a été testée contre un faux serveur, pas contre le vrai Logbook.
 
