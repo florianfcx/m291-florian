@@ -6,4 +6,3 @@
 - **Ce qu'il ne veut pas :** se comparer en détail aux autres rameurs, ni remplir plusieurs formulaires.
 - **Appareil principal :** son téléphone (mobile). Le club affiche aussi les records sur un écran dans le local.
 - **Compétence numérique :** à l'aise, impatient : s'il y a trop d'étapes, il abandonne.
-
