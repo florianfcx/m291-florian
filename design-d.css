@@ -26,7 +26,7 @@
 /* Titres : départs de course */
 [data-design="d"] h1 { font-size: clamp(1.5rem, .8rem + 5.6vw, 4.4rem); overflow-wrap: anywhere; line-height: .95; text-transform: uppercase; letter-spacing: -.035em; font-weight: 900; }
 [data-design="d"] .entete-page { padding-block-end: 14px; border-block-end: 3px solid var(--texte); }
-[data-design="d"] h2 { font-size: .85rem; text-transform: uppercase; letter-spacing: .14em; font-weight: 800; color: var(--texte); }
+[data-design="d"] h2 { font-size: .875rem; text-transform: uppercase; letter-spacing: .14em; font-weight: 800; color: var(--texte); }
 /* Section = ligne de bouées */
 [data-design="d"] .section > h2, [data-design="d"] .carte > h2, [data-design="d"] .carte-tete > h2 { display: flex; align-items: center; gap: 12px; }
 [data-design="d"] .section > h2::after, [data-design="d"] .carte > h2::after, [data-design="d"] .carte-tete > h2::after {
@@ -43,7 +43,7 @@
 [data-design="d"] .carte .ligne, [data-design="d"] .carte .tuile { --coupe: 12px; }
 [data-design="d"] .tuile { background: var(--carte); border-block-start: 3px solid var(--texte); min-height: 120px; }
 [data-design="d"] .carte .tuile, [data-design="d"] .carte .ligne { background: var(--carte-2); border-block-start: 0; }
-[data-design="d"] .tuile .titre { text-transform: uppercase; letter-spacing: .09em; font-size: .72rem; font-weight: 800; color: var(--sous); }
+[data-design="d"] .tuile .titre { text-transform: uppercase; letter-spacing: .09em; font-size: .875rem; font-weight: 800; color: var(--sous); }
 [data-design="d"] .tuile .valeur, [data-design="d"] .stats-ligne dd, [data-design="d"] .score, [data-design="d"] .grand-chiffre { font-family: var(--mono); font-weight: 800; letter-spacing: -.03em; }
 [data-design="d"] .tuile .valeur { font-size: 1.85rem; }
 [data-design="d"] .tuile.vide-t .valeur { font-size: 1rem; font-family: inherit; }

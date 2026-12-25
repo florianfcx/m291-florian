@@ -11,4 +11,4 @@
 7. **Si une valeur est mauvaise :** un message dans la zone d'erreurs dit quoi corriger, ses saisies restent.
 8. **Si tout est bon :** une coche verte confirme, et la séance apparaît en haut de sa liste.
 
-Obstacle prévu : l'oubli d'un champ (étape 7). Le flux fait au maximum 6 actions.
+Obstacle prévu : l'oubli d'un champ (étape 7). Le flux fait 8 étapes, dont 6 actions de saisie ou de clic pour une séance valide.

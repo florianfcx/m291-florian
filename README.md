@@ -22,7 +22,7 @@ AvironLog : un carnet d'entraînement pour un club d'aviron, sur mobile et sur l
 
 Le carnet d'entraînement d'un club d'aviron, pour **Arthur (15 ans, rameur compétitif)** qui veut noter ses séances en 30 secondes sur son téléphone, et pour l'écran du club qui affiche les records.
 
-Site : (adresse du site sur mediamatique.ch à écrire ici)
+Site : https://fcretegny.eleves.mediamatique.ch/RowingHQ/
 
 Dossier de design : [design/](design/) · Recherche UX : [UX.md](UX.md) · Tests : [TESTS.md](TESTS.md)
 
@@ -39,7 +39,7 @@ Dossier de design : [design/](design/) · Recherche UX : [UX.md](UX.md) · Tests
 
 ## Ce que j'ai ajouté
 
-1. **Le design « Régate »** : le classement est une course, un couloir par rameur, un bateau dont la longueur suit le nombre de séances. *Pourquoi :* Arthur est compétitif, voir où il en est « sur l'eau » le motive plus qu'un tableau. *Où le voir :* Accueil et Records (design par défaut).
+1. **Le design « Régate »** : le classement est une course, un couloir par rameur, un bateau dont la longueur suit le nombre de séances. *Pourquoi :* Arthur est compétitif, voir où il en est « sur l'eau » le motive plus qu'un tableau. *Où le voir :* Accueil et Records (design D, à choisir dans Profil > Réglages ; le design par défaut est Lac).
 2. **L'import CSV du Logbook Concept2** avec aperçu et détection des doublons. *Pourquoi :* Arthur fait de l'ergomètre, ses séances sont déjà dans le Logbook, il ne veut pas tout ressaisir. *Où le voir :* Profil > « Importer depuis Concept2 ».
 3. **L'écran du club (TV)** : records et dernières séances en grand format, mis à jour automatiquement. *Pourquoi :* le club veut voir les performances dans le local, sans ouvrir un téléphone. *Où le voir :* menu « Club TV ».
 
@@ -92,7 +92,7 @@ Aucune image de photo : le site n'utilise que ces icônes et du texte.
 | Écran du club, records, profil | fait |
 | Dossier de design (persona, brief, maquettes) | en cours |
 | UX.md et TESTS.md | à remplir |
-| Publication sur mediamatique.ch | à faire |
+| Publication sur mediamatique.ch | fait (https://fcretegny.eleves.mediamatique.ch/RowingHQ/) |
 | Dossier `release/` | à faire à la dernière séance |
 
 ---
@@ -108,7 +108,7 @@ Aucune image de photo : le site n'utilise que ces icônes et du texte.
 
 L'app cherche le serveur (`/api/health`) seulement sur le port 8080 ou avec `?api` dans l'adresse. Node 18+ suffit, aucune dépendance. Membres fictifs de démo : mot de passe `aviron2026` (ex. « Arthur Metzner »). Maximum 50 membres, tous inventés.
 
-**Quatre designs** (Profil > Réglages > Design, ou `?design=a|b|c|d`) : A Apple (clair, doux), B Compétition, C Lac (calme, serif), D Régate (défaut).
+**Quatre designs** (Profil > Réglages > Design, ou `?design=a|b|c|d`) : A Apple (clair, doux), B Compétition, C Lac (calme, serif), D Régate. Le design par défaut est C Lac (`js/theme.js`).
 
 **Concept2.** Import CSV : Logbook Concept2 > Export CSV, puis Profil > « Importer depuis Concept2 ». Synchro automatique (serveur seulement) avec `C2_CLIENT_ID`, `C2_CLIENT_SECRET`, `C2_REDIRECT` : elle a été testée contre un faux serveur, pas contre le vrai Logbook.
 

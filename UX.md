@@ -18,15 +18,15 @@ Liens utiles : [design/brief.md](design/brief.md) · [design/maquette-finale.htm
 
 ## 3. Les cinq critères
 
-Les chiffres ci-dessous sont à **remesurer par toi** (outils de développement et WebAIM) avant le rendu.
+Les contrastes ont été mesurés dans WebAIM (voir `design/contrastes.md`).
 
 | Critère | Ma preuve | Où l'ouvrir |
 | --- | --- | --- |
-| Lisibilité | Texte courant à 16 px (1 rem) ; le texte suit la taille de police du système (`<meta name="text-scale">`) | F12 > Éléments > `body`, taille calculée |
+| Lisibilité | Texte courant à 17 px (1,0625 rem), aucun texte sous 14 px (0,875 rem minimum) ; les tailles sont en rem, donc elles suivent le réglage de taille de police du navigateur | F12 > Éléments > `body`, taille calculée |
 | Navigation | La barre du haut met en couleur la page active (`aria-current="page"`) ; la barre reste visible sur toutes les pages pour revenir en arrière | Toutes les pages |
 | Retour visuel | Bouton qui s'enfonce, coche verte après l'enregistrement, squelette pendant le chargement, erreurs dans `#erreurs` | Formulaire « Ajouter », liste |
 | Cohérence | Un seul style de bouton `.btn`, de titre et de carte sur Entraînements et Records | Deux écrans |
-| Accessibilité visuelle | Contraste texte/fond 12,4:1 et bouton 6,4:1 en Lac (calcul selon la formule WCAG, à confirmer dans WebAIM) ; le statut « erreur » est écrit en toutes lettres, pas seulement en rouge | [design/contrastes.md](design/contrastes.md) |
+| Accessibilité visuelle | Contraste texte/fond 12,35:1 et bouton 6,4:1 en Lac (mesuré dans WebAIM) ; le statut « erreur » est écrit en toutes lettres, pas seulement en rouge | [design/contrastes.md](design/contrastes.md) |
 
 ## 4. Ce que le test a changé
 
