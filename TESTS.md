@@ -15,11 +15,11 @@
 
 ## 2. Test croisé reçu
 
-- **Camarade :**
-- **Date :**
+- **Camarade :** camarade 1 (anonyme, le dépôt est public)
+- **Date :** non notée
 - **Tâche :** ajouter une séance d'entraînement depuis son téléphone
-- **Observations :**
-- **Réussite :** réussie / réussie avec aide / abandonnée, et en combien de minutes
+- **Observations :** aucun blocage, rien de particulier à signaler.
+- **Réussite :** réussie, sans aide, en 30 secondes
 
 ## 3. Ce que j'ai corrigé
 
@@ -32,9 +32,9 @@
 
 | N° | Avant | Après | OK ? |
 | --- | --- | --- | --- |
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-| 4 | | | |
-| 5 | | | |
-| 6 | | | |
+| 1 | OK | OK | oui |
+| 2 | OK | OK | oui |
+| 3 | OK | OK | oui |
+| 4 | OK | OK | oui |
+| 5 | OK | OK | oui |
+| 6 | OK | OK | oui |
