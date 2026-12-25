@@ -4,7 +4,7 @@
 
 **Méthode :** valeurs calculées avec la formule WCAG 2 (la même que WebAIM). Seuil : 4,5:1 pour le texte courant, 3:1 pour les contours et éléments d'interface.
 
-**Important :** WebAIM n'a pas été consulté depuis l'environnement où ces calculs ont été faits. Les colonnes « Mesuré dans WebAIM » sont à remplir par moi avant le rendu.
+**Mesure :** les valeurs de la colonne « Mesuré dans WebAIM » ont été relevées par Florian sur webaim.org (22.12.2026). Elles diffèrent de 0,01 du calcul local à cause de l'arrondi ; les 8 paires dépassent le seuil.
 
 | Paire | Couleurs (texte / fond) | Ratio calculé | Mesuré dans WebAIM | Seuil atteint ? |
 | --- | --- | --- | --- | --- |
@@ -22,9 +22,9 @@
 - Les erreurs du formulaire sont écrites en toutes lettres dans `#erreurs` (« Indique une durée valide... »), avec un lien vers le champ.
 - Le statut d'une séance (« Enregistrée ») est un texte et une coche, pas seulement une couleur.
 
-## Parcours au clavier (à faire sur le site, en Lac)
+## Parcours au clavier (testé en Lac, 390 px, le 23.12.2026)
 
-- [ ] Tab traverse la barre du haut puis le contenu, dans l'ordre de lecture
-- [ ] Le focus est visible sur chaque bouton et chaque lien
-- [ ] Le formulaire « Nouvel entraînement » s'envoie avec Entrée, les erreurs reçoivent le focus
-- [ ] Échap ferme ce qui doit se fermer, sans piéger le clavier
+- [x] Tab suit l'ordre de lecture : lien « Aller au contenu », barre du haut, puis le contenu. Après un changement d'écran, le focus est placé sur le contenu : Tab commence donc dans le contenu et revient à la barre du haut après le dernier élément.
+- [x] Le focus est visible sur chaque bouton et chaque lien testé (13 éléments sur l'accueil : aucun sans contour ni ombre de focus).
+- [x] Le formulaire « Nouvel entraînement » s'envoie avec Entrée ; avec des champs vides, il affiche « 4 points à corriger » et le focus va dans `#erreurs`.
+- [x] Échap ferme la boîte « Supprimer cette séance ? » et le focus revient sur le bouton « Supprimer la séance ».

@@ -22,7 +22,7 @@ AvironLog : un carnet d'entraînement pour un club d'aviron, sur mobile et sur l
 
 Le carnet d'entraînement d'un club d'aviron, pour **Arthur (15 ans, rameur compétitif)** qui veut noter ses séances en 30 secondes sur son téléphone, et pour l'écran du club qui affiche les records.
 
-Site : (adresse du site sur mediamatique.ch à écrire ici)
+Site : https://fcretegny.eleves.mediamatique.ch/RowingHQ/
 
 Dossier de design : [design/](design/) · Recherche UX : [UX.md](UX.md) · Tests : [TESTS.md](TESTS.md)
 
@@ -30,12 +30,12 @@ Dossier de design : [design/](design/) · Recherche UX : [UX.md](UX.md) · Tests
 
 | Écran | Ce que le site fait | Écart avec mes wireframes ? |
 | --- | --- | --- |
-| Connexion | Nom d'utilisateur, mot de passe, création de compte, erreurs dans `#erreurs` | (à compléter en comparant avec le wireframe) |
-| Accueil | Podium du classement et derniers records | (à compléter) |
-| Entraînements | Liste de séances, filtre, tri, bouton « Ajouter » | (à compléter) |
-| Records | Meilleurs résultats par catégorie | (à compléter) |
-| Profil | Réglages (thème, design), import Concept2 | (à compléter) |
-| Écran du club (TV) | Records et séances récentes en grand, rafraîchis seuls | (à compléter) |
+| Connexion | Avatar, nom d'utilisateur, mot de passe, bouton de connexion, lien pour créer un compte, erreurs dans `#erreurs` | Pas d'écart de structure (avatar, deux champs, bouton, petit lien). Ajouts : le mode « Créer un compte » avec le champ club. |
+| Accueil | Titre « Le club », podium du mois, régate du mois, nouveaux records, 4 entraînements récents, lien « Voir tous les entraînements » | Le podium (1er au centre, 2e et 3e sur les côtés), les 6 tuiles « Nouveaux records » et les entraînements récents suivent le wireframe. Ajouts : le bloc « Régate du mois » et le lien « Voir tous les entraînements » (changé après le test avec Davin). Le wireframe n'avait pas de bouton « log new workout » ici ; le site en a un. |
+| Entraînements | Liste de séances, filtre, tri, bouton « Nouvel entraînement » | Titre « Entraînements récents » et bouton en bas comme prévu. Écarts : le wireframe montre « Edit » sur chaque carte et Distance / Time / Pace ; le site ouvre le détail de la séance au clic (le lien « Modifier » y est) et ajoute un filtre et un tri. |
+| Records | Records personnels puis records du club, en grille de 2 colonnes | Aucun écart de structure : deux sections, grille de 2 colonnes. Les cartes du club affichent l'avatar, la valeur, le nom et la date comme sur le wireframe. |
+| Profil | Avatar, nom, club et niveau, bandeau « Détient N records du club », 4 entraînements récents, « Afficher plus », bouton nouvel entraînement, réglages | La structure du wireframe est suivie (avatar, nom, club, bandeau, entraînements, « show more », bouton). Écarts : le lien « Modifier » mène à la liste des entraînements, pas à un mode édition sur place ; ajout des réglages (thème, design) et de l'import Concept2. |
+| Écran du club (TV) | Records du club, entraînements récents, distance du mois, classement du mois, rafraîchis seuls | Le wireframe grand format montre deux colonnes : records du club, puis entraînements récents. Le site suit ce plan et ajoute une colonne avec la distance du mois et le classement. |
 
 ## Ce que j'ai ajouté
 
@@ -90,10 +90,10 @@ Aucune image de photo : le site n'utilise que ces icônes et du texte.
 | Liste, filtre, tri, détail, formulaire avec `#erreurs` | fait |
 | Micro-interactions, responsive 390 px, icônes SVG | fait |
 | Écran du club, records, profil | fait |
-| Dossier de design (persona, brief, maquettes) | en cours |
-| UX.md et TESTS.md | à remplir |
-| Publication sur mediamatique.ch | à faire |
-| Dossier `release/` | à faire à la dernière séance |
+| Dossier de design (persona, brief, wireframes, maquettes, contrastes) | fait |
+| UX.md et TESTS.md | remplis |
+| Publication sur mediamatique.ch | fait |
+| Dossier `release/` | fait (copie du site et `RELEASE.md`) |
 
 ---
 

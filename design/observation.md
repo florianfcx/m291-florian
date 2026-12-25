@@ -1,7 +1,6 @@
 # Fiche d'observation
 
 - **Personne testée :** Participant 1 (17 ans, athlète). Prénom retiré car le dépôt est public.
-- **Date :** (à compléter)
 - **Tâche donnée :** trouver un entraînement, puis en inscrire un.
 - **Design utilisé pendant le test :** D (Régate), qui était le design par défaut à ce moment. À refaire en Lac si possible.
 
@@ -19,4 +18,4 @@ Le bouton « Afficher plus » de l'accueil devient « Voir tous les entraînemen
 
 - `design/iteration/avant.png` : l'accueil avec la liste élargie après « Afficher plus ».
 - `design/iteration/apres.png` : l'accueil avec « Voir tous les entraînements ».
-- Commit : (à coller après le push)
+- Commit : [fdc1f1c](https://github.com/florianfcx/m291-florian/commit/fdc1f1c9d3f80abc1cce3e15a918db8832c78a90)

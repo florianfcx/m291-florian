@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AvironLog – maquette finale (design Lac)</title>
+<style>
+:root{--fond:#eaf2ee;--texte:#16302b;--carte:#fbfdfc;--carte2:#e3eee9;--sous:#466059;--accent:#0f6b5c;--bord:#cfdfd8}
+*{box-sizing:border-box}
+body{margin:0;padding:32px 16px;background:#d5e3dd;color:var(--texte);font:17px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+h1.page{font:600 1rem/1.3 system-ui,sans-serif;text-align:center;margin:0 0 24px;color:var(--sous)}
+.ecrans{display:flex;gap:28px;justify-content:center;flex-wrap:wrap}
+.tel{width:390px;background:var(--fond);border-radius:36px;border:10px solid #14201d;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.18)}
+.tel header{display:flex;align-items:center;gap:10px;padding:14px 18px 6px}
+.tel header b{font:700 1.2rem Georgia,serif}
+.logo{width:28px;height:28px;color:var(--accent)}
+.tel main{padding:6px 18px 22px;min-height:640px}
+h2{font:700 1.7rem/1.15 Georgia,serif;margin:10px 0 4px}
+.sous{color:var(--sous);font-size:.95rem;margin:0 0 14px}
+.carte{background:var(--carte);border:1px solid var(--bord);border-radius:18px;padding:14px 16px;margin-bottom:12px}
+.rang{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--bord)}
+.rang:first-of-type{border-top:0}
+.av{width:44px;height:44px;border-radius:50%;background:var(--carte2);display:grid;place-items:center;font-weight:700;color:var(--accent)}
+.nom{font-weight:600;flex:1;white-space:nowrap}.pts{color:var(--sous);font-size:.875rem;text-align:right;line-height:1.25}
+.etiq{display:inline-block;font-size:.875rem;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--carte2);color:var(--accent)}
+.grand{font:700 1.5rem Georgia,serif}
+label{display:block;font-weight:600;font-size:.95rem;margin:12px 0 4px}
+.champ{background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:12px 14px;min-height:48px;color:var(--sous)}
+.deux{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{display:block;width:100%;margin-top:18px;background:var(--accent);color:#fff;text-align:center;font-weight:700;border-radius:16px;padding:16px;min-height:56px}
+.btn.sec{background:var(--carte2);color:var(--accent);margin-top:6px}
+nav{display:flex;justify-content:space-around;padding:10px 12px 14px;border-top:1px solid var(--bord);background:var(--carte)}
+nav span{min-width:48px;min-height:48px;display:grid;place-items:center;font-size:.875rem;color:var(--sous)}
+nav span.actif{color:var(--accent);font-weight:700}
+.legende{text-align:center;color:var(--sous);font-size:.95rem;margin-top:10px}
+</style>
+</head>
+<body>
+<h1 class="page">AvironLog · maquette finale · design Lac · données fictives</h1>
+<div class="ecrans">
+
+<figure style="margin:0"><div class="tel">
+<header><svg class="logo" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><ellipse cx="19" cy="13" rx="4.2" ry="9" transform="rotate(45 19 13)" fill="currentColor" stroke="none"/><path d="M12.6 19.4L4.5 27.5"/><path d="M3 30.5c2.5 0 2.5-1.5 5-1.5s2.5 1.5 5 1.5 2.5-1.5 5-1.5 2.5 1.5 5 1.5" stroke-width="1.8"/></svg><b>AvironLog</b></header>
+<main>
+<h2>Salut Arthur, qui va battre un record aujourd'hui ?</h2>
+<p class="sous">Classement du mois</p>
+<div class="carte">
+<div class="rang"><span class="av">NB</span><span class="nom">Noah Berset</span><span class="pts">9 séances<br>27 500 m</span></div>
+<div class="rang"><span class="av">AM</span><span class="nom">Arthur Metzner</span><span class="pts">5 séances<br>27 810 m</span></div>
+<div class="rang"><span class="av">ZC</span><span class="nom">Zoé Cuendet</span><span class="pts">5 séances<br>24 300 m</span></div>
+</div>
+<div class="carte"><span class="etiq">Record</span><p class="sous" style="margin:8px 0 2px">2 000 m indoor</p><div class="grand">7:12.4</div></div>
+<div class="btn sec">Voir tous les entraînements</div>
+</main>
+<nav><span class="actif">Accueil</span><span>Séances</span><span>Records</span><span>Profil</span></nav>
+</div><figcaption class="legende">Accueil</figcaption></figure>
+
+<figure style="margin:0"><div class="tel">
+<header><svg class="logo" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><ellipse cx="19" cy="13" rx="4.2" ry="9" transform="rotate(45 19 13)" fill="currentColor" stroke="none"/><path d="M12.6 19.4L4.5 27.5"/><path d="M3 30.5c2.5 0 2.5-1.5 5-1.5s2.5 1.5 5 1.5 2.5-1.5 5-1.5 2.5 1.5 5 1.5" stroke-width="1.8"/></svg><b>AvironLog</b></header>
+<main>
+<h2>Entraînements</h2>
+<p class="sous">Filtre : toutes · Tri : plus récentes</p>
+<div class="carte"><b>Endurance · Ergomètre</b><div class="sous" style="margin:2px 0 8px">19.12.2026</div><div class="deux"><div><span class="sous">Distance</span><br><b>7 000 m</b></div><div><span class="sous">Allure</span><br><b>2:08.6 /500 m</b></div></div></div>
+<div class="carte"><b>Intervalles · Sur l'eau</b><div class="sous" style="margin:2px 0 8px">17.12.2026</div><div class="deux"><div><span class="sous">Distance</span><br><b>9 200 m</b></div><div><span class="sous">Allure</span><br><b>2:01.3 /500 m</b></div></div></div>
+<div class="carte"><b>Sprint · Ergomètre</b><div class="sous" style="margin:2px 0 8px">15.12.2026</div><div class="deux"><div><span class="sous">Distance</span><br><b>2 000 m</b></div><div><span class="sous">Allure</span><br><b>1:46.0 /500 m</b></div></div></div>
+</main>
+<nav><span>Accueil</span><span class="actif">Séances</span><span>Records</span><span>Profil</span></nav>
+</div><figcaption class="legende">Liste</figcaption></figure>
+
+<figure style="margin:0"><div class="tel">
+<header><svg class="logo" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><ellipse cx="19" cy="13" rx="4.2" ry="9" transform="rotate(45 19 13)" fill="currentColor" stroke="none"/><path d="M12.6 19.4L4.5 27.5"/><path d="M3 30.5c2.5 0 2.5-1.5 5-1.5s2.5 1.5 5 1.5 2.5-1.5 5-1.5 2.5 1.5 5 1.5" stroke-width="1.8"/></svg><b>AvironLog</b></header>
+<main>
+<h2>Nouvel entraînement</h2>
+<p class="sous">L'allure /500 m est calculée automatiquement.</p>
+<label>Catégorie</label><div class="deux"><div class="champ" style="background:var(--accent);color:#fff;font-weight:700">Indoor</div><div class="champ">Sur l'eau</div></div>
+<label>Date</label><div class="champ">20.12.2026</div>
+<label>Durée</label><div class="deux"><div class="champ">Minutes : 30</div><div class="champ">Secondes : 0</div></div>
+<div class="deux"><div><label>Distance (m)</label><div class="champ">7 000</div></div><div><label>Cadence</label><div class="champ">22</div></div></div>
+<div class="btn">Enregistrer la séance</div>
+</main>
+<nav><span>Accueil</span><span>Séances</span><span>Records</span><span class="actif">Ajouter</span></nav>
+</div><figcaption class="legende">Ajouter une séance</figcaption></figure>
+
+</div>
+</body>
+</html>
